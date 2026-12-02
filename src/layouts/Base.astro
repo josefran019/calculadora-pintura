@@ -2,8 +2,9 @@
 interface Props {
 	title: string;
 	description: string;
+	anuncios?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, anuncios = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og-image.png', Astro.site).href;
 ---
@@ -19,7 +20,7 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
 		<link rel="canonical" href={canonical} />
 		<slot name="head" />
 		<script is:inline>if(location.hostname.endsWith(".workers.dev")){location.replace("https://calculatupintura.com"+location.pathname+location.search+location.hash);}</script>
-		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1071909969096677" crossorigin="anonymous"></script>
+		{anuncios && <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1071909969096677" crossorigin="anonymous"></script>}
 
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={title} />

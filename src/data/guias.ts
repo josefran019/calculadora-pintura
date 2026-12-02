@@ -1,6 +1,7 @@
 export type Guia = { slug: string; titulo: string; corto: string; tipo: "Cálculo" | "Por estancia" | "Consejos"; grupo?: string };
 export const guias: Guia[] = [
 	{ slug: "cuantos-litros-de-pintura-por-m2", titulo: "¿Cuántos litros de pintura por m²?", corto: "Litros por m²", tipo: "Cálculo" , grupo: "Dudas generales" },
+	{ slug: "cuanta-imprimacion-necesito", titulo: "¿Cuánta imprimación necesito para pintar?", corto: "Cuánta imprimación", tipo: "Cálculo" , grupo: "Dudas generales" },
 	{ slug: "clases-de-pintura-une-en-13300", titulo: "Clases de pintura UNE-EN 13300: cómo leer la etiqueta", corto: "Clases UNE-EN 13300", tipo: "Consejos" , grupo: "Dudas generales" },
 	{ slug: "cuantos-metros-pinta-un-bote-de-pintura", titulo: "¿Cuántos m² pinta un bote de pintura?", corto: "Cuántos m² pinta un bote", tipo: "Cálculo" , grupo: "Dudas generales" },
 	{ slug: "cuanta-pintura-para-una-habitacion", titulo: "¿Cuánta pintura para una habitación?", corto: "Una habitación", tipo: "Por estancia" , grupo: "Paredes" },

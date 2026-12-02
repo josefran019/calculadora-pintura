@@ -1,5 +1,10 @@
 export type Faq = { q: string; a: string };
 export const faqs: Record<string, Faq[]> = {
+	"cuanta-imprimacion-necesito": [
+		{ q: "¿Cuántos m² cubre un litro de imprimación?", a: "Entre 8 y 12 m² por litro, según el tipo de imprimación y lo absorbente que sea la pared. El dato exacto está en el envase." },
+		{ q: "¿Cuántas capas de imprimación hay que dar?", a: "Normalmente una sola. Dar dos solo suma coste y tiempo de espera." },
+		{ q: "¿Cuánta imprimación necesito para 40 m² de pared?", a: "Unos 4,5 L con un rendimiento de 10 m²/L, incluido el 10 % de margen." },
+	],
 	"clases-de-pintura-une-en-13300": [
 		{ q: "¿Qué clase de frote húmedo es mejor?", a: "La clase 1: pierde menos de 5 µm de película tras 200 ciclos de frote. La clase 5 es la peor y solo se ensaya con 40 ciclos." },
 		{ q: "¿Qué significa clase 2 de poder cubriente?", a: "Que la pintura tiene una relación de contraste de entre el 98 % y el 99,5 % con el rendimiento indicado por el fabricante, por ejemplo 7 m²/L." },

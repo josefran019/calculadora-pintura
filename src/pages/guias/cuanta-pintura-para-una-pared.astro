@@ -1,5 +1,6 @@
 ---
 import Guia from "../../layouts/Guia.astro";
+import EsquemaPared from "../../components/EsquemaPared.astro";
 ---
 
 <Guia
@@ -24,5 +25,14 @@ import Guia from "../../layouts/Guia.astro";
 <h2>Para una sola pared compra poco</h2>
 <p>Un bote de 1 o 2 L suele bastar para una pared aislada (acento). Si cambias a un color muy distinto, cuenta con una capa más.</p>
 <p>Si pintas toda la habitación, mira <a href="/guias/cuanta-pintura-para-una-habitacion/">cuánta pintura para una habitación</a>.</p>
+<h2>Esquema: una pared con puerta y ventana</h2>
+<p>El cálculo de una sola pared es la base de todos los demás: una habitación es la suma de cuatro paredes. Lo único que cambia entre unas y otras son los huecos que tengan.</p>
+<EsquemaPared ancho={4} alto={2.5} puerta={true} ventana={true} titulo="Pared de 4 × 2,5 m con puerta y ventana" />
+<p>Una pared de 4 × 2,5 m tiene 10 m² brutos. Con una puerta estándar (unos 1,7 m²) y una ventana mediana (unos 1,4 m²), la superficie pintable baja a unos 6,9 m², y a dos capas necesitas unos 1,5 L con una pintura de 10 m²/L. Sin huecos, serían 2,5 L: por eso conviene restarlos.</p>
+<h2>Pared de acento: pintar solo una pared</h2>
+<p>Pintar una sola pared de otro color es una forma barata de cambiar el aspecto de una habitación. Elige la que se ve desde la entrada o la que tiene detrás el cabecero o el sofá, y usa un color que contraste con el resto. Como solo vas a comprar un bote pequeño (2,5 o 4 L), apunta la referencia exacta del color por si luego necesitas un retoque.</p>
+<h2 id="garaje">Paredes de un garaje: cuánta pintura</h2>
+<p>Un garaje individual de <strong>3 × 5 m y 2,4 m de altura</strong> tiene 16 m de perímetro y 38,4 m² de pared bruta. Descontando la puerta de garaje (unos 5 m²) quedan unos 33,4 m² que pintar, que a dos capas con 10 m²/L son unos <strong>7,5 L para las paredes</strong> y unos 3,5 L para el techo (15 m²).</p>
+<p>Las paredes de un garaje suelen ser de ladrillo o bloque sin revestir, que absorben mucha más pintura: si la superficie es rugosa, calcula con el rendimiento de gotelé o porosa (7 m²/L), que sube las paredes a unos 10,5 L. Limpia antes el polvo y la grasa, aplica una imprimación fijadora si la pared suelta polvo y usa una pintura lavable y resistente a la humedad.</p>
 <p>Para tu caso exacto, abre la <a href="/">calculadora de pintura</a>: añade cada pared, descuenta puertas y ventanas con «+ Añadir hueco» y marca el techo si lo vas a pintar.</p>
 </Guia>

@@ -1,5 +1,6 @@
 ---
 import Guia from "../../layouts/Guia.astro";
+import EsquemaPared from "../../components/EsquemaPared.astro";
 ---
 
 <Guia
@@ -34,6 +35,17 @@ import Guia from "../../layouts/Guia.astro";
 	<li>Los salones suelen tener mucha luz: las pinturas mates disimulan mejor las imperfecciones.</li>
 	<li>Si vas a cambiar a un color muy distinto, cuenta con una tercera capa o una imprimación.</li>
 	<li>Protege el suelo y los muebles con plástico y cinta de carrocero.</li>
+</ul>
+<h2>Esquema: la pared más grande del salón</h2>
+<p>En un salón suele haber una pared grande con un ventanal o balcón y otra con la puerta. Conviene medir y descontar cada una por separado, porque los huecos pesan mucho más que en un dormitorio.</p>
+<EsquemaPared ancho={5} alto={2.5} puerta={false} ventana={true} titulo="Pared de 5 m de un salón con ventanal" />
+<h2>Qué pintura elegir en un salón</h2>
+<p>El salón es la estancia más expuesta a la luz y a las miradas, así que merece una pintura de buena calidad: mejor cobertura, menos marcas de rodillo y más durabilidad al lavado. Un acabado mate o satinado suave queda bien en casi todos los casos. Para un salón-comedor con niños o mascotas, una pintura lavable ahorra repintados.</p>
+<h2>Cómo organizar el trabajo</h2>
+<ul>
+	<li>Haz primero el techo, después las paredes y, al final, rodapiés y carpinterías.</li>
+	<li>Retira o cubre estanterías y cuadros; pasa el rodillo por las paredes junto a muebles que no puedas mover con una protección entre ambos.</li>
+	<li>Si hay una pared de acento, píntala en último lugar con cinta de carrocero en los bordes.</li>
 </ul>
 <p>Para tu caso exacto, abre la <a href="/">calculadora de pintura</a>: añade cada pared, descuenta puertas y ventanas con «+ Añadir hueco» y marca el techo si lo vas a pintar.</p>
 </Guia>

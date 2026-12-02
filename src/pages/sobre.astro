@@ -4,28 +4,57 @@ import Base from "../layouts/Base.astro";
 
 <Base
 	title="Sobre mí | CalculaTuPintura"
-	description="Quién ha hecho esta calculadora de pintura y por qué."
+	description="Quién hay detrás de CalculaTuPintura, cómo se hacen los cálculos, cómo se revisan las guías y cómo se financia la web."
 >
 	<main class="wrap page">
 		<a class="back" href="/">← Volver a la calculadora</a>
 		<h1>Sobre mí</h1>
 		<p>
-			Soy estudiante del Grado en Edificación en la ETSIE (Universidad de
-			Granada). Creé esta calculadora porque me cansé de ver siempre la
-			misma fórmula explicada en un artículo distinto, sin ninguna
+			Me llamo Jose y estudio el Grado en Edificación en la ETSIE
+			(Universidad de Granada). Creé esta calculadora porque me cansé de ver
+			siempre la misma fórmula explicada en un artículo distinto, sin ninguna
 			herramienta donde simplemente meter mis medidas y obtener un
 			resultado.
 		</p>
+		<h2>Qué encontrarás aquí</h2>
 		<p>
-			Los rendimientos que uso están basados en los valores estándar del
-			sector de la construcción. No son un sustituto de la ficha técnica
-			de tu pintura ni del criterio de un profesional en obras complejas
-			— para eso, la etiqueta del fabricante y un buen pintor siempre
-			mandan.
+			Una <a href="/">calculadora de pintura</a> gratuita y sin registro que
+			descuenta puertas y ventanas, y una colección de <a href="/guias/">guías</a>
+			para resolver las dudas típicas de quien va a pintar: cuántos litros
+			comprar, cuántas manos dar, qué pintura elegir o cuánto tarda en secar.
+		</p>
+		<h2>Cómo se hacen los cálculos</h2>
+		<p>
+			La fórmula es siempre la misma: <em>litros = (superficie ÷ rendimiento) × capas × 1,10</em>.
+			El 10 % de margen cubre esquinas, retoques y la pintura que queda en el
+			rodillo. El rendimiento (m² por litro) se toma de los valores habituales
+			del sector: 12 m²/L en pared lisa ya pintada, 10 m²/L en pared normal y
+			7 m²/L en gotelé o superficies porosas.
 		</p>
 		<p>
-			Me llamo Jose. Si tienes dudas o sugerencias sobre la calculadora,
-			puedes escribirme desde la página de <a href="/contacto">contacto</a>.
+			Son cifras orientativas. No sustituyen la ficha técnica de tu pintura ni
+			el criterio de un profesional en obras complejas: para eso, la etiqueta
+			del fabricante y un buen pintor siempre mandan.
+		</p>
+		<h2>Cómo se escriben y se revisan las guías</h2>
+		<p>
+			Cada guía explica un cálculo con un ejemplo resuelto, y los números se
+			comprueban con la misma fórmula que usa la calculadora. Cuando una guía
+			cita precios u otras cifras externas, indica de dónde proceden. Si
+			encuentras un error, escríbeme: lo corrijo y actualizo la fecha de la
+			guía.
+		</p>
+		<h2>Independencia y publicidad</h2>
+		<p>
+			Esta web es independiente: no recibe patrocinios de fabricantes de pintura
+			ni recomienda marcas por dinero. En el futuro puede mostrar anuncios para
+			cubrir los costes del dominio y el alojamiento; los anuncios no influyen
+			en los cálculos ni en las guías. Más detalles en la página de
+			<a href="/privacidad">privacidad</a>.
+		</p>
+		<p>
+			Si tienes dudas o sugerencias, puedes escribirme desde la página de
+			<a href="/contacto">contacto</a>.
 		</p>
 	</main>
 	<style>
@@ -45,6 +74,10 @@ import Base from "../layouts/Base.astro";
 		p {
 			color: var(--color-ink-soft);
 			margin-bottom: 1rem;
+		}
+		h2 {
+			margin: 2rem 0 0.7rem;
+			font-size: 1.25rem;
 		}
 	</style>
 </Base>

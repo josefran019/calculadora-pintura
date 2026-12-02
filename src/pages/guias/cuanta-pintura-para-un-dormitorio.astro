@@ -1,5 +1,6 @@
 ---
 import Guia from "../../layouts/Guia.astro";
+import EsquemaPared from "../../components/EsquemaPared.astro";
 ---
 
 <Guia
@@ -32,5 +33,21 @@ import Guia from "../../layouts/Guia.astro";
 	<li>Pinta primero el techo y después las paredes, de arriba abajo.</li>
 </ul>
 <p>Más ejemplos en <a href="/guias/cuanta-pintura-para-una-habitacion/">cuánta pintura para una habitación</a>.</p>
+<h2>Esquema: cómo se descuentan puertas y ventanas</h2>
+<p>Antes de mirar la tabla conviene tener claro qué superficie se pinta de verdad. En un dormitorio es habitual que una de las paredes tenga la puerta y otra la ventana; ninguna de las dos se pinta, así que hay que restarlas de la pared bruta.</p>
+<EsquemaPared ancho={4} alto={2.5} puerta={true} ventana={true} titulo="Pared de 4 m de un dormitorio" />
+<p>Haz esta resta pared por pared y suma el resultado: es el dato que debes usar en la tabla. Un error muy habitual es medir el dormitorio entero con el perímetro por la altura y olvidarse de los huecos; con un dormitorio de 3 × 4 m eso supone comprar cerca de 0,7 L de más.</p>
+<h2>Qué pintura elegir para un dormitorio</h2>
+<p>En un dormitorio interesa un acabado <strong>mate</strong>, que disimula pequeñas imperfecciones del yeso y da una luz más tranquila. Si hay humedad ambiental o condensación en alguna esquina, una pintura con tratamiento antimoho evita que aparezcan manchas con los meses. El color también cuenta: los tonos claros reflejan más luz y hacen la habitación más amplia, mientras que los oscuros dan sensación de refugio pero suelen necesitar más capas.</p>
+<h2>Consejos para pintar un dormitorio sin complicaciones</h2>
+<ul>
+	<li>Vacía la habitación o agrupa los muebles en el centro y cúbrelos con plástico; el suelo, con papel o tela, no con plástico fino, que resbala.</li>
+	<li>Protege con cinta de carrocero los rodapiés, marcos de puertas y ventanas.</li>
+	<li>Pinta primero el techo y luego las paredes, de arriba abajo, para que las salpicaduras caigan sobre zonas aún sin terminar.</li>
+	<li>Deja secar entre capas el tiempo que indique el envase (suelen ser unas horas).</li>
+</ul>
+<h2 id="habitacion-infantil">Habitación infantil: cuánta pintura y cuál elegir</h2>
+<p>Una habitación infantil típica de <strong>3 × 3,2 m con 2,5 m de altura</strong> tiene 12,4 m de perímetro y 31 m² de pared bruta. Descontando una puerta (1,6 m²) y una ventana (1,5 m²) quedan unos 27,9 m² que pintar. A dos capas con una pintura de 10 m²/L necesitas unos <strong>6,5 L para las paredes</strong> y <strong>2,5 L para el techo</strong> (9,6 m²). Con gotelé, las paredes suben a unos 9 L.</p>
+<p>En una habitación de niños lo más importante es el tipo de pintura: elige una <strong>lavable, sin olor y de bajo contenido en compuestos orgánicos volátiles</strong>, porque las paredes se manchan, se frotan y se limpian a menudo. Ventila bien durante el pintado y los días siguientes, y no vuelvas a usar la habitación hasta que desaparezca el olor. Una zona pintada con pintura de pizarra o magnética puede dar mucho juego sin necesidad de pintar toda la pared.</p>
 <p>Para tu caso exacto, abre la <a href="/">calculadora de pintura</a>: añade cada pared, descuenta puertas y ventanas con «+ Añadir hueco» y marca el techo si lo vas a pintar.</p>
 </Guia>

@@ -1,5 +1,6 @@
 ---
 import Guia from "../../layouts/Guia.astro";
+import EsquemaPared from "../../components/EsquemaPared.astro";
 ---
 
 <Guia
@@ -32,4 +33,18 @@ import Guia from "../../layouts/Guia.astro";
 	<li>Guarda un poco para retoques futuros.</li>
 </ul>
 <p>Más datos en <a href="/guias/cuantos-litros-de-pintura-por-m2/">cuántos litros de pintura necesitas por m²</a>.</p>
+<h2>Esquema de una pared de la habitación</h2>
+<p>Para calcular la pintura de una habitación completa, mide cada pared y descuenta sus huecos. Así queda una pared tipo con una puerta y una ventana:</p>
+<EsquemaPared ancho={3.5} alto={2.5} puerta={true} ventana={true} titulo="Pared de 3,5 × 2,5 m" />
+<h2>Un método en cuatro pasos</h2>
+<ol>
+	<li><strong>Mide el perímetro</strong> con un metro o un medidor láser: suma el largo de las cuatro paredes.</li>
+	<li><strong>Multiplica por la altura</strong> de suelo a techo para obtener la pared bruta.</li>
+	<li><strong>Resta los huecos:</strong> puertas (unos 1,7 m² cada una) y ventanas (según su tamaño).</li>
+	<li><strong>Divide entre el rendimiento</strong> de la pintura y multiplica por las capas y por 1,10 de margen.</li>
+</ol>
+<h2>Decide antes si pintas el techo</h2>
+<p>El techo se calcula aparte y con su propia pintura, porque suele ser blanca y de un tipo específico. Si lo pintas, suma sus litros a los de las paredes; si no, bastan los de las paredes. Mira <a href="/guias/cuanta-pintura-para-un-techo/">cuánta pintura para el techo</a> para el detalle.</p>
+<h2>Comprar a ojo suele salir caro</h2>
+<p>Quedarse corto obliga a comprar un bote extra con un lote distinto, y el tono casi nunca coincide al cien por cien; pasarse supone gastar de más en pintura que luego se queda en el trastero. Calcular con unos minutos de medidas evita ambas cosas.</p>
 </Guia>

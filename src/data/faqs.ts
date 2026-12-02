@@ -1,5 +1,10 @@
 export type Faq = { q: string; a: string };
 export const faqs: Record<string, Faq[]> = {
+	"clases-de-pintura-une-en-13300": [
+		{ q: "¿Qué clase de frote húmedo es mejor?", a: "La clase 1: pierde menos de 5 µm de película tras 200 ciclos de frote. La clase 5 es la peor y solo se ensaya con 40 ciclos." },
+		{ q: "¿Qué significa clase 2 de poder cubriente?", a: "Que la pintura tiene una relación de contraste de entre el 98 % y el 99,5 % con el rendimiento indicado por el fabricante, por ejemplo 7 m²/L." },
+		{ q: "¿Qué rendimiento uso en la calculadora si la etiqueta trae clase y m²/L?", a: "El rendimiento que declara el fabricante junto a la clase, porque es con el que consigue esa cubrición." },
+	],
 	"cuantos-litros-de-pintura-por-m2": [
 		{ q: "¿Cuántos m² pinta un litro de pintura?", a: "En una pared lisa ya pintada, un litro de pintura plástica cubre entre 10 y 14 m². En superficies porosas o de gotelé rinde bastante menos, entre 5 y 8 m²." },
 		{ q: "¿Hay que añadir margen al calcular los litros?", a: "Sí. Lo habitual es sumar un 10 % para esquinas, retoques y pérdidas; es mejor que sobre un poco a quedarse corto a mitad de pared." },

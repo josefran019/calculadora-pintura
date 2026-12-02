@@ -1,0 +1,181 @@
+---
+import Base from "../../layouts/Base.astro";
+import PieWeb from "../../components/PieWeb.astro";
+
+// Tamaños habituales de bote en litros. Se calcula en unidades de 0,5 L.
+const TAMANOS = [1, 2.5, 4, 5, 10, 15, 20];
+
+function mejorCombinacion(necesarios: number, tamanos: number[], modo: "sobrante" | "botes") {
+	const u = tamanos.map((t) => Math.round(t * 2));
+	const need = Math.ceil(necesarios * 2);
+	const max = need + Math.max(...u);
+	const INF = 1e9;
+	const botes = new Array(max + 1).fill(INF);
+	const previo = new Array(max + 1).fill(-1);
+	botes[0] = 0;
+	for (let t = 1; t <= max; t++) {
+		for (let i = 0; i < u.length; i++) {
+			if (t >= u[i] && botes[t - u[i]] + 1 < botes[t]) {
+				botes[t] = botes[t - u[i]] + 1;
+				previo[t] = i;
+			}
+		}
+	}
+	let mejor = -1;
+	const tope = modo === "botes" ? Math.ceil(need * 1.25) : max;
+	for (let t = need; t <= Math.min(max, tope); t++) {
+		if (botes[t] >= INF) continue;
+		if (mejor === -1) mejor = t;
+		else if (modo === "sobrante" && botes[t] < botes[mejor] && t === need) mejor = t;
+		else if (modo === "botes" && botes[t] < botes[mejor]) mejor = t;
+		if (modo === "sobrante") break;
+	}
+	if (mejor === -1) return null;
+	const cuenta: Record<string, number> = {};
+	let t = mejor;
+	while (t > 0) {
+		const i = previo[t];
+		cuenta[tamanos[i]] = (cuenta[tamanos[i]] || 0) + 1;
+		t -= u[i];
+	}
+	const partes = Object.entries(cuenta)
+		.sort((a, b) => Number(b[0]) - Number(a[0]))
+		.map(([tam, n]) => `${n} × ${String(tam).replace(".", ",")} L`);
+	return { texto: partes.join(" + "), total: mejor / 2, sobra: mejor / 2 - necesarios, botes: botes[mejor] };
+}
+
+const fmt = (n: number) => String(Math.round(n * 10) / 10).replace(".", ",");
+const casos = [3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 25, 30, 40, 50];
+const filas = casos.map((l) => ({ l, a: mejorCombinacion(l, TAMANOS, "sobrante")!, b: mejorCombinacion(l, TAMANOS, "botes")! }));
+---
+
+<Base
+	anuncios={true}
+	title="Combinar botes de pintura: cuántos y de qué tamaño comprar"
+	description="Herramienta gratis: escribe los litros que necesitas y te dice qué botes comprar para que sobre lo mínimo o para comprar menos botes. Incluye tabla de 3 a 50 L."
+>
+	<header class="ct-top">
+		<div class="ct-in">
+			<a class="ct-brand" href="/">CalculaTuPintura</a>
+			<nav><a href="/">Calculadora</a><a href="/guias/">Guías</a></nav>
+		</div>
+	</header>
+	<main class="ct-main">
+		<nav class="ct-crumbs" aria-label="Migas de pan"><a href="/">Inicio</a> › <span>Combinar botes</span></nav>
+		<h1>Combinar botes de pintura</h1>
+		<p class="ct-lead">
+			Has calculado cuántos <strong>litros</strong> necesitas y ahora toca comprar: los botes vienen en tamaños fijos y
+			conviene que ni falte ni sobre demasiado. Escribe tus litros y te digo <strong>qué botes juntar</strong>.
+		</p>
+
+		<form id="f" class="ct-form" onsubmit="return false">
+			<label for="litros">Litros que necesitas</label>
+			<input id="litros" type="number" inputmode="decimal" min="0.5" max="500" step="0.1" value="9" />
+			<fieldset>
+				<legend>Tamaños de bote que puedes comprar</legend>
+				{TAMANOS.map((t) => (
+					<label class="ct-chk"><input type="checkbox" name="tam" value={t} checked /> {String(t).replace(".", ",")} L</label>
+				))}
+			</fieldset>
+			<div id="res" class="ct-res" aria-live="polite"></div>
+		</form>
+		<p class="ct-note">Suma ya el 10 % de margen si no lo has hecho (la <a href="/">calculadora</a> lo incluye). Los tamaños dependen de la marca: desmarca los que tu tienda no tenga.</p>
+
+		<h2>Qué combinación te conviene</h2>
+		<ul>
+			<li><strong>Menos sobrante:</strong> compras lo más ajustado posible. Es lo mejor si el color es poco habitual y no quieres guardar pintura.</li>
+			<li><strong>Menos botes:</strong> permite un poco más de sobrante (hasta un 25 %) a cambio de menos botes, menos envases y menos viajes. Suele salir mejor de precio por litro.</li>
+		</ul>
+
+		<h2>Tabla de botes para los casos habituales</h2>
+		<p>Calculada con los tamaños de 1, 2,5, 4, 5, 10, 15 y 20 L.</p>
+		<div class="ct-scroll">
+			<table>
+				<thead><tr><th>Litros</th><th>Menos sobrante</th><th>Menos botes</th></tr></thead>
+				<tbody>
+					{filas.map((f) => (
+						<tr>
+							<td>{f.l} L</td>
+							<td>{f.a.texto} <small>(sobran {fmt(f.a.sobra)} L)</small></td>
+							<td>{f.b.texto} <small>(sobran {fmt(f.b.sobra)} L)</small></td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+
+		<h2>Consejos para comprar los botes</h2>
+		<ul>
+			<li><strong>Compra todo de una vez.</strong> Lotes distintos pueden diferir ligeramente en el tono; si vas a tener que mezclar botes, mézclalos en un cubo grande antes de empezar.</li>
+			<li><strong>Guarda un poco para retoques.</strong> Un bote pequeño bien cerrado conserva la pintura durante meses.</li>
+			<li><strong>Compara el precio por litro</strong>, no por bote: los botes grandes suelen salir más baratos por litro, pero solo si los vas a gastar.</li>
+			<li><strong>Techo y paredes del mismo color</strong> se pueden comprar juntos; si son colores distintos, calcula cada uno por separado. Consulta <a href="/guias/cuantos-litros-de-pintura-necesito/">cuántos litros necesitas</a> para el total.</li>
+		</ul>
+	</main>
+	<PieWeb />
+	<script is:inline>
+		(function () {
+			function mejor(necesarios, tamanos) {
+				var u = tamanos.map(function (t) { return Math.round(t * 2); });
+				var need = Math.ceil(necesarios * 2);
+				var max = need + Math.max.apply(null, u);
+				var INF = 1e9, botes = [], previo = [];
+				for (var i = 0; i <= max; i++) { botes.push(INF); previo.push(-1); }
+				botes[0] = 0;
+				for (var t = 1; t <= max; t++) for (var k = 0; k < u.length; k++) {
+					if (t >= u[k] && botes[t - u[k]] + 1 < botes[t]) { botes[t] = botes[t - u[k]] + 1; previo[t] = k; }
+				}
+				function armar(total) {
+					var c = {}, t = total;
+					while (t > 0) { var k = previo[t]; c[tamanos[k]] = (c[tamanos[k]] || 0) + 1; t -= u[k]; }
+					return Object.keys(c).map(Number).sort(function (a, b) { return b - a; }).map(function (tam) { return c[tam] + " × " + String(tam).replace(".", ",") + " L"; }).join(" + ");
+				}
+				var a = -1, b = -1, tope = Math.ceil(need * 1.25);
+				for (var x = need; x <= max; x++) if (botes[x] < INF) { a = x; break; }
+				for (var y = need; y <= Math.min(max, tope); y++) if (botes[y] < INF && (b === -1 || botes[y] < botes[b])) b = y;
+				if (a === -1) return null;
+				if (b === -1) b = a;
+				return { a: { txt: armar(a), total: a / 2, n: botes[a] }, b: { txt: armar(b), total: b / 2, n: botes[b] } };
+			}
+			function fmt(n) { return String(Math.round(n * 10) / 10).replace(".", ","); }
+			function pintar() {
+				var l = parseFloat(document.getElementById("litros").value);
+				var tam = Array.prototype.slice.call(document.querySelectorAll('input[name="tam"]:checked')).map(function (e) { return parseFloat(e.value); });
+				var out = document.getElementById("res");
+				if (!(l > 0) || !tam.length) { out.textContent = "Escribe los litros y marca al menos un tamaño de bote."; return; }
+				var r = mejor(l, tam);
+				if (!r) { out.textContent = "No se puede."; return; }
+				out.innerHTML = "<p><strong>Menos sobrante:</strong> " + r.a.txt + " <small>(" + fmt(r.a.total) + " L, sobran " + fmt(r.a.total - l) + " L)</small></p>" +
+					"<p><strong>Menos botes:</strong> " + r.b.txt + " <small>(" + fmt(r.b.total) + " L, sobran " + fmt(r.b.total - l) + " L)</small></p>";
+			}
+			document.getElementById("f").addEventListener("input", pintar);
+			pintar();
+		})();
+	</script>
+	<style>
+		.ct-top { background: var(--color-petrol-ink); }
+		.ct-in { max-width: 46rem; margin: 0 auto; padding: .8rem 1.25rem; display: flex; justify-content: space-between; align-items: center; }
+		.ct-brand { color: #fff; text-decoration: none; font-family: var(--font-display); }
+		.ct-in nav { display: flex; gap: 1.1rem; }
+		.ct-in nav a { color: #cfe3e0; text-decoration: none; font-size: .9rem; }
+		.ct-main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
+		.ct-crumbs { font-size: .85rem; color: var(--color-ink-soft); }
+		.ct-main h1 { margin: 1rem 0 .8rem; font-size: clamp(1.7rem, 4.2vw, 2.4rem); }
+		.ct-main h2 { margin: 2.2rem 0 .8rem; font-size: 1.35rem; }
+		.ct-lead { font-size: 1.1rem; }
+		.ct-main p, .ct-main li { color: var(--color-ink-soft); }
+		.ct-form { background: var(--color-bg-panel); border: 1px solid var(--color-line); border-left: 6px solid var(--color-ochre); border-radius: 10px; padding: 1.2rem 1.4rem; margin: 1.4rem 0 .8rem; }
+		.ct-form > label { display: block; font-weight: 700; margin-bottom: .4rem; }
+		.ct-form input[type="number"] { font: inherit; font-size: 1.3rem; padding: .4rem .6rem; width: 8rem; border: 1px solid var(--color-line); border-radius: 8px; }
+		.ct-form fieldset { border: 0; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+		.ct-form legend { font-weight: 700; margin-bottom: .4rem; padding: 0; }
+		.ct-chk { font-weight: 400 !important; margin: 0 !important; }
+		.ct-res { margin-top: 1rem; border-top: 1px solid var(--color-line); padding-top: .8rem; }
+		.ct-res p { margin: .3rem 0; color: var(--color-ink); }
+		.ct-note { font-size: .9rem; }
+		.ct-scroll { overflow-x: auto; }
+		.ct-main table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+		.ct-main th, .ct-main td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+		.ct-main th { background: var(--color-bg-panel); }
+	</style>
+</Base>

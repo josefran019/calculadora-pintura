@@ -41,7 +41,7 @@ export const faqs: Record<string, Faq[]> = {
 		{ q: "¿Qué colores cuestan más de tapar?", a: "Los saturados: rojos intensos, azules marinos y negros." },
 	],
 	"cuanto-tarda-en-secar-la-pintura": [
-		{ q: "¿Cuánto tarda en secar la pintura plástica de interior?", a: "Se seca al tacto en aproximadamente una hora, se puede dar la siguiente mano a las 2-4 horas y tarda varios días en curar del todo." },
+		{ q: "¿Cuánto tarda en secar la pintura plástica de interior?", a: "Se seca al tacto en aproximadamente una hora, se puede dar la siguiente mano a las 2-4 horas y tarda unas semanas en curar del todo." },
 		{ q: "¿Qué hace que la pintura tarde más en secar?", a: "La humedad alta, la poca ventilación, el frío (por debajo de unos 10 °C) y las capas gruesas." },
 		{ q: "¿Cuándo puedo limpiar la pared recién pintada?", a: "Evita fregarla durante los primeros días, hasta que la pintura esté bien curada." },
 	],

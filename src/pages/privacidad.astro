@@ -1,46 +1,101 @@
 ---
 import Base from "../layouts/Base.astro";
+import PieWeb from "../components/PieWeb.astro";
 ---
-
 <Base
-	title="Privacidad | CalculaTuPintura"
-	description="Política de privacidad de CalculaTuPintura."
+	title="Política de privacidad y cookies | CalculaTuPintura"
+	description="Qué datos trata CalculaTuPintura, cómo usa Google AdSense y las cookies, qué analítica emplea y cómo ejercer tus derechos de privacidad."
 >
 	<main class="wrap page">
 		<a class="back" href="/">← Volver a la calculadora</a>
-		<h1>Política de privacidad</h1>
+		<h1>Política de privacidad y cookies</h1>
+		<p class="upd">Última actualización: 2 de diciembre de 2026</p>
+
+		<h2>Quién es el responsable</h2>
 		<p>
-			Esta calculadora funciona íntegramente en tu navegador: los datos
-			que introduces (medidas, tipo de superficie, colores) no se envían
-			a ningún servidor. Para tu comodidad, se guardan localmente en tu
-			propio navegador (usando la memoria local del navegador) para que
-			la próxima vez que entres recuperes lo último que calculaste. Estos
-			datos nunca salen de tu dispositivo ni yo tengo acceso a ellos.
-			Puedes borrarlos en cualquier momento desde la configuración de
-			privacidad/datos de tu navegador.
+			El titular de este sitio web (calculatupintura.com) es Jose, una persona física que lo mantiene
+			a título particular. Puedes contactar con él en
+			<a href="mailto:calculatupintura@proton.me">calculatupintura@proton.me</a>. Más información en
+			<a href="/sobre">Sobre mí</a>.
 		</p>
+
+		<h2>Datos que introduces en la calculadora</h2>
 		<p>
-			Este sitio puede mostrar anuncios de terceros (como Google AdSense)
-			para financiar su mantenimiento. Estos proveedores pueden usar
-			cookies u otras tecnologías para mostrar anuncios relevantes.
-			Puedes gestionar tus preferencias de cookies y anuncios
-			personalizados desde la configuración de tu navegador o en
-			<a href="https://adssettings.google.com/" target="_blank" rel="noopener">Configuración de anuncios de Google</a>.
+			La calculadora funciona íntegramente en tu navegador: las medidas, el tipo de superficie y el
+			resto de datos que introduces no se envían a ningún servidor ni los recibo. Para tu comodidad se
+			guardan en el almacenamiento local de tu propio navegador (localStorage) para que, al volver,
+			recuperes lo último que calculaste. Puedes borrarlos en cualquier momento desde los ajustes de tu
+			navegador (borrar datos del sitio). No hay registro de usuarios ni formularios con datos personales.
 		</p>
+
+		<h2>Analítica de visitas</h2>
 		<p>
-			Para saber cuánta gente visita esta calculadora y mejorarla, uso
-			Cloudflare Web Analytics, una herramienta de analítica que no usa
-			cookies ni recopila datos personales identificables.
+			Para saber cuántas personas visitan la web y qué páginas funcionan mejor uso Cloudflare Web
+			Analytics, una herramienta que mide visitas sin cookies, sin huellas digitales y sin crear perfiles
+			de personas. Más información en la
+			<a href="https://www.cloudflare.com/web-analytics/" rel="noopener">página de Cloudflare Web Analytics</a>.
 		</p>
+
+		<h2>Publicidad y cookies de terceros</h2>
 		<p>
-			Para cualquier duda sobre privacidad, puedes escribir a
-			<a href="mailto:calculatupintura@proton.me">calculatupintura@proton.me</a>.
+			Este sitio muestra, o puede mostrar, anuncios de Google AdSense para financiar su mantenimiento.
+			Google y sus socios publicitarios pueden usar cookies y tecnologías similares para mostrar
+			anuncios, medir su rendimiento y, si lo permites, personalizarlos según tus visitas a este y otros
+			sitios. Los proveedores externos, incluido Google, usan cookies para publicar anuncios basándose en
+			tus visitas anteriores a esta u otras páginas web.
+		</p>
+		<ul>
+			<li>
+				Puedes desactivar la publicidad personalizada en
+				<a href="https://adssettings.google.com" rel="noopener">Configuración de anuncios de Google</a>.
+			</li>
+			<li>
+				Puedes ver cómo usa Google los datos de sitios que usan sus servicios en
+				<a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.
+			</li>
+			<li>
+				También puedes gestionar o rechazar anuncios personalizados de otros proveedores en
+				<a href="https://www.youronlinechoices.eu" rel="noopener">youronlinechoices.eu</a> y
+				<a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info/choices</a>.
+			</li>
+			<li>
+				En el Espacio Económico Europeo, el Reino Unido y Suiza, cuando se muestre un mensaje de
+				consentimiento de cookies, tu elección se respeta y puedes cambiarla cuando quieras desde ese
+				mismo mensaje.
+			</li>
+		</ul>
+
+		<h2>Fuentes de Google Fonts</h2>
+		<p>
+			Las tipografías se cargan desde Google Fonts, por lo que tu navegador se conecta a servidores de
+			Google (y tu dirección IP puede llegarles) al abrir una página.
+		</p>
+
+		<h2>Tus derechos</h2>
+		<p>
+			De acuerdo con el Reglamento General de Protección de Datos (RGPD) y la LOPDGDD, puedes ejercer tus
+			derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a
+			<a href="mailto:calculatupintura@proton.me">calculatupintura@proton.me</a>. Si consideras que tus
+			datos no se tratan correctamente, puedes presentar una reclamación ante la
+			<a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.
+			Los únicos datos personales que recibo son los de quien me escribe por correo (su dirección y el
+			contenido del mensaje), que uso solo para responder y no cedo a terceros.
+		</p>
+
+		<h2>Enlaces externos y cambios</h2>
+		<p>
+			Las guías pueden enlazar a páginas de terceros cuya política de privacidad no controlo. Si esta
+			política cambia, actualizaré la fecha de arriba.
 		</p>
 	</main>
+	<PieWeb />
 	<style>
 		.page { max-width: 40rem; padding-block: 3rem; }
 		.back { font-size: 0.85rem; color: var(--color-ink-soft); text-decoration: none; }
-		h1 { margin: 1.5rem 0 1.2rem; font-size: 2rem; }
-		p { color: var(--color-ink-soft); margin-bottom: 1rem; }
+		h1 { margin: 1.5rem 0 .6rem; font-size: 2rem; }
+		h2 { margin: 2rem 0 .6rem; font-size: 1.25rem; }
+		.upd { font-size: .85rem; }
+		p, li { color: var(--color-ink-soft); }
+		p { margin-bottom: 1rem; }
 	</style>
 </Base>

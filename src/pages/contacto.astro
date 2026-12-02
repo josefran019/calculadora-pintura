@@ -1,8 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
+import PieWeb from "../components/PieWeb.astro";
 ---
 
-<Base title="Contacto | CalculaTuPintura" description="Cómo contactar con CalculaTuPintura: correo, para qué puedes escribir y cómo se atienden las correcciones.">
+<Base title="Contacto | CalculaTuPintura" description="Contacta con CalculaTuPintura por correo: errores en un cálculo o una guía, sugerencias de nuevas guías y dudas sobre privacidad o anuncios.">
 	<main class="wrap page">
 		<a class="back" href="/">← Volver a la calculadora</a>
 		<h1>Contacto</h1>
@@ -25,6 +26,7 @@ import Base from "../layouts/Base.astro";
 			<a href="/sobre">Sobre mí</a>.
 		</p>
 	</main>
+	<PieWeb />
 	<style>
 		.page { max-width: 40rem; padding-block: 3rem; }
 		.back { font-size: 0.85rem; color: var(--color-ink-soft); text-decoration: none; }

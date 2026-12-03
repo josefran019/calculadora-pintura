@@ -3,10 +3,11 @@ interface Props {
 	title: string;
 	description: string;
 	anuncios?: boolean;
+	imagen?: string;
 }
-const { title, description, anuncios = true } = Astro.props;
+const { title, description, anuncios = true, imagen = "/img/habitacion.jpg" } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL('/og-image.png', Astro.site).href;
+const ogImage = new URL(imagen, Astro.site).href;
 ---
 
 <!doctype html>

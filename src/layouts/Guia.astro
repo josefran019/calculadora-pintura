@@ -28,6 +28,29 @@ const faqLd = preguntas.length
 	? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: preguntas.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }
 	: null;
 let cuerpo = await Astro.slots.render("default");
+const ILUS = {
+	habitacion: { alt: "Ilustración de una habitación a medio pintar con escalera, bandeja y rodillo", pie: "Ilustración generada con IA." },
+	botes: { alt: "Ilustración de tres botes de pintura de distinto tamaño con una brocha y un rodillo", pie: "Ilustración generada con IA." },
+	capas: { alt: "Ilustración en corte de una pared con soporte, imprimación y capas de pintura", pie: "Ilustración generada con IA: soporte, imprimación y capas de acabado." },
+};
+const MAPA = {
+	"cuantos-litros-de-pintura-necesito": "habitacion",
+	"cuanta-pintura-para-una-habitacion": "habitacion",
+	"cuanta-pintura-para-pintar-un-piso": "habitacion",
+	"cuantos-metros-pinta-un-bote-de-pintura": "botes",
+	"cuantos-litros-trae-un-galon-de-pintura": "botes",
+	"cuantos-litros-de-pintura-por-m2": "botes",
+	"cuanta-imprimacion-necesito": "capas",
+	"cuantas-manos-de-pintura-dar": "capas",
+	"pintar-sobre-pared-oscura": "capas",
+};
+const ilus = MAPA[slug] ? ILUS[MAPA[slug]] : null;
+const ilusKey = MAPA[slug];
+if (ilus) {
+	const fig = `<figure class="ilus"><img src="/img/${ilusKey}.webp" alt="${ilus.alt}" width="1200" height="630" loading="lazy" decoding="async" /><figcaption>${ilus.pie}</figcaption></figure>`;
+	const i = cuerpo.indexOf("</p>");
+	if (i > -1) cuerpo = cuerpo.slice(0, i + 4) + fig + cuerpo.slice(i + 4);
+}
 const partes = cuerpo.split("<h2");
 if (partes.length > 3) {
 	partes.splice(3, 0, "");
@@ -48,7 +71,7 @@ const ld = {
 };
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} imagen={ilus ? `/img/${ilusKey}.jpg` : undefined}>
 	<header class="g-top">
 		<div class="g-top-in">
 			<a class="g-brand" href="/"><span class="g-swatch" aria-hidden="true"></span>CalculaTuPintura</a>
@@ -113,6 +136,9 @@ const ld = {
 		.g-swatch { width: 18px; height: 18px; border-radius: 4px; background: linear-gradient(135deg, var(--color-ochre) 50%, var(--color-oxide) 50%); }
 		.g-nav { display: flex; gap: 1.1rem; }
 		.g-by a { color: #fff; }
+		.ilus { margin: 0 0 2rem; }
+		.ilus img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--color-line); }
+		.ilus figcaption { font-size: .8rem; color: var(--color-ink-soft); margin-top: .4rem; }
 		.g-link { color: #cfe3e0; font-size: .9rem; text-decoration: none; }
 		.g-link:hover { color: #fff; }
 		.g-hero { background: var(--color-petrol-ink); color: #fff; padding: 1.2rem 0 4.2rem; }

@@ -51,6 +51,7 @@ const filas = casos.map((l) => ({ l, a: mejorCombinacion(l, TAMANOS, "sobrante")
 
 <Base
 	anuncios={true}
+	imagen="/img/botes.jpg"
 	title="Combinar botes de pintura: cuántos y de qué tamaño comprar"
 	description="Herramienta gratis: escribe los litros que necesitas y te dice qué botes comprar para que sobre lo mínimo o para comprar menos botes. Incluye tabla de 3 a 50 L."
 >
@@ -67,6 +68,8 @@ const filas = casos.map((l) => ({ l, a: mejorCombinacion(l, TAMANOS, "sobrante")
 			Has calculado cuántos <strong>litros</strong> necesitas y ahora toca comprar: los botes vienen en tamaños fijos y
 			conviene que ni falte ni sobre demasiado. Escribe tus litros y te digo <strong>qué botes juntar</strong>.
 		</p>
+
+		<figure class="ct-ilus"><img src="/img/botes.webp" alt="Ilustración de tres botes de pintura de distinto tamaño con una brocha y un rodillo" width="1200" height="630" loading="lazy" decoding="async" /><figcaption>Ilustración generada con IA.</figcaption></figure>
 
 		<form id="f" class="ct-form" onsubmit="return false">
 			<label for="litros">Litros que necesitas</label>
@@ -164,6 +167,9 @@ const filas = casos.map((l) => ({ l, a: mejorCombinacion(l, TAMANOS, "sobrante")
 		.ct-main h2 { margin: 2.2rem 0 .8rem; font-size: 1.35rem; }
 		.ct-lead { font-size: 1.1rem; }
 		.ct-main p, .ct-main li { color: var(--color-ink-soft); }
+		.ct-ilus { margin: 1.2rem 0 0; }
+		.ct-ilus img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--color-line); }
+		.ct-ilus figcaption { font-size: .8rem; color: var(--color-ink-soft); margin-top: .4rem; }
 		.ct-form { background: var(--color-bg-panel); border: 1px solid var(--color-line); border-left: 6px solid var(--color-ochre); border-radius: 10px; padding: 1.2rem 1.4rem; margin: 1.4rem 0 .8rem; }
 		.ct-form > label { display: block; font-weight: 700; margin-bottom: .4rem; }
 		.ct-form input[type="number"] { font: inherit; font-size: 1.3rem; padding: .4rem .6rem; width: 8rem; border: 1px solid var(--color-line); border-radius: 8px; }

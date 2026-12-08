@@ -1,5 +1,10 @@
 export type Faq = { q: string; a: string };
 export const faqs: Record<string, Faq[]> = {
+	"cuanto-tarda-en-secar-el-yeso-antes-de-pintar": [
+		{ q: "¿Cuánto hay que esperar para pintar yeso nuevo?", a: "Entre 3 días y 1 semana en un enlucido fino y hasta 4 semanas en capas gruesas. Lo importante es que esté seco por completo y de color uniforme." },
+		{ q: "¿Cómo sé si el yeso está seco?", a: "Tiene un color claro y uniforme, se siente seco al tacto y, si pegas un plástico 24 a 48 horas, no se empaña ni se oscurece la zona." },
+		{ q: "¿Hay que dar imprimación al yeso nuevo?", a: "Sí, un fijador o imprimación selladora: el yeso absorbe mucho y de forma desigual, y sin sellar gasta más pintura y queda con brillos distintos." },
+	],
 	"cuanta-imprimacion-necesito": [
 		{ q: "¿Cuántos m² cubre un litro de imprimación?", a: "Entre 8 y 12 m² por litro, según el tipo de imprimación y lo absorbente que sea la pared. El dato exacto está en el envase." },
 		{ q: "¿Cuántas capas de imprimación hay que dar?", a: "Normalmente una sola. Dar dos solo suma coste y tiempo de espera." },

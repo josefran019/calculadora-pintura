@@ -1,5 +1,10 @@
 export type Faq = { q: string; a: string };
 export const faqs: Record<string, Faq[]> = {
+	"pintar-una-pared-con-humedad-o-moho": [
+		{ q: "¿Se puede pintar una pared con humedad?", a: "Solo cuando se ha eliminado la causa y la pared está seca. Pintar sobre humedad activa hace que reaparezcan manchas, ampollas o moho." },
+		{ q: "¿La pintura antimoho elimina la humedad?", a: "No. Ayuda a que el moho tarde más en aparecer sobre una superficie seca y limpia, pero no sustituye a reparar la causa ni a ventilar." },
+		{ q: "¿Cómo sé si es condensación o filtración?", a: "La condensación da moho negro en esquinas y paredes frías, sobre todo en invierno. La filtración deja una mancha con borde definido que crece tras llover o al usar una instalación." },
+	],
 	"cuanto-tarda-en-secar-el-yeso-antes-de-pintar": [
 		{ q: "¿Cuánto hay que esperar para pintar yeso nuevo?", a: "Entre 3 días y 1 semana en un enlucido fino y hasta 4 semanas en capas gruesas. Lo importante es que esté seco por completo y de color uniforme." },
 		{ q: "¿Cómo sé si el yeso está seco?", a: "Tiene un color claro y uniforme, se siente seco al tacto y, si pegas un plástico 24 a 48 horas, no se empaña ni se oscurece la zona." },

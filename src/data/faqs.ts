@@ -1,5 +1,10 @@
 export type Faq = { q: string; a: string };
 export const faqs: Record<string, Faq[]> = {
+	"pintura-mate-satinada-o-brillante": [
+		{ q: "¿Qué pintura es mejor para las paredes de casa, mate o satinada?", a: "En salones y dormitorios suele ser mejor la mate, porque disimula las imperfecciones. La satinada se limpia mejor y se usa en cocinas, baños y zonas de mucho roce." },
+		{ q: "¿La pintura brillante se limpia mejor?", a: "Sí, es muy lavable, pero marca cualquier irregularidad de la pared y refleja mucho la luz, por lo que se reserva sobre todo para puertas, rodapiés y carpintería." },
+		{ q: "¿Se puede pintar el techo con pintura satinada?", a: "No es lo habitual: el brillo refleja la luz y delata las marcas del rodillo. Para techos se recomienda pintura mate." },
+	],
 	"pintar-una-pared-con-humedad-o-moho": [
 		{ q: "¿Se puede pintar una pared con humedad?", a: "Solo cuando se ha eliminado la causa y la pared está seca. Pintar sobre humedad activa hace que reaparezcan manchas, ampollas o moho." },
 		{ q: "¿La pintura antimoho elimina la humedad?", a: "No. Ayuda a que el moho tarde más en aparecer sobre una superficie seca y limpia, pero no sustituye a reparar la causa ni a ventilar." },

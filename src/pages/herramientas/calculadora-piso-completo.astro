@@ -1,0 +1,206 @@
+---
+import Base from "../../layouts/Base.astro";
+import PieWeb from "../../components/PieWeb.astro";
+
+const MARGEN = 1.1;
+const M2_PUERTA = 1.6;
+const M2_VENTANA = 1.2;
+const litros = (m2: number, rend: number, capas: number) => Math.ceil((m2 / rend) * capas * MARGEN * 2) / 2;
+const fmt = (n: number) => String(Math.round(n * 10) / 10).replace(".", ",");
+
+// Ejemplo calculado al generar la página (mismas reglas que la herramienta).
+const ejemplo = [
+	{ nombre: "Salón", l: 5, a: 4, h: 2.5, p: 1, v: 2 },
+	{ nombre: "Dormitorio", l: 4, a: 3, h: 2.5, p: 1, v: 1 },
+	{ nombre: "Baño", l: 2.5, a: 2, h: 2.5, p: 1, v: 0 },
+].map((r) => {
+	const paredes = 2 * (r.l + r.a) * r.h - r.p * M2_PUERTA - r.v * M2_VENTANA;
+	return { ...r, paredes, techo: r.l * r.a };
+});
+const totP = ejemplo.reduce((s, r) => s + r.paredes, 0);
+const totT = ejemplo.reduce((s, r) => s + r.techo, 0);
+const litrosP = litros(totP, 10, 2);
+const litrosT = litros(totT, 10, 2);
+---
+
+<Base
+	anuncios={true}
+	title="Calculadora de pintura para un piso completo"
+	description="Añade cada habitación con sus medidas y calcula los litros de pintura de todo el piso: paredes y techos por separado, con puertas, ventanas y margen."
+>
+	<header class="ct-top">
+		<div class="ct-in">
+			<a class="ct-brand" href="/">CalculaTuPintura</a>
+			<nav><a href="/">Calculadora</a><a href="/guias/">Guías</a></nav>
+		</div>
+	</header>
+	<main class="ct-main">
+		<nav class="ct-crumbs" aria-label="Migas de pan"><a href="/">Inicio</a> › <span>Calculadora de piso completo</span></nav>
+		<h1>Calculadora de pintura para un piso completo</h1>
+		<p class="ct-lead">
+			Añade <strong>cada habitación</strong> con sus medidas y suma los litros de todo el piso de una vez: paredes y techos por
+			separado, porque casi siempre llevan pinturas distintas. Descuenta puertas y ventanas y añade el margen del 10 %.
+		</p>
+
+		<form id="f" class="ct-form" onsubmit="return false">
+			<div class="ct-opts">
+				<label>Superficie de las paredes
+					<select id="rp">
+						<option value="12">Lisa y poco porosa (12 m²/L)</option>
+						<option value="10" selected>Normal (10 m²/L)</option>
+						<option value="7">Rugosa o gotelé (7 m²/L)</option>
+					</select>
+				</label>
+				<label>Manos
+					<select id="capas"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select>
+				</label>
+				<label class="ct-chk"><input type="checkbox" id="techo" checked /> Pintar también los techos</label>
+			</div>
+			<div class="ct-scroll">
+				<table class="ct-hab">
+					<thead><tr><th>Habitación</th><th>Largo (m)</th><th>Ancho (m)</th><th>Alto (m)</th><th>Puertas</th><th>Ventanas</th><th></th></tr></thead>
+					<tbody id="filas"></tbody>
+				</table>
+			</div>
+			<p><button type="button" id="add" class="ct-btn">+ Añadir habitación</button></p>
+			<div id="res" class="ct-res" aria-live="polite"></div>
+		</form>
+		<p class="ct-note">Cada puerta descuenta {fmt(M2_PUERTA)} m² y cada ventana {fmt(M2_VENTANA)} m² (medidas medias). Si las tuyas son muy distintas, usa la <a href="/">calculadora principal</a> y mete cada hueco con sus medidas.</p>
+
+		<h2>Cómo se calcula</h2>
+		<p>Para cada habitación, las paredes miden <strong>perímetro × alto</strong> (2 × (largo + ancho) × alto) menos los huecos de puertas y ventanas. El techo mide <strong>largo × ancho</strong>. Después se suman todas las habitaciones y se aplica la misma fórmula de la calculadora principal:</p>
+		<p class="ct-formula">litros = (superficie ÷ rendimiento) × manos × 1,10, redondeado hacia arriba a medio litro</p>
+		<p>El 10 % extra cubre retoques y lo que se queda en el rodillo y la bandeja. Los rendimientos (12, 10 y 7 m²/L) son valores orientativos: consulta el que indica tu pintura en la etiqueta, como explica la guía sobre las <a href="/guias/clases-de-pintura-une-en-13300/">clases de pintura UNE-EN 13300</a>.</p>
+
+		<h2>Ejemplo: un piso de tres estancias</h2>
+		<p>Un salón de 5 × 4 m, un dormitorio de 4 × 3 m y un baño de 2,5 × 2 m, todos con 2,5 m de alto, a dos manos y con rendimiento normal (10 m²/L):</p>
+		<div class="ct-scroll">
+			<table>
+				<thead><tr><th>Habitación</th><th>Paredes (m²)</th><th>Techo (m²)</th></tr></thead>
+				<tbody>
+					{ejemplo.map((r) => (
+						<tr><td>{r.nombre} <small>({r.p} puerta{r.p === 1 ? "" : "s"}, {r.v} ventana{r.v === 1 ? "" : "s"})</small></td><td>{fmt(r.paredes)}</td><td>{fmt(r.techo)}</td></tr>
+					))}
+					<tr><td><strong>Total</strong></td><td><strong>{fmt(totP)}</strong></td><td><strong>{fmt(totT)}</strong></td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p>Salen <strong>{fmt(litrosP)} L para las paredes</strong> y <strong>{fmt(litrosT)} L para los techos</strong>. Para repartirlos en botes sin pasarte, usa la herramienta de <a href="/herramientas/combinar-botes/">combinar botes</a>.</p>
+
+		<h2>Consejos para calcular un piso entero</h2>
+		<ul>
+			<li><strong>Agrupa por color.</strong> Si el salón y el pasillo llevan el mismo color, súmalos y compra un solo lote: evitas diferencias de tono.</li>
+			<li><strong>Techos y paredes aparte.</strong> Los techos suelen ir en blanco mate; las paredes, en el color que elijas. Por eso la herramienta los da por separado.</li>
+			<li><strong>Baño y cocina.</strong> Piden pintura resistente a la humedad y a la limpieza: mira la guía de <a href="/guias/pintura-para-cocina-y-bano/">pintura para cocina y baño</a>.</li>
+			<li><strong>Paredes nuevas, reparadas o muy oscuras.</strong> Necesitan imprimación o más manos: calcula en <a href="/guias/cuanta-imprimacion-necesito/">cuánta imprimación necesito</a>.</li>
+			<li><strong>Presupuesto.</strong> Con los litros puedes estimar el material; para el coste con pintor, mira <a href="/guias/cuanto-cuesta-pintar-un-piso/">cuánto cuesta pintar un piso</a>.</li>
+		</ul>
+	</main>
+	<PieWeb />
+	<script is:inline>
+		(function () {
+			var M2_PUERTA = 1.6, M2_VENTANA = 1.2, MARGEN = 1.1;
+			var filas = document.getElementById("filas");
+			function fmt(n) { return String(Math.round(n * 10) / 10).replace(".", ","); }
+			function litros(m2, rend, capas) { return Math.ceil((m2 / rend) * capas * MARGEN * 2) / 2; }
+			function num(el) { var v = parseFloat(String(el.value).replace(",", ".")); return v > 0 ? v : 0; }
+			function addRow(n, l, a, h, p, v) {
+				var tr = document.createElement("tr");
+				tr.innerHTML =
+					'<td><input class="n" type="text" maxlength="30" aria-label="Nombre de la habitación"></td>' +
+					'<td><input class="l" type="number" inputmode="decimal" min="0" step="0.1" aria-label="Largo en metros"></td>' +
+					'<td><input class="a" type="number" inputmode="decimal" min="0" step="0.1" aria-label="Ancho en metros"></td>' +
+					'<td><input class="h" type="number" inputmode="decimal" min="0" step="0.1" aria-label="Alto en metros"></td>' +
+					'<td><input class="p" type="number" inputmode="numeric" min="0" max="10" step="1" aria-label="Número de puertas"></td>' +
+					'<td><input class="v" type="number" inputmode="numeric" min="0" max="10" step="1" aria-label="Número de ventanas"></td>' +
+					'<td><button type="button" class="ct-x" aria-label="Quitar habitación">✕</button></td>';
+				tr.querySelector(".n").value = n; tr.querySelector(".l").value = l; tr.querySelector(".a").value = a;
+				tr.querySelector(".h").value = h; tr.querySelector(".p").value = p; tr.querySelector(".v").value = v;
+				tr.querySelector(".ct-x").addEventListener("click", function () { tr.remove(); calcular(); });
+				filas.appendChild(tr);
+			}
+			function calcular() {
+				var rp = parseFloat(document.getElementById("rp").value);
+				var capas = parseFloat(document.getElementById("capas").value);
+				var conTecho = document.getElementById("techo").checked;
+				var totP = 0, totT = 0, n = 0, lista = [];
+				Array.prototype.forEach.call(filas.querySelectorAll("tr"), function (tr, i) {
+					var l = num(tr.querySelector(".l")), a = num(tr.querySelector(".a")), h = num(tr.querySelector(".h"));
+					var p = num(tr.querySelector(".p")), v = num(tr.querySelector(".v"));
+					if (!(l > 0 && a > 0 && h > 0)) return;
+					var par = Math.max(0, 2 * (l + a) * h - p * M2_PUERTA - v * M2_VENTANA);
+					var te = l * a;
+					totP += par; totT += te; n++;
+					lista.push({ nombre: tr.querySelector(".n").value || ("Habitación " + (i + 1)), par: par, te: te });
+				});
+				var out = document.getElementById("res");
+				if (!n) { out.textContent = "Rellena el largo, el ancho y el alto de al menos una habitación."; return; }
+				var lp = litros(totP, rp, capas), lt = conTecho ? litros(totT, 10, capas) : 0;
+				out.innerHTML = "";
+				var t = document.createElement("table");
+				t.innerHTML = "<thead><tr><th>Habitación</th><th>Paredes (m²)</th><th>Techo (m²)</th></tr></thead>";
+				var tb = document.createElement("tbody");
+				lista.forEach(function (r) {
+					var f = document.createElement("tr");
+					var c1 = document.createElement("td"); c1.textContent = r.nombre;
+					var c2 = document.createElement("td"); c2.textContent = fmt(r.par);
+					var c3 = document.createElement("td"); c3.textContent = conTecho ? fmt(r.te) : "—";
+					f.appendChild(c1); f.appendChild(c2); f.appendChild(c3); tb.appendChild(f);
+				});
+				t.appendChild(tb); out.appendChild(t);
+				var p1 = document.createElement("p");
+				p1.innerHTML = "<strong>Paredes:</strong> " + fmt(totP) + " m² → <strong>" + fmt(lp) + " L</strong>";
+				out.appendChild(p1);
+				if (conTecho) {
+					var p2 = document.createElement("p");
+					p2.innerHTML = "<strong>Techos:</strong> " + fmt(totT) + " m² → <strong>" + fmt(lt) + " L</strong> <small>(rendimiento 10 m²/L)</small>";
+					out.appendChild(p2);
+				}
+				var p3 = document.createElement("p");
+				p3.innerHTML = "Para repartir estos litros en botes, usa <a href=\"/herramientas/combinar-botes/\">combinar botes</a>.";
+				out.appendChild(p3);
+			}
+			addRow("Salón", 5, 4, 2.5, 1, 2);
+			addRow("Dormitorio", 4, 3, 2.5, 1, 1);
+			addRow("Baño", 2.5, 2, 2.5, 1, 0);
+			document.getElementById("add").addEventListener("click", function () { addRow("", "", "", 2.5, 1, 1); });
+			document.getElementById("f").addEventListener("input", calcular);
+			calcular();
+		})();
+	</script>
+	<style>
+		.ct-top { background: var(--color-petrol-ink); }
+		.ct-in { max-width: 46rem; margin: 0 auto; padding: .8rem 1.25rem; display: flex; justify-content: space-between; align-items: center; }
+		.ct-brand { color: #fff; text-decoration: none; font-family: var(--font-display); }
+		.ct-in nav { display: flex; gap: 1.1rem; }
+		.ct-in nav a { color: #cfe3e0; text-decoration: none; font-size: .9rem; }
+		.ct-main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
+		.ct-crumbs { font-size: .85rem; color: var(--color-ink-soft); }
+		.ct-main h1 { margin: 1rem 0 .8rem; font-size: clamp(1.7rem, 4.2vw, 2.4rem); }
+		.ct-main h2 { margin: 2.2rem 0 .8rem; font-size: 1.35rem; }
+		.ct-lead { font-size: 1.1rem; }
+		.ct-main p, .ct-main li { color: var(--color-ink-soft); }
+		.ct-formula { background: var(--color-bg-panel); border-left: 4px solid var(--color-ochre); padding: .7rem 1rem; color: var(--color-ink) !important; }
+		.ct-form { background: var(--color-bg-panel); border: 1px solid var(--color-line); border-left: 6px solid var(--color-ochre); border-radius: 10px; padding: 1.2rem 1.4rem; margin: 1.4rem 0 .8rem; }
+		.ct-opts { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; margin-bottom: 1rem; align-items: end; }
+		.ct-opts label { font-weight: 700; display: flex; flex-direction: column; gap: .3rem; }
+		.ct-opts .ct-chk { flex-direction: row; font-weight: 400; align-items: center; gap: .4rem; }
+		.ct-form select, .ct-form input { font: inherit; padding: .35rem .5rem; border: 1px solid var(--color-line); border-radius: 8px; background: #fff; }
+		.ct-hab { width: 100%; border-collapse: collapse; font-size: .9rem; }
+		.ct-hab th { text-align: left; padding: .3rem .3rem; font-size: .8rem; }
+		.ct-hab td { padding: .25rem .3rem; border: 0; }
+		.ct-hab input { width: 100%; min-width: 3.6rem; }
+		.ct-hab input.n { min-width: 6.5rem; }
+		.ct-btn { font: inherit; font-weight: 700; padding: .5rem .9rem; border-radius: 8px; border: 1px solid var(--color-line); background: #fff; cursor: pointer; }
+		.ct-x { border: 0; background: transparent; cursor: pointer; font-size: 1rem; color: var(--color-ink-soft); }
+		.ct-res { margin-top: 1rem; border-top: 1px solid var(--color-line); padding-top: .8rem; }
+		.ct-res p { margin: .3rem 0; color: var(--color-ink); }
+		.ct-note { font-size: .9rem; }
+		.ct-scroll { overflow-x: auto; }
+		.ct-main table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+		.ct-main th, .ct-main td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+		.ct-main th { background: var(--color-bg-panel); }
+		.ct-main .ct-hab td, .ct-main .ct-hab th { border-bottom: 0; }
+		.ct-main .ct-hab th { background: transparent; }
+	</style>
+</Base>

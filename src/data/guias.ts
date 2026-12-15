@@ -1,10 +1,11 @@
-export type Guia = { slug: string; titulo: string; corto: string; tipo: "Cálculo" | "Por estancia" | "Consejos"; grupo?: string };
+export type Guia = { slug: string; titulo: string; corto: string; tipo: "Cálculo" | "Por estancia" | "Consejos"; grupo?: string; pub?: string; mod?: string };
 export const guias: Guia[] = [
 	{ slug: "cuantos-litros-de-pintura-por-m2", titulo: "¿Cuántos litros de pintura por m²?", corto: "Litros por m²", tipo: "Cálculo" , grupo: "Dudas generales" },
-	{ slug: "pintar-una-pared-con-humedad-o-moho", titulo: "¿Se puede pintar una pared con humedad o moho?", corto: "Pared con humedad o moho", tipo: "Consejos", grupo: "Dudas generales" },
-	{ slug: "cuanto-tarda-en-secar-el-yeso-antes-de-pintar", titulo: "¿Cuánto tarda en secar el yeso antes de pintar?", corto: "Secado del yeso", tipo: "Consejos" , grupo: "Dudas generales" },
-	{ slug: "cuanta-imprimacion-necesito", titulo: "¿Cuánta imprimación necesito para pintar?", corto: "Cuánta imprimación", tipo: "Cálculo" , grupo: "Dudas generales" },
-	{ slug: "clases-de-pintura-une-en-13300", titulo: "Clases de pintura UNE-EN 13300: cómo leer la etiqueta", corto: "Clases UNE-EN 13300", tipo: "Consejos" , grupo: "Dudas generales" },
+	{ slug: "pintura-mate-satinada-o-brillante", titulo: "Pintura mate, satinada o brillante: ¿cuál elegir?", corto: "Mate, satinada o brillante", tipo: "Consejos", grupo: "Dudas generales", pub: "2026-12-15", mod: "2026-12-15" },
+	{ slug: "pintar-una-pared-con-humedad-o-moho", titulo: "¿Se puede pintar una pared con humedad o moho?", corto: "Pared con humedad o moho", tipo: "Consejos", grupo: "Dudas generales", pub: "2026-12-14", mod: "2026-12-14" },
+	{ slug: "cuanto-tarda-en-secar-el-yeso-antes-de-pintar", titulo: "¿Cuánto tarda en secar el yeso antes de pintar?", corto: "Secado del yeso", tipo: "Consejos" , grupo: "Dudas generales", pub: "2026-12-08", mod: "2026-12-08" },
+	{ slug: "cuanta-imprimacion-necesito", titulo: "¿Cuánta imprimación necesito para pintar?", corto: "Cuánta imprimación", tipo: "Cálculo" , grupo: "Dudas generales", pub: "2026-12-02", mod: "2026-12-02" },
+	{ slug: "clases-de-pintura-une-en-13300", titulo: "Clases de pintura UNE-EN 13300: cómo leer la etiqueta", corto: "Clases UNE-EN 13300", tipo: "Consejos" , grupo: "Dudas generales", pub: "2026-12-02", mod: "2026-12-02" },
 	{ slug: "cuantos-metros-pinta-un-bote-de-pintura", titulo: "¿Cuántos m² pinta un bote de pintura?", corto: "Cuántos m² pinta un bote", tipo: "Cálculo" , grupo: "Dudas generales" },
 	{ slug: "cuanta-pintura-para-una-habitacion", titulo: "¿Cuánta pintura para una habitación?", corto: "Una habitación", tipo: "Por estancia" , grupo: "Paredes" },
 	{ slug: "cuanta-pintura-para-un-dormitorio", titulo: "¿Cuánta pintura para un dormitorio?", corto: "Un dormitorio", tipo: "Por estancia" , grupo: "Paredes" },

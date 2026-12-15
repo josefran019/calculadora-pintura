@@ -9,11 +9,17 @@ import Rodillo from "../components/Rodillo.astro";
 import GuiasLista from "../components/GuiasLista.astro";
 import PieWeb from "../components/PieWeb.astro";
 import { faqs } from "../data/faqs";
+import { guias } from "../data/guias";
 const { title, description, h1 } = Astro.props;
 const actual = Astro.url.pathname.replace(/\/$/, "");
 const slug = actual.replace(/^\/guias\//, "");
 const esIndice = actual === "/guias";
 const preguntas = faqs[slug] ?? [];
+const meta = guias.find((g) => g.slug === slug);
+const fPub = meta?.pub ?? "2026-10-24";
+const fMod = meta?.mod ?? "2026-12-02";
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const fechaTxt = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return `${d} de ${MESES[m - 1]} de ${y}`; };
 const base = "https://calculatupintura.com";
 const migas = {
 	"@context": "https://schema.org",
@@ -63,8 +69,8 @@ const ld = {
 	headline: h1,
 	description,
 	inLanguage: "es",
-	datePublished: "2026-10-24",
-	dateModified: "2026-12-02",
+	datePublished: fPub,
+	dateModified: fMod,
 	mainEntityOfPage: url,
 	author: { "@type": "Person", name: "Jose", url: base + "/sobre" },
 	publisher: { "@type": "Organization", name: "CalculaTuPintura", url: "https://calculatupintura.com/" },
@@ -86,7 +92,7 @@ const ld = {
 				</nav>
 				<p class="g-eyebrow">Guía de pintura</p>
 				<h1>{h1}</h1>
-				{!esIndice && <p class="g-by">Por <a href="/sobre">Jose</a> · Actualizado el 2 de diciembre de 2026</p>}
+				{!esIndice && <p class="g-by">Por <a href="/sobre">Jose</a> · Actualizado el {fechaTxt(fMod)}</p>}
 			</div>
 			<Rodillo class="g-illu" />
 		</div>

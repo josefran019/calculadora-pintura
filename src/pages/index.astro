@@ -1,54 +1,63 @@
 ---
 import Base from "../layouts/Base.astro";
-import Rodillo from "../components/Rodillo.astro";
-import GuiasLista from "../components/GuiasLista.astro";
+import Cabecera from "../components/Cabecera.astro";
+import PieWeb from "../components/PieWeb.astro";
+import { guias, grupos } from "../data/guias";
+import { litros, fmt, ENVASES } from "../lib/pintura";
+const tabla = [10, 20, 30, 40, 50, 60, 80, 100];
+const COLORES = [["#e9e2d0", "Hueso"], ["#d9b27a", "Arena"], ["#d98e6b", "Terracota"], ["#a9bfa0", "Salvia"], ["#7fa9a8", "Petróleo claro"], ["#9db4cf", "Azul gris"], ["#c9a9b4", "Malva"], ["#6d7f8c", "Pizarra"]];
+const preguntas = [
+	{ q: "¿Cuántas capas de pintura necesito?", a: "Lo habitual son dos capas, sobre todo si cambias de color o la pared es nueva. Con una pared ya pintada de un color parecido y en buen estado, a veces basta con una." },
+	{ q: "¿Por qué mi bote dice un rendimiento distinto?", a: "Cada fabricante formula su pintura de forma distinta: en las fichas técnicas hay desde 5 hasta 14 m² por litro. Si el envase indica un rendimiento concreto, elige «Otro: el rendimiento de mi bote» y escribe ese dato." },
+	{ q: "¿Puedo poner un tipo de superficie distinto por pared?", a: "Sí. En el modo «Pared a pared» cada pared tiene su propio tipo de superficie, así que puedes mezclar una pared lisa con otra de gotelé y el resultado tiene en cuenta cada una por separado." },
+	{ q: "¿Qué tamaño de bote me conviene comprar?", a: "El grande suele salir más barato por litro, así que la calculadora elige la combinación de botes más económica para tus litros. Compra toda la pintura de una vez para que el tono sea idéntico en todas las paredes." },
+	{ q: "¿Cómo descuento puertas y ventanas?", a: "En «Una habitación» solo tienes que decir cuántas hay: cada puerta descuenta 1,6 m² y cada ventana 1,44 m². Si las tuyas tienen otro tamaño, usa «Pared a pared» y escribe sus medidas." },
+	{ q: "¿Puedo incluir el techo?", a: "Sí. Marca «Pintar también el techo». Los litros del techo salen aparte, porque suele llevar otra pintura." },
+	{ q: "¿Cuántos litros necesito para una habitación de 12 m²?", a: "Una habitación de 4 × 3 m y 2,5 m de alto, con una puerta y una ventana, necesita 7,5 litros para las paredes a dos capas en yeso normal, y 2,5 litros más para el techo. Si las paredes ya están pintadas y son lisas, bastan 6 litros." },
+	{ q: "¿Cuánto tarda en secar la pintura entre capas?", a: "Las pinturas plásticas de interior suelen necesitar entre 2 y 4 horas entre capas, pero depende de la temperatura, la humedad y el producto. Consulta siempre el tiempo que indica el envase. La calculadora cuenta solo el tiempo de aplicación, no el secado." },
+	{ q: "¿Hay que dar imprimación antes de pintar?", a: "Es recomendable sobre yeso nuevo, superficies muy absorbentes, manchas o cuando cambias de un color oscuro a uno claro. Una buena base suele reducir el consumo de la pintura final y mejora el acabado." },
+];
 ---
 
 <Base
-	title="Calculadora de pintura: litros necesarios | CalculaTuPintura"
-	description="Calcula en segundos cuántos litros de pintura necesitas según los metros cuadrados, el tipo de superficie y el número de capas. Gratis y sin registro."
+	title="Calculadora de pintura: litros y botes por habitación"
+	description="Pon el largo, ancho y alto de tu habitación y te dice cuántos litros de pintura necesitas y qué botes comprar. Gratis, sin registro y con techo aparte."
 >
-	<header class="topbar">
-		<div class="wrap topbar-inner">
-			<span class="brand">
-				<span class="brand-swatch" aria-hidden="true"></span>
-				CalculaTuPintura
-			</span>
-			<nav class="topnav">
-				<a href="#calculadora">Calculadora</a>
-				<a href="#como-funciona">Cómo funciona</a>
-				<a href="#faq">Preguntas</a>
-			</nav>
-		</div>
-	</header>
-
+	<Cabecera />
 	<main>
 		<section class="hero" id="calculadora">
-			<div class="wrap hero-grid">
+			<div class="wrap">
 				<div class="hero-text">
-					<p class="eyebrow">Calculadora gratuita · Sin registro</p>
-					<h1>¿Cuánta pintura<br />necesitas comprar?</h1>
-					<p class="hero-lede">
-						Añade cada pared con su propio tipo de superficie. Te
-						decimos los litros exactos, cuántos botes comprar y cuánto
-						tiempo te llevará.
-					</p>
-					<ul class="hero-badges">
-						<li>Gratis</li>
-						<li>Sin registro</li>
-						<li>Resultado al instante</li>
-					</ul>
-					<div class="hero-art" aria-hidden="true">
-						<Rodillo class="hero-roller" />
-						<div class="hero-swatches">
-							<span style="background:#c98a2b"></span><span style="background:#2b6e6e"></span><span style="background:#a83e2c"></span><span style="background:#6b7a55"></span><span style="background:#f6f4ee"></span>
-						</div>
-					</div>
+					<h1>Calculadora de pintura</h1>
+					<p class="hero-lede">Cuántos litros necesitas, qué botes comprar y cuánto vas a tardar.</p>
 				</div>
+				<div class="calc">
+					<div class="calc-in">
+						<div class="tabs" role="group" aria-label="Qué quieres calcular">
+							<button type="button" data-modo="hab" aria-pressed="true">Una habitación</button>
+							<button type="button" data-modo="m2" aria-pressed="false">Ya sé los m²</button>
+							<button type="button" data-modo="pared" aria-pressed="false">Pared a pared</button>
+						</div>
 
-				<div class="calc-panel">
-					<div class="field-group">
-						<label>Paredes a pintar</label>
+						<div data-panel="hab">
+							<div class="fila3">
+								<label>Largo (m)<input type="number" inputmode="decimal" id="h-largo" min="0" step="any" value="4" /></label>
+								<label>Ancho (m)<input type="number" inputmode="decimal" id="h-ancho" min="0" step="any" value="3" /></label>
+								<label>Alto (m)<input type="number" inputmode="decimal" id="h-alto" min="0" step="any" value="2.5" /></label>
+							</div>
+							<div class="fila2">
+								<div class="paso"><span id="lp">Puertas</span><div><button type="button" data-paso="h-puertas" data-d="-1" aria-label="Quitar una puerta">−</button><output id="h-puertas" aria-labelledby="lp">1</output><button type="button" data-paso="h-puertas" data-d="1" aria-label="Añadir una puerta">+</button></div></div>
+								<div class="paso"><span id="lv">Ventanas</span><div><button type="button" data-paso="h-ventanas" data-d="-1" aria-label="Quitar una ventana">−</button><output id="h-ventanas" aria-labelledby="lv">1</output><button type="button" data-paso="h-ventanas" data-d="1" aria-label="Añadir una ventana">+</button></div></div>
+							</div>
+							<label class="techo-toggle"><input type="checkbox" id="h-techo" /> Pintar también el techo</label>
+						</div>
+
+						<div data-panel="m2" hidden>
+							<label>Metros cuadrados que vas a pintar<input type="number" inputmode="decimal" id="m-m2" min="0" step="any" value="40" /></label>
+							<p class="ayuda">Son los metros de pared, no los del suelo. Una habitación de 12 m² de suelo tiene unos 32 m² de pared.</p>
+						</div>
+
+						<div data-panel="pared" hidden>
 						<div id="walls-container" class="walls-container">
 							<div class="wall-card" data-wall-row>
 								<div class="wall-card-top">
@@ -87,7 +96,7 @@ import GuiasLista from "../components/GuiasLista.astro";
 								<div class="huecos-section">
 									<div class="huecos-header">
 										<span class="wall-field-label">Huecos en esta pared</span>
-										<span class="huecos-btns"><button type="button" class="link-btn huecos-add" data-add-hueco="puerta">+ Puerta</button><button type="button" class="link-btn huecos-add" data-add-hueco="ventana">+ Ventana</button><button type="button" class="link-btn huecos-add" data-add-hueco="">+ Añadir hueco</button></span>
+										<span class="huecos-btns"><button type="button" class="link-btn huecos-add" data-add-hueco="puerta">+ Puerta</button><button type="button" class="link-btn huecos-add" data-add-hueco="ventana">+ Ventana</button></span>
 									</div>
 									<div class="huecos-list" data-huecos-list></div>
 								</div>
@@ -118,20 +127,7 @@ import GuiasLista from "../components/GuiasLista.astro";
 							</div>
 						</div>
 
-						<p class="superficie-total">
-							Superficie total (paredes y techo): <strong id="superficie-total-value">0 m²</strong>
-						</p>
-
-						<div class="preview-block">
-							<div class="preview-header">
-								<p class="preview-label">Vista previa (orientativa, no a escala real)</p>
-								<div class="preview-actions">
-									<button type="button" class="link-btn" id="download-preview">⇩ Descargar imagen</button>
-									<button type="button" class="link-btn" id="expand-preview">⤢ Ampliar</button>
-								</div>
-							</div>
-							<div class="preview-floor" id="preview-floor"></div>
-
+							<p class="superficie-total">Superficie total: <strong id="superficie-total-value">0 m²</strong></p>
 							<div class="muebles-section">
 								<div class="huecos-header">
 									<span class="wall-field-label">Muebles de referencia (opcional)</span>
@@ -140,48 +136,80 @@ import GuiasLista from "../components/GuiasLista.astro";
 								<div class="muebles-list" id="muebles-list"></div>
 							</div>
 						</div>
+
+						<div id="sup-campo">
+							<label>Tipo de pared
+								<select id="sup">
+									<option value="12">Lisa y ya pintada (12 m²/L)</option>
+									<option value="10" selected>Yeso normal (10 m²/L)</option>
+									<option value="7">Gotelé o porosa (7 m²/L)</option>
+									<option value="custom">Otro: el rendimiento de mi bote</option>
+								</select>
+							</label>
+							<label id="sup-rend-campo" hidden>Rendimiento de tu bote (m²/L)<input type="number" inputmode="decimal" id="sup-rend" min="1" step="any" placeholder="Lo pone en la etiqueta" /></label>
+						</div>
+
+						<fieldset class="field-group">
+							<legend>Capas</legend>
+							<div class="toggle-group">
+								<button type="button" class="toggle-btn" data-manos="1" aria-pressed="false">1</button>
+								<button type="button" class="toggle-btn" data-manos="2" aria-pressed="true">2</button>
+								<button type="button" class="toggle-btn" data-manos="3" aria-pressed="false">3</button>
+							</div>
+						</fieldset>
+
+						<details class="mas-op">
+							<summary>Precio, envases y experiencia</summary>
+							<label>Precio por litro (opcional)<input type="number" inputmode="decimal" id="precio-litro" min="0" step="any" placeholder="Ej. 4,50" /></label>
+							<label>Envases<select id="envase">{Object.entries(ENVASES).map(([k, e]) => <option value={k}>{e.nombre}</option>)}</select></label>
+							<fieldset class="field-group">
+								<legend>Tu experiencia pintando</legend>
+								<div class="toggle-group">
+									<button type="button" class="toggle-btn" data-exp="9" aria-pressed="true">Poca</button>
+									<button type="button" class="toggle-btn" data-exp="15" aria-pressed="false">Bastante</button>
+								</div>
+							</fieldset>
+						</details>
 					</div>
 
-					<fieldset class="field-group">
-						<legend>Número de capas</legend>
-						<div class="toggle-group" role="radiogroup" aria-label="Número de capas">
-							<button type="button" class="toggle-btn" data-manos="1" aria-pressed="false">1 capa</button>
-							<button type="button" class="toggle-btn" data-manos="2" aria-pressed="true">2 capas</button>
-							<button type="button" class="toggle-btn" data-manos="3" aria-pressed="false">3 capas</button>
+					<div class="calc-out">
+						<div class="result-panel" id="result-panel" aria-live="polite">
+							<p class="result-label">Necesitas</p>
+							<p class="result-value"><span id="result-litros">—</span><span class="result-unit">{" "}litros</span></p>
+							<ul class="result-lista" id="result-lista"></ul>
+							<p class="result-coste" id="result-coste" hidden></p>
+							<p class="result-time"><span id="result-m2"></span> · <strong id="result-tiempo">—</strong> de rodillo, sin contar secado</p>
+							<div class="result-acc"><button type="button" id="compartir">Compartir resultado</button><span id="compartido" role="status"></span></div>
 						</div>
-					</fieldset>
-
-					<fieldset class="field-group">
-						<legend>Tu experiencia pintando</legend>
-						<div class="toggle-group" role="radiogroup" aria-label="Experiencia">
-							<button type="button" class="toggle-btn" data-exp="6" aria-pressed="true">Principiante</button>
-							<button type="button" class="toggle-btn" data-exp="12" aria-pressed="false">Con experiencia</button>
+						<div class="dibujo" id="dibujo-hab">
+							<div id="hab-svg"></div>
+							<div class="paleta" role="group" aria-label="Prueba un color">
+								{COLORES.map(([c, n], i) => <button type="button" data-color={c} style={`--c:${c}`} aria-label={n} title={n} aria-pressed={i === 3 ? "true" : "false"}></button>)}
+								<label class="otro-color" title="Otro color">+<input type="color" id="color-libre" value="#a9bfa0" aria-label="Elegir otro color" /></label>
+							</div>
 						</div>
-					</fieldset>
-
-					<div class="field-group">
-						<label for="precio-litro">Precio por litro (opcional)</label>
-						<div class="precio-input">
-							<span>€</span>
-							<input type="number" id="precio-litro" min="0" step="0.5" placeholder="0" />
+						<div class="preview-block" id="dibujo-pared" hidden>
+							<div class="preview-header">
+								<p class="preview-label">Vista previa orientativa. Arrastra huecos y muebles para moverlos.</p>
+								<div class="preview-actions">
+									<button type="button" class="link-btn" id="download-preview">Descargar</button>
+									<button type="button" class="link-btn" id="expand-preview">Ampliar</button>
+								</div>
+							</div>
+							<div class="preview-floor" id="preview-floor"></div>
 						</div>
 					</div>
+				</div>
+			</div>
+		</section>
 
-					<div class="result-panel" id="result-panel">
-						<p class="result-label">Necesitas comprar</p>
-						<p class="result-value"><span id="result-litros">—</span><span class="result-unit">litros</span></p>
-						<p class="result-cans" id="result-cans"></p>
-						<p class="result-coste" id="result-coste" hidden></p>
-						<div class="result-divider"></div>
-						<p class="result-time">
-							Tiempo estimado: <strong id="result-tiempo">—</strong>
-						</p>
-						<p class="result-note">
-							Incluye un 10% extra de margen de pintura. El tiempo es
-							solo de aplicación: no cuenta el secado entre capas
-							(consulta el envase, suele ser de 2 a 4 horas).
-						</p>
-					</div>
+		<section class="content">
+			<div class="wrap">
+				<h2>Otras herramientas</h2>
+				<div class="tarjetas">
+					<a href="/herramientas/calculadora-piso-completo/"><strong>Piso completo</strong><span>Suma todas las habitaciones y separa paredes y techos.</span></a>
+					<a href="/herramientas/combinar-botes/"><strong>Combinar botes</strong><span>Qué tamaños juntar para que sobre lo mínimo.</span></a>
+					<a href="/herramientas/comparador-rendimiento/"><strong>Comparador de rendimiento</strong><span>Los m² por litro que declara cada marca, y tus litros con cada una.</span></a>
 				</div>
 			</div>
 		</section>
@@ -189,6 +217,13 @@ import GuiasLista from "../components/GuiasLista.astro";
 		<section class="content" id="como-funciona">
 			<div class="wrap content-grid">
 				<article>
+					<h2>Litros de pintura según los metros</h2>
+					<p>Metros de pared, sin puertas ni ventanas, a dos capas y con un 10 % de margen.</p>
+					<div class="tabla-scroll"><table class="yield-table">
+						<thead><tr><th>Pared</th><th>Lisa, ya pintada</th><th>Yeso normal</th><th>Gotelé</th></tr></thead>
+						<tbody>{tabla.map((m) => <tr><td>{m} m²</td><td>{fmt(litros(m, 12, 2))} L</td><td>{fmt(litros(m, 10, 2))} L</td><td>{fmt(litros(m, 7, 2))} L</td></tr>)}</tbody>
+					</table></div>
+
 					<h2>Cómo se calcula</h2>
 					<p>
 						El cálculo parte de una idea sencilla: cada litro de pintura
@@ -244,7 +279,7 @@ import GuiasLista from "../components/GuiasLista.astro";
 						rendimiento real depende del fabricante: revisa siempre el
 						dato que indica el propio envase para ese producto
 						concreto. El tiempo estimado usa una velocidad orientativa
-						de 6 m²/h para principiantes y 12 m²/h con experiencia;
+						de 9 m² por hora y capa con poca experiencia y 15 con bastante;
 						varía mucho según la preparación previa y el tipo de
 						rodillo o brocha.
 					</p>
@@ -261,15 +296,10 @@ import GuiasLista from "../components/GuiasLista.astro";
 				</article>
 
 				<aside class="about-card">
-					<h3>Sobre esta calculadora</h3>
-					<p>
-						Hecha por un estudiante de Grado en Edificación (ETSIE,
-						Universidad de Granada). La fórmula usa los rendimientos
-						estándar del sector de la construcción; no sustituye la
-						recomendación del fabricante de tu pintura ni el consejo de
-						un profesional para trabajos complejos.
-					</p>
-					<p class="about-updated">Actualizado 2026</p>
+					<h3>Quién hace esta web</h3>
+					<p>Soy Jose y estudio el Grado en Edificación en la ETSIE de Granada. Los cálculos usan los rendimientos habituales del sector y los que publican los fabricantes en sus fichas técnicas.</p>
+					<p>No sustituyen la etiqueta de tu pintura ni el criterio de un profesional en trabajos complejos.</p>
+					<p><a href="/sobre/">Cómo se hacen y se revisan los cálculos</a></p>
 				</aside>
 			</div>
 		</section>
@@ -277,8 +307,15 @@ import GuiasLista from "../components/GuiasLista.astro";
 		<section class="content" id="guias">
 			<div class="wrap">
 				<h2>Guías de pintura</h2>
-				<p class="guias-intro">Tablas, ejemplos y consejos para calcular cuánta pintura comprar en cada caso. Empieza por <a href="/guias/cuantos-litros-de-pintura-necesito/">¿cuántos litros de pintura necesito?</a> o <a href="/guias/">mira todas las guías</a>.</p>
-				<GuiasLista abiertos={true} />
+				<p class="guias-intro">Una duda concreta por guía, con tablas y ejemplos resueltos.</p>
+				<div class="guias-col">
+					{grupos.map((gr) => (
+						<div>
+							<h3>{gr}</h3>
+							<ul>{guias.filter((g) => g.grupo === gr).map((g) => <li><a href={`/guias/${g.slug}/`}>{g.corto}</a></li>)}</ul>
+						</div>
+					))}
+				</div>
 			</div>
 		</section>
 
@@ -286,177 +323,28 @@ import GuiasLista from "../components/GuiasLista.astro";
 			<div class="wrap">
 				<h2>Preguntas frecuentes</h2>
 				<div class="faq-list">
-					<details>
-						<summary>¿Cuántas capas de pintura necesito?</summary>
-						<p>
-							Lo habitual son dos capas, sobre todo si cambias de color
-							o la pared es nueva. Con una pared ya pintada de un color
-							parecido y en buen estado, a veces basta con una.
-						</p>
-					</details>
-					<details>
-						<summary>¿Por qué mi bote dice un rendimiento distinto?</summary>
-						<p>
-							Cada fabricante formula su pintura de forma distinta:
-							las de gama alta suelen cubrir más por litro que las
-							económicas. Si el envase indica un rendimiento
-							concreto, úsalo: en el desplegable de cada pared elige
-							«Otro: el rendimiento de mi bote» y escribe el dato de la
-							etiqueta para un resultado más preciso.
-						</p>
-					</details>
-					<details>
-						<summary>¿Puedo poner un tipo de superficie distinto por pared?</summary>
-						<p>
-							Sí. Cada pared tiene su propio desplegable de tipo de
-							superficie, así que puedes mezclar, por ejemplo, una
-							pared lisa con otra de gotelé en la misma habitación y
-							el resultado tendrá en cuenta cada una por separado.
-						</p>
-					</details>
-					<details>
-						<summary>¿Qué tamaño de bote me conviene comprar?</summary>
-						<p>
-							Compra siempre toda la pintura de una vez para asegurar
-							que el tono es idéntico en todas las paredes, y
-							redondea hacia arriba: es preferible que sobre un poco
-							a quedarte corto a mitad de faena.
-						</p>
-					</details>
-					<details>
-						<summary>¿Cómo descuento puertas y ventanas?</summary>
-						<p>
-							En cada pared pulsa «+ Añadir hueco» e indica su ancho y su alto. La calculadora resta esa superficie de la pared antes de calcular los litros.
-						</p>
-					</details>
-					<details>
-						<summary>¿Puedo incluir el techo?</summary>
-						<p>
-							Sí. Marca «Incluir también el techo», escribe su largo y su ancho y elige el tipo de superficie. Se suma a los litros, al precio y al tiempo estimado.
-						</p>
-					</details>
-					<details>
-						<summary>¿Cuántos litros necesito para una habitación de 12 m²?</summary>
-						<p>
-							Depende de la altura y de los huecos. Como ejemplo, una habitación de 4 × 3 m con 2,5 m de alto, una puerta y una ventana, pintando paredes y techo con dos capas, necesita unos 8 litros. Introduce tus medidas para el cálculo exacto.
-						</p>
-					</details>
-					<details>
-						<summary>¿Cuánto tarda en secar la pintura entre capas?</summary>
-						<p>
-							Las pinturas plásticas de interior suelen necesitar entre 2 y 4 horas entre capas, pero depende de la temperatura, la humedad y el producto. Consulta siempre el tiempo que indica el envase. La calculadora cuenta solo el tiempo de aplicación, no el secado.
-						</p>
-					</details>
-					<details>
-						<summary>¿Hay que dar imprimación antes de pintar?</summary>
-						<p>
-							Es recomendable sobre yeso nuevo, superficies muy absorbentes, manchas o cuando cambias de un color oscuro a uno claro. Una buena base suele reducir el consumo de la pintura final y mejora el acabado.
-						</p>
-					</details>
+					{preguntas.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
 				</div>
 			</div>
 		</section>
 	</main>
-
-	<footer class="site-footer">
-		<div class="wrap footer-inner">
-			<p>CalculaTuPintura — herramienta gratuita de estimación.</p>
-			<nav class="footer-nav">
-				<a href="/sobre">Sobre mí</a>
-				<a href="/contacto">Contacto</a>
-				<a href="/privacidad">Privacidad</a>
-			</nav>
-		</div>
-	</footer>
+	<PieWeb />
 
 	<script type="application/ld+json" set:html={JSON.stringify({
 		"@context": "https://schema.org",
 		"@type": "WebApplication",
-		"name": "CalculaTuPintura",
-		"url": "https://calculatupintura.com/",
-		"description": "Calculadora gratuita de pintura: litros, botes y tiempo estimado según las medidas, el tipo de superficie y las capas.",
-		"applicationCategory": "UtilitiesApplication",
-		"operatingSystem": "Web",
-		"inLanguage": "es",
-		"offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+		name: "CalculaTuPintura",
+		url: "https://calculatupintura.com/",
+		description: "Calculadora gratuita de pintura: litros, botes y tiempo estimado según las medidas, el tipo de superficie y las capas.",
+		applicationCategory: "UtilitiesApplication",
+		operatingSystem: "Web",
+		inLanguage: "es",
+		offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
 	})} />
 	<script type="application/ld+json" set:html={JSON.stringify({
 		"@context": "https://schema.org",
 		"@type": "FAQPage",
-		"mainEntity": [
-			{
-				"@type": "Question",
-				"name": "¿Cuántas capas de pintura necesito?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Lo habitual son dos capas, sobre todo si cambias de color o la pared es nueva. Con una pared ya pintada de un color parecido y en buen estado, a veces basta con una."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "¿Por qué mi bote dice un rendimiento distinto?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Cada fabricante formula su pintura de forma distinta: las de gama alta suelen cubrir más por litro que las económicas. Si el envase indica un rendimiento concreto, úsalo: en el desplegable de cada pared elige «Otro: el rendimiento de mi bote» y escribe el dato de la etiqueta para un resultado más preciso."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "¿Puedo poner un tipo de superficie distinto por pared?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Sí. Cada pared tiene su propio desplegable de tipo de superficie, así que puedes mezclar, por ejemplo, una pared lisa con otra de gotelé en la misma habitación y el resultado tendrá en cuenta cada una por separado."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "¿Qué tamaño de bote me conviene comprar?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Compra siempre toda la pintura de una vez para asegurar que el tono es idéntico en todas las paredes, y redondea hacia arriba: es preferible que sobre un poco a quedarte corto a mitad de faena."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "¿Cómo descuento puertas y ventanas?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "En cada pared pulsa «+ Añadir hueco» e indica su ancho y su alto. La calculadora resta esa superficie de la pared antes de calcular los litros."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "¿Puedo incluir el techo?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Sí. Marca «Incluir también el techo», escribe su largo y su ancho y elige el tipo de superficie. Se suma a los litros, al precio y al tiempo estimado."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "¿Cuántos litros necesito para una habitación de 12 m²?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Depende de la altura y de los huecos. Como ejemplo, una habitación de 4 × 3 m con 2,5 m de alto, una puerta y una ventana, pintando paredes y techo con dos capas, necesita unos 8 litros. Introduce tus medidas para el cálculo exacto."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "¿Cuánto tarda en secar la pintura entre capas?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Las pinturas plásticas de interior suelen necesitar entre 2 y 4 horas entre capas, pero depende de la temperatura, la humedad y el producto. Consulta siempre el tiempo que indica el envase. La calculadora cuenta solo el tiempo de aplicación, no el secado."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "¿Hay que dar imprimación antes de pintar?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Es recomendable sobre yeso nuevo, superficies muy absorbentes, manchas o cuando cambias de un color oscuro a uno claro. Una buena base suele reducir el consumo de la pintura final y mejora el acabado."
-				}
-			}
-		]
+		mainEntity: preguntas.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 	})} />
 
 	<style is:global>
@@ -464,81 +352,6 @@ import GuiasLista from "../components/GuiasLista.astro";
 			max-width: 72rem;
 			margin: 0 auto;
 			padding-inline: 1.5rem;
-		}
-
-		/* Topbar */
-		.topbar {
-			border-bottom: 1px solid var(--color-line);
-			background: var(--color-bg);
-			position: sticky;
-			top: 0;
-			z-index: 10;
-		}
-		.topbar-inner {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			padding-block: 1.1rem;
-		}
-		.brand {
-			display: flex;
-			align-items: center;
-			gap: 0.6rem;
-			font-family: var(--font-display);
-			font-size: 1.1rem;
-		}
-		.brand-swatch {
-			width: 1.1rem;
-			height: 1.1rem;
-			border-radius: 3px;
-			background: linear-gradient(135deg, var(--color-ochre) 50%, var(--color-petrol) 50%);
-			display: inline-block;
-		}
-		.topnav {
-			display: flex;
-			gap: 1.5rem;
-			font-size: 0.95rem;
-		}
-		.topnav a {
-			text-decoration: none;
-			color: var(--color-ink-soft);
-		}
-		.topnav a:hover {
-			color: var(--color-ink);
-		}
-
-		/* Hero */
-		.hero {
-			padding-block: 3rem 4rem;
-		}
-		.hero-grid {
-			display: grid;
-			grid-template-columns: 1fr;
-			gap: 2.5rem;
-		}
-		@media (min-width: 900px) {
-			.hero-grid {
-				grid-template-columns: 1fr 1fr;
-				align-items: start;
-			}
-		}
-		.eyebrow {
-			font-family: var(--font-mono);
-			font-size: 0.8rem;
-			text-transform: uppercase;
-			letter-spacing: 0.08em;
-			color: var(--color-petrol-ink);
-			margin: 0 0 0.9rem;
-		}
-		h1 {
-			font-size: clamp(2.1rem, 5vw, 3.1rem);
-			color: var(--color-ink);
-		}
-		.hero-lede {
-			margin-top: 1.2rem;
-			font-size: 1.1rem;
-			color: var(--color-ink-soft);
-			max-width: 34rem;
 		}
 
 		/* Calc panel */
@@ -1021,32 +834,6 @@ import GuiasLista from "../components/GuiasLista.astro";
 			font-size: 0.92rem;
 		}
 
-		/* Footer */
-		.site-footer {
-			border-top: 1px solid var(--color-line);
-			padding-block: 1.5rem;
-			margin-top: 1rem;
-		}
-		.footer-inner {
-			display: flex;
-			flex-wrap: wrap;
-			justify-content: space-between;
-			gap: 1rem;
-			font-size: 0.85rem;
-			color: var(--color-ink-soft);
-		}
-		.footer-nav {
-			display: flex;
-			gap: 1.2rem;
-		}
-		.footer-nav a {
-			color: var(--color-ink-soft);
-			text-decoration: none;
-		}
-		.footer-nav a:hover {
-			text-decoration: underline;
-		}
-
 		@media (max-width: 560px) {
 			.wall-card-top {
 				grid-template-columns: 1fr auto 1fr auto;
@@ -1146,26 +933,83 @@ import GuiasLista from "../components/GuiasLista.astro";
 			font-size: 0.72rem;
 		}
 	
-		/* Facelift */
-		.hero-badges { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1.3rem 0 0; }
-		.hero-badges li { margin: 0; padding: .3rem .8rem; border-radius: 99px; background: var(--color-petrol-ink); color: #fff; font-size: .85rem; font-weight: 600; }
-		.hero-art { display: none; }
+		/* Portada */
+		.hero { padding-block: 0 3rem; background: linear-gradient(var(--color-petrol-ink) 15.5rem, transparent 15.5rem); }
+		.hero-text { padding: 2.2rem 0 1.6rem; }
+		h1 { font-size: clamp(2rem, 5vw, 3.1rem); color: #fff; }
+		.hero-lede { margin: .8rem 0 0; font-size: 1.12rem; color: #cfe3e0; }
+		.calc { display: grid; gap: 0; background: var(--color-bg-panel); border: 1px solid var(--color-line); border-radius: 18px; box-shadow: 0 24px 50px -30px rgba(22,58,58,.55); }
+		.calc-in { padding: 1.3rem; display: flex; flex-direction: column; gap: 1.2rem; min-width: 0; }
+		.calc-out { padding: 1.3rem; border-top: 1px solid var(--color-line); min-width: 0; }
 		@media (min-width: 900px) {
-			.hero-art { display: flex; align-items: center; gap: 1.5rem; margin-top: 2rem; padding: 1.2rem 1.4rem; background: var(--color-petrol-ink); border-radius: 14px; max-width: 34rem; }
-			.hero-roller { width: 8.5rem; height: auto; flex: none; }
-			.hero-swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; flex: 1; }
-			.hero-swatches span { aspect-ratio: 1; border-radius: 8px; border: 2px solid rgba(255,255,255,.25); }
+			.calc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+			.calc-in { padding: 1.8rem; }
+			.calc-out { padding: 1.8rem; border-top: 0; border-left: 1px solid var(--color-line); }
+			.calc-out > * { position: relative; }
 		}
-		.guias-intro { color: var(--color-ink-soft); margin: -.3rem 0 1.4rem; max-width: 36rem; }
-		.guias-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .8rem; }
-		.guias-grid li { margin: 0; }
-		.guias-grid a { position: relative; display: block; height: 100%; padding: .95rem 2rem .95rem 1rem; background: var(--color-bg-panel); border: 1px solid var(--color-line); border-radius: 10px; color: var(--color-ink); text-decoration: none; font-weight: 700; line-height: 1.3; transition: transform .15s, border-color .15s; }
-		.guias-grid a:hover { transform: translateY(-2px); border-color: var(--color-petrol); }
-		.guias-grid .arrow { position: absolute; right: 1rem; bottom: .9rem; color: var(--color-petrol); }
-		.chip { display: block; width: fit-content; margin-bottom: .45rem; padding: .1rem .5rem; border-radius: 99px; background: rgba(43,110,110,.14); color: var(--color-petrol-ink); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 400; }
+		.calc-in label { display: grid; gap: .35rem; }
+		.calc-in [data-panel] { display: grid; gap: 1.1rem; }
+		.calc-in [data-panel] > label:not(.techo-toggle) input, .fila3 input, #sup, #sup-rend, .mas-op input, .mas-op select {
+			font: inherit; font-size: 1.1rem; font-weight: 500; width: 100%; padding: .65rem .8rem; border: 1.5px solid var(--color-line); border-radius: 10px; background: #fff; color: var(--color-ink);
+		}
+		.fila3 input { font-family: var(--font-mono); font-size: 1.25rem; }
+		#sup, .mas-op select { font-size: 1rem; }
+		.fila3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+		.fila2 { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+		#sup-campo { display: grid; gap: .8rem; }
+		.paso { display: grid; gap: .35rem; font-size: .92rem; font-weight: 600; }
+		.paso > div { display: grid; grid-template-columns: 2.8rem 1fr 2.8rem; align-items: center; border: 1.5px solid var(--color-line); border-radius: 10px; background: #fff; overflow: hidden; }
+		.paso button { height: 2.8rem; border: 0; background: rgba(43,110,110,.1); color: var(--color-petrol-ink); font-size: 1.3rem; cursor: pointer; }
+		.paso output { text-align: center; font-family: var(--font-mono); font-size: 1.15rem; }
+		.calc-in .techo-toggle { display: flex; }
+		.techo-toggle input { width: 1.15rem; height: 1.15rem; accent-color: var(--color-petrol); }
+		.ayuda { margin: 0; font-size: .88rem; color: var(--color-ink-soft); }
+		.tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: rgba(43,110,110,.1); border-radius: 12px; padding: .25rem; }
+		.tabs button { border: 0; background: none; padding: .65rem .3rem; border-radius: 9px; font-size: .92rem; font-weight: 600; color: var(--color-petrol-ink); cursor: pointer; }
+		.tabs button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 4px rgba(22,58,58,.2); }
+		.toggle-btn[aria-pressed="true"] { background: var(--color-petrol-ink); border-color: var(--color-petrol-ink); color: #fff; }
+		.mas-op { padding: .8rem 1rem; }
+		.mas-op[open] > :not(summary) { margin-top: .9rem; }
+		.result-panel { background: var(--color-petrol-ink); text-align: left; border-radius: 14px; }
+		.result-label { text-transform: none; letter-spacing: 0; font-size: .95rem; color: #cfe3e0; }
+		.result-value { font-size: 3.6rem; line-height: 1.05; color: #f0b95a; margin: .1rem 0 .6rem; }
+		.result-unit { font-family: var(--font-body); font-size: 1.2rem; font-weight: 500; color: #fff; margin-left: .5rem; }
+		legend { margin-bottom: .45rem; }
+		#add-wall { justify-self: start; }
+		.result-lista { list-style: none; margin: 0; padding: 0; }
+		.result-lista li { padding: .55rem 0; border-top: 1px solid rgba(255,255,255,.16); color: #cfe3e0; font-size: .95rem; }
+		.result-lista strong { color: #fff; }
+		.result-coste { font-size: 1.05rem; color: #f0b95a; }
+		.result-time { font-size: .88rem; color: #cfe3e0; margin-top: .6rem; }
+		.result-acc { display: flex; align-items: center; gap: .8rem; margin-top: .9rem; font-size: .85rem; color: #cfe3e0; }
+		.result-acc button { border: 1px solid rgba(255,255,255,.4); background: none; color: #fff; border-radius: 9px; padding: .5rem .9rem; font-weight: 600; cursor: pointer; }
+		.result-acc button:hover { background: rgba(255,255,255,.1); }
+		.dibujo { margin-top: 1.2rem; }
+		#hab-svg svg { display: block; width: 100%; height: auto; max-height: 21rem; }
+		.paleta { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: .8rem; }
+		.paleta button, .otro-color { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--color-line); background: var(--c); cursor: pointer; padding: 0; }
+		.paleta button[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--color-petrol-ink); }
+		.otro-color { position: relative; display: grid; place-items: center; background: conic-gradient(#d98e6b, #d9b27a, #a9bfa0, #7fa9a8, #9db4cf, #c9a9b4, #d98e6b); color: #fff; font-size: 1.1rem; }
+		.otro-color input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+		.preview-block { margin-top: 1.2rem; }
+		.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+		.tarjetas a { display: grid; gap: .4rem; padding: 1.2rem 1.3rem; background: var(--color-bg-panel); border: 1px solid var(--color-line); border-radius: 14px; text-decoration: none; color: var(--color-ink-soft); transition: border-color .15s, transform .15s; }
+		.tarjetas a:hover { border-color: var(--color-petrol); transform: translateY(-2px); }
+		.tarjetas strong { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; color: var(--color-ink); }
+		.tabla-scroll { overflow-x: auto; margin-bottom: 2.5rem; }
+		.yield-table td:not(:first-child) { font-family: var(--font-mono); }
+		.yield-table th { text-transform: none; font-family: var(--font-body); font-size: .85rem; }
+		.guias-intro { color: var(--color-ink-soft); margin: -.3rem 0 1.4rem; }
+		.guias-col { columns: 17rem; column-gap: 2.5rem; }
+		.guias-col > div { break-inside: avoid; margin-bottom: 1.8rem; }
+		.guias-col h3 { margin: 0 0 .5rem; }
+		.guias-col ul { list-style: none; padding: 0; margin: 0; }
+		.guias-col a { display: block; padding: .45rem 0; border-top: 1px solid var(--color-line); text-decoration: none; color: var(--color-ink); }
+		.guias-col a:hover { color: var(--color-petrol); text-decoration: underline; }
 	</style>
 
 	<script>
+		import { litros as calcLitros, botes, fmt as num, M2_PUERTA, M2_VENTANA } from "../lib/pintura";
 		const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
 		const wallsContainer = $("walls-container") as HTMLElement;
@@ -1174,7 +1018,7 @@ import GuiasLista from "../components/GuiasLista.astro";
 		const expandBtn = $("expand-preview") as HTMLButtonElement;
 		expandBtn.addEventListener("click", () => {
 			const isExpanded = previewFloor.classList.toggle("expanded");
-			expandBtn.textContent = isExpanded ? "⤡ Reducir" : "⤢ Ampliar";
+			expandBtn.textContent = isExpanded ? "Reducir" : "Ampliar";
 		});
 
 		const downloadBtn = $("download-preview") as HTMLButtonElement;
@@ -1216,14 +1060,14 @@ import GuiasLista from "../components/GuiasLista.astro";
 		const manosBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-manos]"));
 		const expBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-exp]"));
 		const resultLitros = $("result-litros");
-		const resultCans = $("result-cans");
+		const resultLista = $("result-lista");
 		const resultCoste = $("result-coste");
 		const resultTiempo = $("result-tiempo");
 		const precioInput = $("precio-litro") as HTMLInputElement;
 		precioInput.addEventListener("input", calcular);
 
 		let manos = 2;
-		let velocidad = 6;
+		let velocidad = 9;
 
 		function getRendimiento(row: Element): number {
 			const sel = row.querySelector(".wall-tipo") as HTMLSelectElement;
@@ -1292,7 +1136,7 @@ import GuiasLista from "../components/GuiasLista.astro";
 								<div class="huecos-section">
 					<div class="huecos-header">
 						<span class="wall-field-label">Huecos en esta pared</span>
-						<span class="huecos-btns"><button type="button" class="link-btn huecos-add" data-add-hueco="puerta">+ Puerta</button><button type="button" class="link-btn huecos-add" data-add-hueco="ventana">+ Ventana</button><button type="button" class="link-btn huecos-add" data-add-hueco="">+ Añadir hueco</button></span>
+						<span class="huecos-btns"><button type="button" class="link-btn huecos-add" data-add-hueco="puerta">+ Puerta</button><button type="button" class="link-btn huecos-add" data-add-hueco="ventana">+ Ventana</button></span>
 					</div>
 					<div class="huecos-list" data-huecos-list></div>
 				</div>
@@ -1453,28 +1297,10 @@ import GuiasLista from "../components/GuiasLista.astro";
 			btn.addEventListener("click", () => {
 				expBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
 				btn.setAttribute("aria-pressed", "true");
-				velocidad = parseFloat(btn.dataset.exp || "6");
+				velocidad = parseFloat(btn.dataset.exp || "9");
 				calcular();
 			});
 		});
-
-		function suggestCans(litros: number): string {
-			if (litros <= 0) return "";
-			const sizes = [15, 4, 0.75];
-			let remaining = litros;
-			const parts: string[] = [];
-			for (const size of sizes) {
-				const count = Math.floor(remaining / size + 1e-9);
-				if (count > 0) {
-					parts.push(`${count} de ${size} L`);
-					remaining = +(remaining - count * size).toFixed(2);
-				}
-			}
-			if (remaining > 0.05) {
-				parts.push("1 de 0,75 L");
-			}
-			return "Por ejemplo: " + parts.join(" + ");
-		}
 
 		function formatTiempo(horas: number): string {
 			if (horas <= 0) return "—";
@@ -1482,9 +1308,8 @@ import GuiasLista from "../components/GuiasLista.astro";
 				const min = Math.round(horas * 60);
 				return `${min} min`;
 			}
-			const h = Math.floor(horas);
-			const min = Math.round((horas - h) * 60);
-			return min > 0 ? `${h} h ${min} min` : `${h} h`;
+			const medias = Math.round(horas * 2) / 2;
+			return `${Math.floor(medias)} h${medias % 1 ? " y media" : ""}`;
 		}
 
 		let muebleIdCounter = 1;
@@ -1742,62 +1567,188 @@ import GuiasLista from "../components/GuiasLista.astro";
 			dragState = null;
 		});
 
+		// --- Modo: una habitación, m² directos o pared a pared
+		type Modo = "hab" | "m2" | "pared";
+		let modo: Modo = "hab";
+		let color = "#a9bfa0";
+		const inp = (id: string) => $(id) as HTMLInputElement;
+		const val = (id: string) => Math.max(parseFloat(inp(id).value) || 0, 0);
+		const cuenta = (id: string) => parseInt($(id).textContent || "0") || 0;
+
+		function rendComun(): number {
+			const v = inp("sup").value;
+			return v === "custom" ? val("sup-rend") || 10 : parseFloat(v);
+		}
+
+		function ponerModo(m: Modo) {
+			modo = m;
+			document.querySelectorAll<HTMLElement>("[data-modo]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.modo === m)));
+			document.querySelectorAll<HTMLElement>("[data-panel]").forEach((d) => (d.hidden = d.dataset.panel !== m));
+			$("sup-campo").hidden = m === "pared";
+			$("dibujo-hab").hidden = m !== "hab";
+			$("dibujo-pared").hidden = m !== "pared";
+		}
+
+		function dibujarHabitacion() {
+			const L = Math.min(Math.max(val("h-largo"), 0.5), 40), A = Math.min(Math.max(val("h-ancho"), 0.5), 40), H = Math.min(Math.max(val("h-alto"), 0.5), 12);
+			const k = 0.866;
+			const P = (x: number, y: number, z: number) => `${((x - y) * k).toFixed(3)},${((x + y) * 0.5 - z).toFixed(3)}`;
+			const poli = (pts: string[], at: string) => `<polygon points="${pts.join(" ")}" ${at}/>`;
+			const ref = Math.max(L + A, H * 2);
+			const u = ref / 7; // escala de textos y trazos
+			const linea = (a: string, b: string, at: string) => { const [x1, y1] = a.split(","), [x2, y2] = b.split(","); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${at}/>`; };
+			let d = "";
+			d += poli([P(0, 0, 0), P(L, 0, 0), P(L, A, 0), P(0, A, 0)], 'fill="#d8bd94"');
+			const paso = Math.max(0.35, ref / 24);
+			for (let y = paso; y < A; y += paso) d += linea(P(0, y, 0), P(L, y, 0), `stroke="#b99a6c" stroke-width="${0.012 * u}" opacity=".6"`);
+			d += poli([P(0, 0, 0), P(L, 0, 0), P(L, 0, H), P(0, 0, H)], `fill="${color}"`);
+			d += poli([P(0, 0, 0), P(0, A, 0), P(0, A, H), P(0, 0, H)], `fill="${color}"`);
+			d += poli([P(0, 0, 0), P(0, A, 0), P(0, A, H), P(0, 0, H)], 'fill="#163a3a" opacity=".16"');
+			const z = Math.min(0.1, H * 0.05);
+			d += poli([P(0, 0, 0), P(L, 0, 0), P(L, 0, z), P(0, 0, z)], 'fill="#fffdf9"');
+			d += poli([P(0, 0, 0), P(0, A, 0), P(0, A, z), P(0, 0, z)], 'fill="#e9e5da"');
+			const np = Math.min(cuenta("h-puertas"), Math.floor(L / 1)), nv = Math.min(cuenta("h-ventanas"), Math.floor(A / 1.4));
+			const hp = Math.min(2.03, H * 0.92);
+			for (let i = 0; i < np; i++) {
+				const c = ((i + 1) / (np + 1)) * L, x0 = c - 0.41, x1 = c + 0.41;
+				d += poli([P(x0, 0, 0), P(x1, 0, 0), P(x1, 0, hp), P(x0, 0, hp)], `fill="#fffdf9" stroke="#b8ad97" stroke-width="${0.02 * u}"`);
+				d += poli([P(x0 + 0.13, 0, hp * 0.52), P(x1 - 0.13, 0, hp * 0.52), P(x1 - 0.13, 0, hp * 0.92), P(x0 + 0.13, 0, hp * 0.92)], `fill="none" stroke="#d3cab7" stroke-width="${0.018 * u}"`);
+				const [mx, my] = P(x0 + 0.1, 0, hp * 0.47).split(",");
+				d += `<circle cx="${mx}" cy="${my}" r="0.035" fill="#8c7a55"/>`;
+			}
+			const vb = Math.min(0.95, H * 0.36), vt = Math.min(vb + 1.2, H * 0.92);
+			for (let i = 0; i < nv; i++) {
+				const c = ((i + 1) / (nv + 1)) * A, y0 = c - 0.6, y1 = c + 0.6;
+				d += poli([P(0, y0, vb), P(0, y1, vb), P(0, y1, vt), P(0, y0, vt)], `fill="#cfe6ee" stroke="#fffdf9" stroke-width="${0.06 * u}"`);
+				d += linea(P(0, c, vb), P(0, c, vt), `stroke="#fffdf9" stroke-width="${0.05 * u}"`);
+			}
+			if (inp("h-techo").checked) {
+				const at = `stroke="#c98a2b" stroke-width="${0.03 * u}" stroke-dasharray="${0.12 * u} ${0.09 * u}"`;
+				d += linea(P(L, 0, H), P(L, A, H), at) + linea(P(0, A, H), P(L, A, H), at) + linea(P(0, 0, H), P(L, 0, H), at) + linea(P(0, 0, H), P(0, A, H), at);
+			}
+			const texto = (p: string, dx: number, dy: number, t: string, anc: string) => { const [x, y] = p.split(",").map(Number); return `<text x="${x + dx * u}" y="${y + dy * u}" font-size="${0.27 * u}" text-anchor="${anc}" fill="#26241f" font-family="IBM Plex Mono, monospace" font-weight="600">${t}</text>`; };
+			d += texto(P(L / 2, A, 0), -0.12, 0.36, `${num(L)} m`, "end");
+			d += texto(P(L, A / 2, 0), 0.12, 0.36, `${num(A)} m`, "start");
+			d += texto(P(0, A, H / 2), -0.12, 0.08, `${num(H)} m`, "end");
+			const techo = inp("h-techo").checked;
+			const x0 = -A * k - 1.0 * u, x1 = L * k + 0.45 * u, y0 = -H - 0.15 * u, y1 = (L + A) / 2 + 0.25 * u;
+			$("hab-svg").innerHTML = `<svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}" role="img" aria-label="Dibujo de la habitación de ${num(L)} por ${num(A)} metros y ${num(H)} de alto${techo ? ", con techo" : ""}">${d}</svg>`;
+		}
+
 		function calcular() {
-			const rows = Array.from(wallsContainer.querySelectorAll("[data-wall-row]"));
-			let superficieTotal = 0;
-			let litrosSinRedondear = 0;
-
-			rows.forEach((row) => {
-				const ancho = parseFloat((row.querySelector(".wall-ancho") as HTMLInputElement).value) || 0;
-				const alto = parseFloat((row.querySelector(".wall-alto") as HTMLInputElement).value) || 0;
-				const rendimiento = getRendimiento(row);
-				const huecosArea = getHuecosDeParedRaw(row).reduce((sum, h) => sum + Math.max(h.ancho, 0) * Math.max(h.alto, 0), 0);
-
-				const area = Math.max(ancho * alto - huecosArea, 0);
-				superficieTotal += area;
-
-				if (area > 0) {
-					litrosSinRedondear += (area / rendimiento) * manos * 1.1;
+			const partes: { nombre: string; m2: number; l: number }[] = [];
+			if (modo === "hab") {
+				const L = val("h-largo"), A = val("h-ancho"), H = val("h-alto");
+				if (L && A && H) {
+					const m2 = Math.max(2 * (L + A) * H - cuenta("h-puertas") * M2_PUERTA - cuenta("h-ventanas") * M2_VENTANA, 0);
+					partes.push({ nombre: "Paredes", m2, l: calcLitros(m2, rendComun(), manos) });
+					if (inp("h-techo").checked) partes.push({ nombre: "Techo", m2: L * A, l: calcLitros(L * A, 12, manos) });
 				}
-			});
-
-			if (techoIncluir.checked) {
-				const tArea = (parseFloat(techoLargo.value) || 0) * (parseFloat(techoAncho.value) || 0);
-				const tRend = parseFloat(techoTipo.value) || 12;
-				if (tArea > 0) {
-					superficieTotal += tArea;
-					litrosSinRedondear += (tArea / tRend) * manos * 1.1;
-				}
-			}
-
-			superficieTotalValue.textContent = `${superficieTotal.toFixed(1)} m²`;
-			renderPreview(rows);
-
-			if (superficieTotal <= 0) {
-				resultLitros.textContent = "—";
-				resultCans.textContent = "";
-				resultCoste.hidden = true;
-				resultTiempo.textContent = "—";
-				return;
-			}
-
-			const litrosRedondeados = Math.ceil(litrosSinRedondear * 2) / 2;
-			resultLitros.textContent = litrosRedondeados.toString().replace(".", ",");
-			resultCans.textContent = suggestCans(litrosRedondeados);
-
-			const precio = parseFloat(precioInput.value) || 0;
-			if (precio > 0) {
-				const coste = litrosRedondeados * precio;
-				resultCoste.textContent = `≈ ${coste.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
-				resultCoste.hidden = false;
+				dibujarHabitacion();
+			} else if (modo === "m2") {
+				const m2 = val("m-m2");
+				if (m2) partes.push({ nombre: "Pintura", m2, l: calcLitros(m2, rendComun(), manos) });
 			} else {
-				resultCoste.hidden = true;
+				const rows = Array.from(wallsContainer.querySelectorAll("[data-wall-row]"));
+				let m2 = 0, porCapa = 0;
+				rows.forEach((row) => {
+					const ancho = parseFloat((row.querySelector(".wall-ancho") as HTMLInputElement).value) || 0;
+					const alto = parseFloat((row.querySelector(".wall-alto") as HTMLInputElement).value) || 0;
+					const huecos = getHuecosDeParedRaw(row).reduce((s, h) => s + Math.max(h.ancho, 0) * Math.max(h.alto, 0), 0);
+					const area = Math.max(ancho * alto - huecos, 0);
+					m2 += area;
+					porCapa += area / getRendimiento(row);
+				});
+				if (m2 > 0) partes.push({ nombre: "Paredes", m2, l: calcLitros(porCapa, 1, manos) });
+				if (techoIncluir.checked) {
+					const t = (parseFloat(techoLargo.value) || 0) * (parseFloat(techoAncho.value) || 0);
+					if (t > 0) partes.push({ nombre: "Techo", m2: t, l: calcLitros(t, parseFloat(techoTipo.value) || 12, manos) });
+				}
+				renderPreview(rows);
 			}
 
-			const horas = (superficieTotal * manos) / velocidad;
-			resultTiempo.textContent = formatTiempo(horas);
+			const m2 = partes.reduce((s, p) => s + p.m2, 0), total = partes.reduce((s, p) => s + p.l, 0);
+			superficieTotalValue.textContent = `${num(m2, 1)} m²`;
+			resultLista.innerHTML = "";
+			const hay = total > 0;
+			resultLitros.textContent = hay ? num(total) : "—";
+			$("result-m2").textContent = `${num(m2, 1)} m²`;
+			resultTiempo.textContent = hay ? formatTiempo((m2 * manos) / velocidad) : "—";
+			partes.filter((p) => p.l > 0).forEach((p) => {
+				const li = document.createElement("li");
+				const b = document.createElement("strong");
+				b.textContent = partes.length > 1 ? `${p.nombre}: ${num(p.l)} L. ` : "Compra ";
+				li.append(b, (partes.length > 1 ? "Compra " : "") + botes(p.l, inp("envase").value).texto);
+				resultLista.append(li);
+			});
+			const precio = parseFloat(precioInput.value) || 0;
+			resultCoste.hidden = !(hay && precio > 0);
+			if (hay && precio > 0) resultCoste.textContent = `Unos ${(total * precio).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} de pintura`;
+			$("compartido").textContent = "";
+			guardarRapido();
 			saveState();
 		}
+
+		// --- Modo rápido: guardar, recuperar y compartir
+		const CLAVE = "calculatupintura-rapido-v1";
+		function leerRapido() {
+			return { modo, l: inp("h-largo").value, a: inp("h-ancho").value, h: inp("h-alto").value, p: cuenta("h-puertas"), v: cuenta("h-ventanas"), t: inp("h-techo").checked, m2: inp("m-m2").value, s: inp("sup").value, r: inp("sup-rend").value, c: manos, e: inp("envase").value, color };
+		}
+		function guardarRapido() {
+			try { localStorage.setItem(CLAVE, JSON.stringify(leerRapido())); } catch (e) { /* sin almacenamiento */ }
+		}
+		function ponerRapido(d: any) {
+			const n = (x: any) => (Number(x) > 0 ? String(Number(x)) : "");
+			if (d.l !== undefined) inp("h-largo").value = n(d.l);
+			if (d.a !== undefined) inp("h-ancho").value = n(d.a);
+			if (d.h !== undefined) inp("h-alto").value = n(d.h);
+			if (d.p !== undefined) $("h-puertas").textContent = String(Math.min(Math.max(parseInt(d.p) || 0, 0), 20));
+			if (d.v !== undefined) $("h-ventanas").textContent = String(Math.min(Math.max(parseInt(d.v) || 0, 0), 20));
+			if (d.t !== undefined) inp("h-techo").checked = d.t === true || d.t === "1";
+			if (d.m2 !== undefined) inp("m-m2").value = n(d.m2);
+			if (["12", "10", "7", "custom"].includes(String(d.s))) inp("sup").value = String(d.s);
+			if (d.r) inp("sup-rend").value = n(d.r);
+			if (["es", "mx", "ar", "gal"].includes(d.e)) inp("envase").value = d.e;
+			if (/^#[0-9a-f]{6}$/i.test(d.color || "")) color = d.color;
+			if (["1", "2", "3"].includes(String(d.c))) {
+				manos = Number(d.c);
+				manosBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.manos === String(manos))));
+			}
+			if (["hab", "m2", "pared"].includes(d.modo)) ponerModo(d.modo);
+			$("sup-rend-campo").hidden = inp("sup").value !== "custom";
+			document.querySelectorAll<HTMLElement>("[data-color]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.color === color)));
+		}
+
+		document.querySelectorAll<HTMLElement>("[data-modo]").forEach((b) => b.addEventListener("click", () => { ponerModo(b.dataset.modo as Modo); calcular(); }));
+		["h-largo", "h-ancho", "h-alto", "h-techo", "m-m2", "sup", "sup-rend", "envase"].forEach((id) => $(id).addEventListener("input", () => {
+			$("sup-rend-campo").hidden = inp("sup").value !== "custom";
+			calcular();
+		}));
+		document.querySelectorAll<HTMLElement>("[data-paso]").forEach((b) => b.addEventListener("click", () => {
+			const o = $(b.dataset.paso!);
+			o.textContent = String(Math.min(Math.max(cuenta(o.id) + Number(b.dataset.d), 0), 20));
+			calcular();
+		}));
+		const ponerColor = (c: string) => {
+			color = c;
+			document.querySelectorAll<HTMLElement>("[data-color]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.color === c)));
+			dibujarHabitacion();
+			guardarRapido();
+		};
+		document.querySelectorAll<HTMLElement>("[data-color]").forEach((b) => b.addEventListener("click", () => ponerColor(b.dataset.color!)));
+		inp("color-libre").addEventListener("input", () => ponerColor(inp("color-libre").value));
+
+		$("compartir").addEventListener("click", async () => {
+			const d = leerRapido();
+			const q = new URLSearchParams(modo === "m2" ? { modo, m2: d.m2, s: d.s, r: d.r, c: String(d.c), e: d.e } : { modo: "hab", l: d.l, a: d.a, h: d.h, p: String(d.p), v: String(d.v), t: d.t ? "1" : "0", s: d.s, r: d.r, c: String(d.c), e: d.e });
+			const url = location.origin + "/" + (modo === "pared" ? "" : "#" + q.toString());
+			const lineas = Array.from(resultLista.querySelectorAll("li")).map((l) => l.textContent).join("\n");
+			const text = `Necesito ${resultLitros.textContent} litros de pintura (${$("result-m2").textContent}).\n${lineas}`;
+			try {
+				if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: "Calculadora de pintura", text, url });
+				else { await navigator.clipboard.writeText(`${text}\n${url}`); $("compartido").textContent = "Copiado"; }
+			} catch (e) { /* cancelado */ }
+		});
 
 		const STORAGE_KEY = "calculadora-pintura-estado-v1";
 
@@ -1909,8 +1860,15 @@ import GuiasLista from "../components/GuiasLista.astro";
 			calcular();
 		}
 
+		// Al recuperar las paredes se llama a calcular(); leemos antes lo guardado en el modo rápido.
+		let previo: any = null;
+		try { previo = JSON.parse(localStorage.getItem(CLAVE) || "null"); } catch (e) { /* nada guardado */ }
 		restoreState();
 		refreshRemoveButtons();
+		const region = (navigator.language.split("-")[1] || "").toUpperCase();
+		const envaseLocal = region === "MX" ? "mx" : ["AR", "UY", "CL"].includes(region) ? "ar" : ["US", "CO", "PE", "VE", "EC", "PR", "DO", "GT", "HN", "SV", "NI", "CR", "PA", "BO"].includes(region) ? "gal" : "es";
+		ponerRapido({ modo: "hab", l: 4, a: 3, h: 2.5, p: 1, v: 1, e: envaseLocal, ...(previo || {}) });
+		if (location.hash.includes("modo=")) ponerRapido(Object.fromEntries(new URLSearchParams(location.hash.slice(1))));
 		calcular();
 	</script>
 </Base>

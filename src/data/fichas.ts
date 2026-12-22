@@ -1,0 +1,26 @@
+// Rendimiento por mano que declara cada fabricante. Consultado en diciembre de 2026.
+export type Ficha = { tipo: "pared" | "esmalte" | "barniz"; marca: string; producto: string; pais: string; min: number; max: number; nota?: string; url: string };
+export const fichas: Ficha[] = [
+	{ tipo: "pared", marca: "Titan", producto: "Paredes y Techos (mate)", pais: "España", min: 7, max: 9, url: "https://media.cdn.bauhaus/m/48727/1.pdf" },
+	{ tipo: "pared", marca: "Valentine", producto: "V30 Plástico mate interior", pais: "España", min: 8, max: 10, url: "https://pinturaselcerro.com/FABRICANTES/VALENTINE/FICHAS_TECNICAS/v30_plastico_mate_interior_valentine_ft.pdf" },
+	{ tipo: "pared", marca: "Titan", producto: "Una Capa (mate)", pais: "España", min: 9, max: 11, url: "https://www.optimusferreteria.com/resources/documents/9699100_FC.pdf" },
+	{ tipo: "pared", marca: "Titan", producto: "Titanit mate", pais: "España", min: 9, max: 11, url: "https://www.pinturaslagun.es/titanit-mate.html" },
+	{ tipo: "pared", marca: "Titan", producto: "Export Decoración (mate)", pais: "España", min: 10, max: 12, url: "https://media.cdn.bauhaus/s/bahagcom/assets/20/19/2019345_23366284.pdf" },
+	{ tipo: "pared", marca: "Valentine", producto: "4030 Plástico mate interior-exterior", pais: "España", min: 10, max: 12, url: "https://pinturaselcerro.com/FABRICANTES/VALENTINE/FICHAS_TECNICAS/4030_plastico_mate_interior_exterior_valentine_ft.pdf" },
+	{ tipo: "pared", marca: "Comex", producto: "Vinimex 3 en 1 (impermeabiliza)", pais: "México", min: 5, max: 6, url: "https://www.comex.com.mx/vinilicas/vinimex-3-en-1-19-litros" },
+	{ tipo: "pared", marca: "Comex", producto: "Vinimex Clásica", pais: "México", min: 10, max: 12, url: "https://www.comex.com.mx/vinilicas/vinimex-clasica-19-litros" },
+	{ tipo: "pared", marca: "Comex", producto: "Vinimex Total Ultralavable", pais: "México", min: 12, max: 14, url: "https://www.comex.com.mx/vinilicas/vinimex-total-ultralavable-4-litros" },
+	{ tipo: "pared", marca: "Sherwin-Williams", producto: "Látex Obra exterior-interior mate", pais: "Argentina", min: 10, max: 12, url: "https://sherwin.com.ar/wp-content/uploads/2021/11/NCN-EIM.pdf" },
+	{ tipo: "pared", marca: "Sherwin-Williams", producto: "Z10 Látex interior mate", pais: "Argentina", min: 12, max: 14, url: "https://sherwin.com.ar/wp-content/uploads/2021/11/Z10-IMB.pdf" },
+	{ tipo: "esmalte", marca: "Comex", producto: "100 (sintético, brillante)", pais: "México", min: 8, max: 9, url: "https://comexmonterrey.com.mx/wp-content/uploads/2018/09/COMEX-100.pdf" },
+	{ tipo: "esmalte", marca: "Bruguer", producto: "Azulejos al agua brillante", pais: "España", min: 10, max: 10, url: "https://msp.images.akzonobel.com/prd/dh/eesbru/documents/ft_bruguer_azulejos_al_agua_brillante_es.pdf" },
+	{ tipo: "esmalte", marca: "Titanlux", producto: "Esmalte ecológico al agua brillante", pais: "España", min: 10, max: 14, url: "https://www.pinturasybricolaje.com/tienda/pinturas/esmaltes/esmalte-brillante-titanlux-ecologico/" },
+	{ tipo: "esmalte", marca: "Bruguer", producto: "Acrylic Mate Mix (al agua)", pais: "España", min: 11, max: 14, url: "https://msp.images.akzonobel.com/prd/dh/eesbru/documents/s102_esmalte_acrylic_mate_mix_es_2023.pdf" },
+	{ tipo: "esmalte", marca: "Titanlux", producto: "Esmalte sintético brillante", pais: "España", min: 12, max: 14, url: "https://pintumax3.es/pinturas-de-colores/72-titanlux-esmalte-sintetico-brillante.html" },
+	{ tipo: "esmalte", marca: "Montó", producto: "Montoacrilic (al agua)", pais: "España", min: 12, max: 14, url: "https://montopinturas.com/public/pdf/502030-es-montoacrilic.pdf" },
+	{ tipo: "esmalte", marca: "Bruguer", producto: "Acrylic Multisuperficie brillante (al agua)", pais: "España", min: 14, max: 17, url: "https://www.bruguer.es/es/productos/esmalte-acrylic-multisuperficie-brillante" },
+	{ tipo: "barniz", marca: "Sherwin-Williams", producto: "Rexpar Decorativo Interior", pais: "Argentina", min: 10, max: 12, url: "https://sherwin.com.ar/producto/rexpar-barniz-decorativo-interior/" },
+	{ tipo: "barniz", marca: "Xylazel", producto: "Barniz Interior Agua", pais: "España", min: 10, max: 18, url: "https://media.adeo.com/media/4536533/media.pdf" },
+	{ tipo: "barniz", marca: "Sherwin-Williams", producto: "Rexpar Maderas Interiores", pais: "Argentina", min: 12, max: 14, url: "https://sherwin.com.ar/producto/rexpar-barniz-maderas-interiores-2/" },
+	{ tipo: "barniz", marca: "Xylazel", producto: "Barniz Tinte", pais: "España", min: 12, max: 15, url: "https://media.adeo.com/media/4542727/media.pdf" },
+];

@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PieWeb from "../../components/PieWeb.astro";
+import Cabecera from "../../components/Cabecera.astro";
 
 // Tamaños habituales de bote en litros. Se calcula en unidades de 0,5 L.
 const TAMANOS = [1, 2.5, 4, 5, 10, 15, 20];
@@ -55,12 +56,7 @@ const filas = casos.map((l) => ({ l, a: mejorCombinacion(l, TAMANOS, "sobrante")
 	title="Combinar botes de pintura: cuántos y de qué tamaño comprar"
 	description="Herramienta gratis: escribe los litros que necesitas y te dice qué botes comprar para que sobre lo mínimo o para comprar menos botes. Incluye tabla de 3 a 50 L."
 >
-	<header class="ct-top">
-		<div class="ct-in">
-			<a class="ct-brand" href="/">CalculaTuPintura</a>
-			<nav><a href="/">Calculadora</a><a href="/guias/">Guías</a></nav>
-		</div>
-	</header>
+	<Cabecera />
 	<main class="ct-main">
 		<nav class="ct-crumbs" aria-label="Migas de pan"><a href="/">Inicio</a> › <span>Combinar botes</span></nav>
 		<h1>Combinar botes de pintura</h1>
@@ -156,12 +152,7 @@ const filas = casos.map((l) => ({ l, a: mejorCombinacion(l, TAMANOS, "sobrante")
 		})();
 	</script>
 	<style>
-		.ct-top { background: var(--color-petrol-ink); }
-		.ct-in { max-width: 46rem; margin: 0 auto; padding: .8rem 1.25rem; display: flex; justify-content: space-between; align-items: center; }
-		.ct-brand { color: #fff; text-decoration: none; font-family: var(--font-display); }
-		.ct-in nav { display: flex; gap: 1.1rem; }
-		.ct-in nav a { color: #cfe3e0; text-decoration: none; font-size: .9rem; }
-		.ct-main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
+		.ct-main { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
 		.ct-crumbs { font-size: .85rem; color: var(--color-ink-soft); }
 		.ct-main h1 { margin: 1rem 0 .8rem; font-size: clamp(1.7rem, 4.2vw, 2.4rem); }
 		.ct-main h2 { margin: 2.2rem 0 .8rem; font-size: 1.35rem; }

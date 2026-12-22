@@ -12,7 +12,7 @@ const grupoActual = guias.find((g) => `/guias/${g.slug}` === actualSlug)?.grupo;
 				<summary><span>{gr}</span><em>{items.length}</em></summary>
 				<ul>
 					{items.map((g) => (
-						<li><a href={`/guias/${g.slug}/`}>{abiertos ? g.corto : g.titulo}</a></li>
+						<li><a href={`/guias/${g.slug}/`}>{g.titulo}</a></li>
 					))}
 				</ul>
 			</details>

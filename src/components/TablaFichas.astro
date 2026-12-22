@@ -1,0 +1,13 @@
+---
+import { fichas } from "../data/fichas";
+import { fmt } from "../lib/pintura";
+const { tipo } = Astro.props as { tipo: string };
+const filas = fichas.filter((f) => f.tipo === tipo).sort((a, b) => a.min + a.max - b.min - b.max);
+const rango = (f: any) => (f.min === f.max ? fmt(f.min) : `${fmt(f.min)}–${fmt(f.max)}`);
+---
+<table class="t-fichas">
+	<thead><tr><th>Producto</th><th>País</th><th>m²/L por mano</th></tr></thead>
+	<tbody>
+		{filas.map((f) => <tr><td><a href={f.url} rel="nofollow noopener" target="_blank">{f.marca} {f.producto}</a></td><td>{f.pais}</td><td>{rango(f)}</td></tr>)}
+	</tbody>
+</table>

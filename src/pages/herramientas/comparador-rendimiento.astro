@@ -1,0 +1,75 @@
+---
+import Base from "../../layouts/Base.astro";
+import Cabecera from "../../components/Cabecera.astro";
+import PieWeb from "../../components/PieWeb.astro";
+import { fichas } from "../../data/fichas";
+import { litros, fmt } from "../../lib/pintura";
+const NOMBRE = { pared: "Pintura de pared", esmalte: "Esmalte", barniz: "Barniz" } as const;
+const orden = [...fichas].sort((a, b) => b.min + b.max - a.min - a.max);
+const paredes = fichas.filter((f) => f.tipo === "pared");
+const lo = Math.min(...paredes.map((f) => f.min)), hi = Math.max(...paredes.map((f) => f.max));
+const M2 = 50;
+---
+<Base
+	title="Rendimiento de pinturas por marca: comparador m²/L"
+	description={`Compara cuántos m² por litro declaran ${fichas.length} pinturas, esmaltes y barnices de Titan, Bruguer, Valentine, Comex y Sherwin-Williams, y los litros que gastarías.`}
+>
+	<Cabecera />
+	<main class="ht">
+		<nav class="ht-migas" aria-label="Migas de pan"><a href="/">Inicio</a> › <span>Comparador de rendimiento</span></nav>
+		<h1>Comparador de rendimiento de pinturas</h1>
+		<p class="ht-lead">Dos botes del mismo tamaño pueden pintar superficies muy distintas. Aquí tienes el rendimiento que declara cada fabricante en {fichas.length} productos y <strong>los litros que gastarías de cada uno</strong> en tu superficie.</p>
+		<form id="f" class="ht-form" onsubmit="return false">
+			<label>Superficie (m²)<input id="m2" type="number" inputmode="decimal" min="1" step="any" value={M2} /></label>
+			<label>Manos<select id="capas"><option>1</option><option selected>2</option><option>3</option></select></label>
+			<label>Tipo<select id="tipo"><option value="">Todos</option><option value="pared" selected>Pintura de pared</option><option value="esmalte">Esmalte</option><option value="barniz">Barniz</option></select></label>
+			<label>País<select id="pais"><option value="">Todos</option><option>España</option><option>México</option><option>Argentina</option></select></label>
+		</form>
+		<div class="ht-scroll">
+			<table class="ht-tabla">
+				<thead><tr><th>Producto</th><th class="pc">País</th><th>m²/L por mano</th><th>Tus litros</th></tr></thead>
+				<tbody id="tb">
+					{orden.map((f) => (
+						<tr data-tipo={f.tipo} data-pais={f.pais} data-min={f.min} hidden={f.tipo !== "pared"}>
+							<td><a href={f.url} rel="nofollow noopener" target="_blank">{f.marca} {f.producto}</a><small>{NOMBRE[f.tipo]} · {f.pais}</small></td>
+							<td class="pc">{f.pais}</td>
+							<td class="n"><span class="barra" style={`--p:${(f.max / 18) * 100}%`}></span>{f.min === f.max ? fmt(f.min) : `${fmt(f.min)}–${fmt(f.max)}`}</td>
+							<td class="n l"><strong>{fmt(litros(M2, f.min, 2))} L</strong></td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+		<p id="vacio" hidden>No hay ningún producto con esos filtros. Prueba con otro tipo o país.</p>
+		<p class="ht-nota">Los litros usan el valor más bajo de cada rango y suman un 10 % de margen. Cada producto enlaza con la ficha técnica o la página de producto de la que sale el dato, consultadas en diciembre de 2026.</p>
+
+		<h2>Qué se aprende al comparar</h2>
+		<ul>
+			<li><strong>Las pinturas de pared van de {lo} a {hi} m²/L.</strong> La diferencia entre extremos casi triplica los litros que hay que comprar para la misma pared.</li>
+			<li><strong>Las que menos rinden no son necesariamente peores.</strong> Las impermeabilizantes, como la Vinimex 3 en 1, necesitan más pintura por metro para sellar el muro.</li>
+			<li><strong>El precio por litro engaña.</strong> Una pintura de 5 € que rinde 8 m²/L sale a 0,63 € por m² y mano; una de 6 € que rinde 12 m²/L, a 0,50 €.</li>
+			<li><strong>El dato es teórico.</strong> Se mide sobre superficie lisa. Comex avisa en su ficha de que en paredes porosas o rústicas puede caer a la mitad o más.</li>
+		</ul>
+		<h2>Cómo hemos elegido los productos</h2>
+		<p>Son productos de uso corriente cuya ficha técnica o página de producto publica el rendimiento en m² por litro. No es un ranking de calidad ni hay marcas patrocinadas: el rendimiento no dice nada de cuánto cubre o cuánto aguanta el lavado. Para eso mira las <a href="/guias/clases-de-pintura-une-en-13300/">clases UNE-EN 13300</a>.</p>
+		<p>¿Tu pintura no está? Busca los m²/L en la etiqueta y ponlos en la <a href="/">calculadora</a>, opción «Otro: el rendimiento de mi bote». Si quieres que añada un producto, <a href="/contacto/">escríbeme</a> con el enlace a su ficha.</p>
+	</main>
+	<PieWeb />
+	<script>
+		import { litros, fmt } from "../../lib/pintura";
+		const g = (id: string) => document.getElementById(id) as HTMLInputElement;
+		function pintar() {
+			const m2 = parseFloat(g("m2").value) || 0, c = parseInt(g("capas").value), t = g("tipo").value, p = g("pais").value;
+			let n = 0;
+			document.querySelectorAll<HTMLTableRowElement>("#tb tr").forEach((tr) => {
+				const ok = (!t || tr.dataset.tipo === t) && (!p || tr.dataset.pais === p);
+				tr.hidden = !ok;
+				if (ok) n++;
+				tr.querySelector(".l strong")!.textContent = m2 > 0 ? `${fmt(litros(m2, parseFloat(tr.dataset.min!), c))} L` : "—";
+			});
+			g("vacio").hidden = n > 0;
+		}
+		g("f").addEventListener("input", pintar);
+		pintar();
+	</script>
+</Base>

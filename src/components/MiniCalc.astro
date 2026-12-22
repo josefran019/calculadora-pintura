@@ -1,0 +1,14 @@
+---
+interface Props { titulo?: string; etiqueta?: string; factor?: number; valor: number; rend: number; capas?: number; paso?: number; nota?: string }
+const { titulo = "Calcula tus litros", etiqueta = "Superficie (m²)", factor = 1, valor, rend, capas = 2, paso = 0.5, nota } = Astro.props;
+---
+<form class="mini" data-mini data-factor={factor} data-paso={paso} onsubmit="return false">
+	<p class="mini-t">{titulo}</p>
+	<div class="mini-campos">
+		<label>{etiqueta}<input type="number" inputmode="decimal" name="v" min="0" step="any" value={valor} /></label>
+		<label>Rendimiento (m²/L)<input type="number" inputmode="decimal" name="r" min="1" step="any" value={rend} /></label>
+		<label>Manos<input type="number" inputmode="numeric" name="c" min="1" max="5" step="1" value={capas} /></label>
+	</div>
+	<p class="mini-r" aria-live="polite"><strong data-l>—</strong> <span data-g></span></p>
+	<p class="mini-n">{nota ?? "Con un 10 % de margen incluido. El rendimiento lo pone en la etiqueta de tu bote."}</p>
+</form>

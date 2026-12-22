@@ -1,22 +1,22 @@
 ---
 import Base from "../layouts/Base.astro";
 import PieWeb from "../components/PieWeb.astro";
+import Cabecera from "../components/Cabecera.astro";
 import GuiasLista from "../components/GuiasLista.astro";
 ---
 <Base anuncios={false} title="Página no encontrada | CalculaTuPintura" description="Esta página no existe o ha cambiado de dirección. Vuelve a la calculadora de pintura o elige una de las guías.">
 	<meta name="robots" content="noindex" slot="head" />
+	<Cabecera />
 	<main class="wrap page">
-		<a class="back" href="/">← Volver a la calculadora</a>
 		<h1>No encontramos esta página</h1>
 		<p>
-			La dirección que buscas no existe o ha cambiado. Puedes ir a la <a href="/">calculadora de pintura</a>
-			o probar con una de estas guías:
+			La dirección que buscas no existe o ha cambiado. Puedes ir a la <a href="/">calculadora de pintura</a>{" "}o probar con una de estas guías:
 		</p>
 		<GuiasLista abiertos={true} />
 	</main>
 	<PieWeb />
 	<style>
-		.page { max-width: 40rem; padding-block: 3rem; }
+		.page { margin: 0 auto; padding-inline: 1.25rem; max-width: 40rem; padding-block: 3rem; }
 		.back { font-size: 0.85rem; color: var(--color-ink-soft); text-decoration: none; }
 		h1 { margin: 1.5rem 0 1.2rem; font-size: 2rem; }
 		p { color: var(--color-ink-soft); margin-bottom: 1rem; }

@@ -1,5 +1,10 @@
 export type Faq = { q: string; a: string };
 export const faqs: Record<string, Faq[]> = {
+	"cuanto-barniz-necesito": [
+		{ q: "¿Cuánto barniz lleva una puerta?", a: "Una puerta interior por las dos caras, con marco y cantos, necesita 0,75 L a dos manos y 1 L a tres manos, con un barniz que rinda 12 m² por litro." },
+		{ q: "¿Cuántos metros cuadrados cubre un litro de barniz?", a: "Entre 10 y 14 m² por mano en la mayoría de los barnices. En madera nueva y porosa rinde menos, sobre todo en la primera mano." },
+		{ q: "¿Cuántas manos de barniz hay que dar?", a: "Dos en piezas de interior con poco roce y tres en puertas, mesas y muebles de uso diario. Lija suavemente entre manos." },
+	],
 	"pintura-mate-satinada-o-brillante": [
 		{ q: "¿Qué pintura es mejor para las paredes de casa, mate o satinada?", a: "En salones y dormitorios suele ser mejor la mate, porque disimula las imperfecciones. La satinada se limpia mejor y se usa en cocinas, baños y zonas de mucho roce." },
 		{ q: "¿La pintura brillante se limpia mejor?", a: "Sí, es muy lavable, pero marca cualquier irregularidad de la pared y refleja mucho la luz, por lo que se reserva sobre todo para puertas, rodapiés y carpintería." },
@@ -148,7 +153,8 @@ export const faqs: Record<string, Faq[]> = {
 	"rendimiento-del-esmalte-por-litro": [
 		{ q: "¿Cuántos m² pinta un litro de esmalte?", a: "Orientativamente entre 10 y 14 m² por mano; a dos manos, entre 5 y 7 m² por litro." },
 		{ q: "¿Cuánto esmalte necesito para 10 m² a dos manos?", a: "Con 12 m²/L, unos 2 L incluyendo un 10 % de margen." },
-		{ q: "¿Dónde veo el rendimiento exacto?", a: "En el envase de tu esmalte; varía según marca, color y superficie." },
+		{ q: "¿Cuánto rinde un litro de Comex 100?", a: "Comex declara entre 8 y 9 m² por litro para su esmalte Comex 100. Para 20 m² a dos manos son unos 5,5 L con margen." },
+		{ q: "¿Cuántos m² pinta un galón de esmalte?", a: "Con 12 m² por litro, un galón de 3,785 L cubre unos 45 m² a una mano o unos 22 m² a dos." },
 	],
 	"cuanta-pintura-para-una-puerta": [
 		{ q: "¿Cuánta pintura necesito para una puerta?", a: "Unos 0,75 L de esmalte a dos manos, contando las dos caras, el marco y los cantos." },

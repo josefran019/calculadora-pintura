@@ -1,11 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
 import PieWeb from "../components/PieWeb.astro";
+import Cabecera from "../components/Cabecera.astro";
 ---
 
 <Base anuncios={false} title="Contacto | CalculaTuPintura" description="Contacta con CalculaTuPintura por correo: errores en un cálculo o una guía, sugerencias de nuevas guías y dudas sobre privacidad o anuncios.">
+	<Cabecera />
 	<main class="wrap page">
-		<a class="back" href="/">← Volver a la calculadora</a>
 		<h1>Contacto</h1>
 		<p>
 			Puedes escribirme a <a href="mailto:calculatupintura@proton.me">calculatupintura@proton.me</a>.
@@ -15,7 +16,7 @@ import PieWeb from "../components/PieWeb.astro";
 		<ul>
 			<li><strong>Errores en un cálculo o una guía:</strong> si algún resultado no te cuadra, cuéntame las medidas que has usado y lo reviso.</li>
 			<li><strong>Sugerencias de nuevas guías o funciones</strong> de la calculadora.</li>
-			<li><strong>Dudas sobre privacidad, cookies o anuncios:</strong> mira antes la página de <a href="/privacidad">privacidad</a>.</li>
+			<li><strong>Dudas sobre privacidad, cookies o anuncios:</strong> mira antes la página de <a href="/privacidad/">privacidad</a>.</li>
 		</ul>
 		<p>
 			No doy presupuestos ni asesoramiento profesional sobre obras: para eso,
@@ -23,12 +24,12 @@ import PieWeb from "../components/PieWeb.astro";
 		</p>
 		<p>
 			Quién hay detrás de la web y cómo se hacen los cálculos lo explico en
-			<a href="/sobre">Sobre mí</a>.
+			<a href="/sobre/">Sobre mí</a>.
 		</p>
 	</main>
 	<PieWeb />
 	<style>
-		.page { max-width: 40rem; padding-block: 3rem; }
+		.page { margin: 0 auto; padding-inline: 1.25rem; max-width: 40rem; padding-block: 3rem; }
 		.back { font-size: 0.85rem; color: var(--color-ink-soft); text-decoration: none; }
 		h1 { margin: 1.5rem 0 1.2rem; font-size: 2rem; }
 		p, li { color: var(--color-ink-soft); }

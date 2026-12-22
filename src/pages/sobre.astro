@@ -1,14 +1,15 @@
 ---
 import Base from "../layouts/Base.astro";
 import PieWeb from "../components/PieWeb.astro";
+import Cabecera from "../components/Cabecera.astro";
 ---
 
 <Base
 	title="Sobre mí | CalculaTuPintura"
 	description="Quién hay detrás de CalculaTuPintura, cómo se hacen los cálculos, cómo se revisan las guías y cómo se financia la web."
 >
+	<Cabecera />
 	<main class="wrap page">
-		<a class="back" href="/">← Volver a la calculadora</a>
 		<h1>Sobre mí</h1>
 		<p>
 			Me llamo Jose y estudio el Grado en Edificación en la ETSIE
@@ -20,8 +21,7 @@ import PieWeb from "../components/PieWeb.astro";
 		<h2>Qué encontrarás aquí</h2>
 		<p>
 			Una <a href="/">calculadora de pintura</a> gratuita y sin registro que
-			descuenta puertas y ventanas, y una colección de <a href="/guias/">guías</a>
-			para resolver las dudas típicas de quien va a pintar: cuántos litros
+			descuenta puertas y ventanas, y una colección de <a href="/guias/">guías</a>{" "}para resolver las dudas típicas de quien va a pintar: cuántos litros
 			comprar, cuántas manos dar, qué pintura elegir o cuánto tarda en secar.
 		</p>
 		<h2>Cómo se hacen los cálculos</h2>
@@ -30,7 +30,9 @@ import PieWeb from "../components/PieWeb.astro";
 			El 10 % de margen cubre esquinas, retoques y la pintura que queda en el
 			rodillo. El rendimiento (m² por litro) se toma de los valores habituales
 			del sector: 12 m²/L en pared lisa ya pintada, 10 m²/L en pared normal y
-			7 m²/L en gotelé o superficies porosas.
+			7 m²/L en gotelé o superficies porosas. Los he contrastado con los que declaran
+			los fabricantes en sus fichas técnicas, que puedes ver con su enlace en el
+			<a href="/herramientas/comparador-rendimiento/">comparador de rendimiento</a>.
 		</p>
 		<p>
 			Son cifras orientativas. No sustituyen la ficha técnica de tu pintura ni
@@ -51,16 +53,16 @@ import PieWeb from "../components/PieWeb.astro";
 			ni recomienda marcas por dinero. En el futuro puede mostrar anuncios para
 			cubrir los costes del dominio y el alojamiento; los anuncios no influyen
 			en los cálculos ni en las guías. Más detalles en la página de
-			<a href="/privacidad">privacidad</a>.
+			<a href="/privacidad/">privacidad</a>.
 		</p>
 		<p>
 			Si tienes dudas o sugerencias, puedes escribirme desde la página de
-			<a href="/contacto">contacto</a>.
+			<a href="/contacto/">contacto</a>.
 		</p>
 	</main>
 	<PieWeb />
 	<style>
-		.page {
+		.page { margin: 0 auto; padding-inline: 1.25rem;
 			max-width: 40rem;
 			padding-block: 3rem;
 		}

@@ -8,6 +8,8 @@ interface Props {
 import Rodillo from "../components/Rodillo.astro";
 import GuiasLista from "../components/GuiasLista.astro";
 import PieWeb from "../components/PieWeb.astro";
+import Cabecera from "../components/Cabecera.astro";
+import MiniCalc from "../components/MiniCalc.astro";
 import { faqs } from "../data/faqs";
 import { guias } from "../data/guias";
 const { title, description, h1 } = Astro.props;
@@ -57,11 +59,45 @@ if (ilus) {
 	const i = cuerpo.indexOf("</p>");
 	if (i > -1) cuerpo = cuerpo.slice(0, i + 4) + fig + cuerpo.slice(i + 4);
 }
-const partes = cuerpo.split("<h2");
-if (partes.length > 3) {
-	partes.splice(3, 0, "");
-	cuerpo = partes[0] + "<h2" + partes[1] + "<h2" + partes[2] + `<aside class="cta-mid"><span>¿Tienes otras medidas?</span><a class="btn btn-ochre" href="/">Calcúlalo ahora</a></aside><h2` + partes.slice(4).join("<h2");
-}
+// Tablas: las de texto largo se ajustan; las de números van en monoespaciada.
+cuerpo = cuerpo.replace(/<table([^>]*)>([\s\S]*?)<\/table>/g, (_m, at, t) => {
+	const celdas = [...t.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => c[1].replace(/<[^>]+>/g, "").trim());
+	const fichas = at.includes("t-fichas");
+	const texto = !fichas && celdas.some((c) => c.length > 34);
+	if (texto) {
+		const cab = [...t.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((c) => c[1].replace(/<[^>]+>/g, ""));
+		t = t.replace(/<tr[^>]*>([\s\S]*?)<\/tr>/g, (fila: string) => { let i = 0; return fila.replace(/<td/g, () => `<td data-t="${cab[i++] ?? ""}"`); });
+	}
+	return `<div class="tabla"><table class="${fichas ? "t-num" : texto ? "t-texto" : "t-num"}">${t}</table></div>`;
+});
+// Índice de la guía
+const idDe = (t: string) => t.replace(/<[^>]+>/g, "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+const indice: { id: string; t: string }[] = [];
+cuerpo = cuerpo.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, t) => {
+	const id = idDe(t);
+	indice.push({ id, t: t.replace(/<[^>]+>/g, "") });
+	return `<h2 id="${id}">${t}</h2>`;
+});
+// Calculadora corta: solo en guías donde el lector viene a por una cifra.
+const MINIS: Record<string, any> = {
+	"rendimiento-del-esmalte-por-litro": { titulo: "Calcula cuánto esmalte necesitas", valor: 10, rend: 12, paso: 0.25 },
+	"cuanta-pintura-para-una-puerta": { titulo: "Calcula la pintura para tus puertas", etiqueta: "Número de puertas", factor: 3.5, valor: 1, rend: 12, paso: 0.25, nota: "Cada puerta cuenta 3,5 m²: dos caras, marco y cantos. Incluye un 10 % de margen." },
+	"cuanto-barniz-necesito": { titulo: "Calcula cuánto barniz necesitas", valor: 3.5, rend: 12, capas: 3, paso: 0.25, nota: "3,5 m² es una puerta completa por las dos caras. Incluye un 10 % de margen." },
+	"rendimiento-de-la-pintura-plastica-por-litro": { valor: 40, rend: 10 },
+	"cuantos-litros-de-pintura-necesito": { valor: 50, rend: 10 },
+	"cuantos-litros-de-pintura-por-m2": { valor: 50, rend: 10 },
+	"cuantos-litros-trae-un-galon-de-pintura": { titulo: "Calcula tus litros y galones", valor: 50, rend: 10 },
+	"cuantos-metros-pinta-un-bote-de-pintura": { valor: 60, rend: 10 },
+	"cuanta-pintura-para-gotele": { titulo: "Calcula tu pared de gotelé", valor: 30, rend: 7 },
+	"cuanta-pintura-para-un-techo": { titulo: "Calcula la pintura de tu techo", etiqueta: "Metros del techo (m²)", valor: 20, rend: 12 },
+	"cuanta-pintura-para-una-pared": { titulo: "Calcula tu pared", valor: 10, rend: 10 },
+	"cuanta-pintura-para-una-fachada": { titulo: "Calcula tu fachada", valor: 80, rend: 7 },
+	"cuanta-imprimacion-necesito": { titulo: "Calcula tu imprimación", valor: 40, rend: 10, capas: 1 },
+};
+const mini = MINIS[slug] ?? null;
+const corte = cuerpo.indexOf("</p>") + 4;
+const intro = cuerpo.slice(0, corte);
+const resto = cuerpo.slice(corte);
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const ld = {
 	"@context": "https://schema.org",
@@ -72,18 +108,14 @@ const ld = {
 	datePublished: fPub,
 	dateModified: fMod,
 	mainEntityOfPage: url,
-	author: { "@type": "Person", name: "Jose", url: base + "/sobre" },
+	author: { "@type": "Person", name: "Jose", url: base + "/sobre/" },
 	publisher: { "@type": "Organization", name: "CalculaTuPintura", url: "https://calculatupintura.com/" },
+	image: base + (ilus ? `/img/${ilusKey}.jpg` : "/img/habitacion.jpg"),
 };
 ---
 
-<Base title={title} description={description} imagen={ilus ? `/img/${ilusKey}.jpg` : undefined}>
-	<header class="g-top">
-		<div class="g-top-in">
-			<a class="g-brand" href="/"><span class="g-swatch" aria-hidden="true"></span>CalculaTuPintura</a>
-			<nav class="g-nav" aria-label="Principal"><a class="g-link" href="/">Calculadora</a><a class="g-link" href="/guias/">Guías</a></nav>
-		</div>
-	</header>
+<Base title={title} description={description} imagen={ilus ? `/img/${ilusKey}.jpg` : undefined} tipo={esIndice ? "website" : "article"}>
+	<Cabecera />
 	<section class="g-hero">
 		<div class="g-hero-in">
 			<div>
@@ -92,16 +124,24 @@ const ld = {
 				</nav>
 				<p class="g-eyebrow">Guía de pintura</p>
 				<h1>{h1}</h1>
-				{!esIndice && <p class="g-by">Por <a href="/sobre">Jose</a> · Actualizado el {fechaTxt(fMod)}</p>}
+				{!esIndice && <p class="g-by">Por <a href="/sobre/">Jose</a> · Actualizado el {fechaTxt(fMod)}</p>}
 			</div>
 			<Rodillo class="g-illu" />
 		</div>
 	</section>
 	<main class="wrap guia">
-		<div class="guia-body" set:html={cuerpo} />
+		<div class="guia-intro" set:html={intro} />
+		{mini && <MiniCalc {...mini} />}
+		{!esIndice && indice.length > 4 && (
+			<details class="toc">
+				<summary>En esta guía</summary>
+				<ol>{indice.map((i) => <li><a href={`#${i.id}`}>{i.t}</a></li>)}{preguntas.length > 0 && <li><a href="#preguntas">Preguntas frecuentes</a></li>}</ol>
+			</details>
+		)}
+		<div class="guia-body" set:html={resto} />
 		{preguntas.length > 0 && (
 			<section class="faq-g">
-				<h2>Preguntas frecuentes</h2>
+				<h2 id="preguntas">Preguntas frecuentes</h2>
 				{preguntas.map((f) => (
 					<div class="faq-item">
 						<h3>{f.q}</h3>
@@ -132,21 +172,28 @@ const ld = {
 		)}
 	</main>
 	<PieWeb />
+	<script>
+		import { litros, fmt } from "../lib/pintura";
+		document.querySelectorAll<HTMLFormElement>("[data-mini]").forEach((f) => {
+			const v = (n: string) => parseFloat((f.elements.namedItem(n) as HTMLInputElement).value) || 0;
+			const calc = () => {
+				const ok = v("v") > 0 && v("r") > 0 && v("c") > 0;
+				const l = ok ? litros(v("v") * parseFloat(f.dataset.factor!), v("r"), v("c"), parseFloat(f.dataset.paso!)) : 0;
+				f.querySelector("[data-l]")!.textContent = ok ? `${fmt(l)} ${l === 1 ? "litro" : "litros"}` : "—";
+				f.querySelector("[data-g]")!.textContent = ok ? `(${fmt(l / 3.785, 1)} galones)` : "";
+			};
+			f.addEventListener("input", calc);
+			calc();
+		});
+	</script>
 	<script type="application/ld+json" set:html={JSON.stringify(ld)} />
 	<script type="application/ld+json" set:html={JSON.stringify(migas)} />
 	{faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
 	<style is:global>
-		.g-top { background: var(--color-petrol-ink); }
-		.g-top-in { max-width: 46rem; margin: 0 auto; padding: .8rem 1.25rem; display: flex; justify-content: space-between; align-items: center; }
-		.g-brand { color: #fff; text-decoration: none; font-family: var(--font-display); font-size: 1rem; display: inline-flex; align-items: center; gap: .55rem; }
-		.g-swatch { width: 18px; height: 18px; border-radius: 4px; background: linear-gradient(135deg, var(--color-ochre) 50%, var(--color-oxide) 50%); }
-		.g-nav { display: flex; gap: 1.1rem; }
 		.g-by a { color: #fff; }
 		.ilus { margin: 0 0 2rem; }
 		.ilus img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--color-line); }
 		.ilus figcaption { font-size: .8rem; color: var(--color-ink-soft); margin-top: .4rem; }
-		.g-link { color: #cfe3e0; font-size: .9rem; text-decoration: none; }
-		.g-link:hover { color: #fff; }
 		.g-hero { background: var(--color-petrol-ink); color: #fff; padding: 1.2rem 0 4.2rem; }
 		.g-hero-in { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; display: grid; grid-template-columns: 1fr 11rem; gap: 2rem; align-items: center; }
 		.g-hero .back { color: #cfe3e0; font-size: .85rem; text-decoration: none; }
@@ -167,8 +214,8 @@ const ld = {
 		.g-illu { width: 100%; height: auto; }
 		@media (max-width: 640px) { .g-hero-in { grid-template-columns: 1fr; } .g-illu { max-width: 10rem; } }
 		.guia { width: 100%; max-width: 46rem; margin: 0 auto; padding: 0 1.25rem 3rem; }
-		.guia-body > p:first-of-type { position: relative; margin: -2.6rem 0 2rem; padding: 1.3rem 1.5rem; background: var(--color-bg-panel); border: 1px solid var(--color-line); border-left: 6px solid var(--color-ochre); border-radius: 10px; font-size: 1.12rem; line-height: 1.55; color: var(--color-ink); box-shadow: 0 10px 28px -14px rgba(38, 36, 31, .35); }
-		.guia-body > p:first-of-type strong { background: linear-gradient(transparent 58%, rgba(201, 138, 43, .38) 58%); padding: 0 .1rem; }
+		.guia-intro > p { position: relative; margin: -2.6rem 0 2rem; padding: 1.3rem 1.5rem; background: var(--color-bg-panel); border: 1px solid var(--color-line); border-left: 6px solid var(--color-ochre); border-radius: 10px; font-size: 1.12rem; line-height: 1.55; color: var(--color-ink); box-shadow: 0 10px 28px -14px rgba(38, 36, 31, .35); }
+		.guia-intro > p strong { background: linear-gradient(transparent 58%, rgba(201, 138, 43, .38) 58%); padding: 0 .1rem; }
 		.guia h2 { margin: 2.4rem 0 .9rem; font-size: 1.4rem; padding-left: .8rem; border-left: 5px solid var(--color-petrol); }
 		.guia p, .guia li { color: var(--color-ink-soft); }
 		.guia p { margin: 0 0 1rem; }
@@ -178,8 +225,27 @@ const ld = {
 		.guia th { background: var(--color-petrol); color: #fff; text-align: left; padding: .65rem .8rem; font-weight: 600; }
 		.guia td { padding: .6rem .8rem; border-top: 1px solid var(--color-line); color: var(--color-ink); }
 		.guia tbody tr:nth-child(even) td { background: rgba(0, 0, 0, .025); }
-		.guia tbody tr:nth-child(2) td { background: rgba(201, 138, 43, .16); font-weight: 600; }
-		.guia td:not(:first-child) { font-family: var(--font-mono); white-space: nowrap; }
+		.guia .t-num td:not(:first-child) { font-family: var(--font-mono); white-space: nowrap; }
+		.guia .t-texto td { vertical-align: top; min-width: 7rem; }
+		.guia .t-texto td:first-child { font-weight: 600; }
+		@media (max-width: 640px) {
+			.g-hero .g-illu { display: none; }
+			.guia .t-texto, .guia .t-texto tbody, .guia .t-texto tr, .guia .t-texto td { display: block; }
+			.guia .t-texto thead { display: none; }
+			.guia .t-texto tr { padding: .7rem 0; border-top: 1px solid var(--color-line); }
+			.guia .t-texto td { border: 0; padding: .2rem .9rem; background: none !important; }
+			.guia .t-texto td:first-child { font-size: 1.05rem; }
+			.guia .t-texto td:not(:first-child)::before { content: attr(data-t) ": "; font-weight: 600; }
+			.guia .t-num th, .guia .t-num td { padding: .55rem .6rem; }
+			.guia .t-fichas-n td:not(:first-child) { white-space: normal; }
+		}
+		.tabla { overflow-x: auto; margin: 1.2rem 0 1.5rem; }
+		.guia .tabla table { margin: 0; }
+		.guia h2 { scroll-margin-top: 1rem; }
+		.toc { margin: 0 0 2rem; background: var(--color-bg-panel); border: 1px solid var(--color-line); border-radius: 10px; padding: .8rem 1.1rem; }
+		.toc summary { cursor: pointer; font-weight: 700; }
+		.toc ol { margin: .7rem 0 .2rem; padding-left: 1.3rem; }
+		.guia .toc li { margin-bottom: .3rem; }
 		.guia .formula { font-family: var(--font-mono); background: var(--color-petrol-ink); color: #fff; padding: 1rem 1.2rem; border-radius: 8px; border-left: 6px solid var(--color-ochre); }
 		.btn { display: inline-block; background: var(--color-petrol); color: #fff; padding: .75rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 700; white-space: nowrap; }
 		.btn-ochre { background: var(--color-ochre); color: var(--color-ink); }

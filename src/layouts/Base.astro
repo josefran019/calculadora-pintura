@@ -18,8 +18,9 @@ interface Props {
 	description: string;
 	anuncios?: boolean;
 	imagen?: string;
+	tipo?: string;
 }
-const { title, description, anuncios = true, imagen = "/img/habitacion.jpg" } = Astro.props;
+const { title, description, anuncios = true, imagen = "/img/habitacion.jpg", tipo = "website" } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(imagen, Astro.site).href;
 ---
@@ -37,7 +38,9 @@ const ogImage = new URL(imagen, Astro.site).href;
 		<script is:inline>if(location.hostname.endsWith(".workers.dev")){location.replace("https://calculatupintura.com"+location.pathname+location.search+location.hash);}</script>
 		{anuncios && <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1071909969096677" crossorigin="anonymous"></script>}
 
-		<meta property="og:type" content="website" />
+		<meta property="og:type" content={tipo} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:site_name" content="CalculaTuPintura" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={ogImage} />
@@ -62,11 +65,11 @@ const ogImage = new URL(imagen, Astro.site).href;
 
 <style is:global>
 	:root {
-		--color-bg: #eae6dd;
-		--color-bg-panel: #f6f4ee;
+		--color-bg: #f5f2ea;
+		--color-bg-panel: #fffdf9;
 		--color-ink: #26241f;
 		--color-ink-soft: #56534a;
-		--color-line: #d8d3c5;
+		--color-line: #e0dacb;
 
 		--color-ochre: #c98a2b;
 		--color-ochre-ink: #6b4713;
@@ -132,4 +135,39 @@ const ogImage = new URL(imagen, Astro.site).href;
 	button {
 		font-family: inherit;
 	}
+	[hidden] { display: none !important; }
+	h1, h2 { text-wrap: balance; }
+
+	/* Páginas de herramientas */
+	.ht { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
+	.ht-migas { font-size: .85rem; color: var(--color-ink-soft); }
+	.ht h1 { margin: 1rem 0 .8rem; font-size: clamp(1.8rem, 4.2vw, 2.6rem); }
+	.ht h2 { margin: 2.4rem 0 .8rem; font-size: 1.4rem; }
+	.ht-lead { font-size: 1.1rem; }
+	.ht p, .ht li { color: var(--color-ink-soft); }
+	.ht li { margin-bottom: .5rem; }
+	.ht ul { padding-left: 1.2rem; }
+	.ht-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .9rem; background: var(--color-bg-panel); border: 1px solid var(--color-line); border-radius: 14px; padding: 1.2rem; margin: 1.4rem 0; }
+	.ht-form label { font-weight: 600; font-size: .88rem; display: grid; gap: .35rem; }
+	.ht-form input, .ht-form select { font: inherit; font-size: 1rem; width: 100%; padding: .6rem .7rem; border: 1.5px solid var(--color-line); border-radius: 10px; background: #fff; color: var(--color-ink); }
+	.ht-scroll { overflow-x: auto; }
+	.ht-tabla { width: 100%; border-collapse: collapse; font-size: .95rem; background: var(--color-bg-panel); border: 1px solid var(--color-line); }
+	.ht-tabla th { text-align: left; padding: .65rem .8rem; font-size: .82rem; color: #fff; background: var(--color-petrol); }
+	.ht-tabla td { padding: .65rem .8rem; border-top: 1px solid var(--color-line); }
+	.ht-tabla small { display: block; color: var(--color-ink-soft); font-size: .78rem; }
+	.ht-tabla .n { font-family: var(--font-mono); white-space: nowrap; }
+	.ht-tabla .barra { display: block; height: 5px; width: 6.5rem; margin-bottom: .3rem; border-radius: 9px; background: linear-gradient(90deg, var(--color-ochre) var(--p), var(--color-line) var(--p)); }
+	@media (max-width: 640px) { .ht-tabla .pc { display: none; } .ht-tabla .barra { width: 3.5rem; } .ht-tabla th, .ht-tabla td { padding: .6rem .55rem; } .ht-form { grid-template-columns: 1fr 1fr; } }
+	.ht-nota { font-size: .88rem; }
+
+	/* Calculadora corta dentro de las guías */
+	.mini { margin: 0 0 2rem; padding: 1.2rem 1.4rem 1rem; background: var(--color-petrol-ink); border-radius: 14px; color: #fff; }
+	.mini p.mini-t { margin: 0 0 .8rem; font-family: var(--font-display); font-size: 1.1rem; color: #fff; }
+	.mini-campos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+	.mini label { display: grid; gap: .3rem; font-size: .8rem; color: #cfe3e0; align-content: end; }
+	.mini input { font: inherit; font-size: 1.1rem; font-family: var(--font-mono); width: 100%; padding: .5rem .6rem; border: 0; border-radius: 8px; background: #fff; color: var(--color-ink); }
+	.mini p.mini-r { margin: 1rem 0 0; font-size: 1rem; color: #cfe3e0; }
+	.mini-r strong { font-family: var(--font-mono); font-size: 1.9rem; color: #f0b95a; margin-right: .4rem; }
+	.mini p.mini-n { margin: .3rem 0 0; font-size: .8rem; color: #a9c5c1; }
+	@media (max-width: 480px) { .mini-campos { grid-template-columns: 1fr 1fr; } .mini-campos label:first-child { grid-column: 1 / -1; } }
 </style>

@@ -1,13 +1,18 @@
 ---
 import Guia from "../../layouts/Guia.astro";
+import TablaFichas from "../../components/TablaFichas.astro";
 ---
 
 <Guia
-	title="Rendimiento del esmalte por litro: m² que pinta (tabla)"
-	description="Un litro de esmalte rinde entre 10 y 14 m² por mano. Tabla de litros a dos manos para 5, 10, 20 y 30 m², fórmula y qué cambia el rendimiento."
-	h1="¿Qué rendimiento tiene el esmalte por litro?"
+	title="Rendimiento del esmalte por m²: calculadora y marcas"
+	description="Un litro de esmalte pinta de 10 a 14 m² por mano. Calcula tus litros al momento y compara lo que declaran Titanlux, Bruguer, Montó y Comex 100."
+	h1="¿Cuánto rinde un litro de esmalte?"
 >
-<p>Como orientación, un litro de <strong>esmalte rinde entre 10 y 14 m² por mano</strong> sobre una superficie lisa y ya preparada. A dos manos, eso son entre 5 y 7 m² por litro.</p>
+<p>Un litro de <strong>pintura de esmalte rinde entre 10 y 14 m² por mano</strong> sobre una superficie lisa y preparada. A dos manos, cada litro da para entre 5 y 7 m² terminados.</p>
+<h2>Rendimiento del esmalte por marca</h2>
+<p>El rango cambia bastante de un producto a otro. Esto es lo que declara cada fabricante, por litro y por mano:</p>
+<TablaFichas tipo="esmalte" />
+<p>Dos detalles que se ven al compararlas. El esmalte sintético mexicano Comex 100 declara 8–9 m²/L, bastante menos que los sintéticos españoles: con él, un trabajo de 20 m² a dos manos pide 5,5 L en vez de 3,75 L. Y en los colores metálicos la caída es aún mayor: Comex da solo 3–4 m²/L para su tono oro. Compara más productos en el <a href="/herramientas/comparador-rendimiento/">comparador de rendimiento</a>.</p>
 <h2>Litros de esmalte a dos manos</h2>
 <table>
 	<thead><tr><th>Rendimiento</th><th>5 m²</th><th>10 m²</th><th>20 m²</th><th>30 m²</th></tr></thead>
@@ -15,30 +20,21 @@ import Guia from "../../layouts/Guia.astro";
 		<tr><td>14 m²/L</td><td>1 L</td><td>1,75 L</td><td>3,25 L</td><td>4,75 L</td></tr>
 		<tr><td>12 m²/L</td><td>1 L</td><td>2 L</td><td>3,75 L</td><td>5,5 L</td></tr>
 		<tr><td>10 m²/L</td><td>1,25 L</td><td>2,25 L</td><td>4,5 L</td><td>6,75 L</td></tr>
+		<tr><td>8 m²/L</td><td>1,5 L</td><td>2,75 L</td><td>5,5 L</td><td>8,25 L</td></tr>
 	</tbody>
 </table>
-<p>Incluyen un 10 % de margen y están redondeados a 0,25 L. El rendimiento exacto figura en el envase: depende de la marca, del color y de la superficie.</p>
-<h2>Qué cambia el rendimiento</h2>
+<p>Incluyen un 10 % de margen y están redondeados a 0,25 L.</p>
+<h2>¿Y un galón o una cubeta?</h2>
+<p>Con 12 m²/L, un galón (3,785 L) cubre unos 45 m² a una mano o 22 m² a dos. Con 8 m²/L, como el Comex 100, el bote mexicano de 4 L cubre 32 m² a una mano, y la cubeta de 19 L, 152 m². Si compras en galones, mira la <a href="/guias/cuantos-litros-trae-un-galon-de-pintura/">tabla de galones a litros</a>.</p>
+<h2>Por qué a ti puede rendirte menos</h2>
 <ul>
-	<li>La madera nueva o sin imprimar absorbe más y rinde menos.</li>
-	<li>El metal liso y ya pintado rinde más.</li>
-	<li>Aplicar con pistola o con rodillo de microfibra cambia el gasto frente a la brocha.</li>
+	<li><strong>Madera nueva sin imprimar:</strong> absorbe la primera mano casi entera. Una imprimación barata te ahorra esmalte caro.</li>
+	<li><strong>Rejas, perfiles y molduras:</strong> hay mucha más superficie de la que parece y parte de la pintura se pierde en el aire o gotea. Para una reja, calcula la superficie del hueco completo por cada cara.</li>
+	<li><strong>Capas gruesas:</strong> el rendimiento de la ficha corresponde a una película de 45–50 micras en un esmalte como Titanlux. Si cargas más, gastas más y además descuelga.</li>
+	<li><strong>Rojos, amarillos y naranjas:</strong> cubren peor y suelen pedir una tercera mano.</li>
 </ul>
-<h2>Fórmula</h2>
-<p class="formula">litros = (superficie ÷ rendimiento) × manos × 1,10</p>
-<p>Mira también <a href="/guias/cuanta-pintura-para-una-puerta/">cuánta pintura para una puerta</a> y <a href="/guias/rendimiento-de-la-pintura-plastica-por-litro/">el rendimiento de la pintura plástica</a>.</p>
-<h2>Esmalte sintético frente a esmalte al agua</h2>
-<p>Hay dos grandes familias. El <strong>esmalte sintético</strong> (con disolvente) da un acabado duro y brillante, pero huele mucho, se limpia con disolvente y los blancos pueden amarillear con el tiempo. El <strong>esmalte al agua</strong> huele menos, seca antes, se limpia con agua y mantiene mejor el color; hoy es la opción más habitual en interiores. Su rendimiento por litro es parecido, así que el dato del envase manda en ambos.</p>
-<h2>Preparación: de ella depende que el esmalte dure</h2>
-<ul>
-	<li>Limpia y desengrasa la superficie (madera, metal o puertas lacadas).</li>
-	<li>Lija suavemente para dar agarre si hay brillo.</li>
-	<li>Aplica una imprimación adecuada al material: sobre madera nueva o metal sin tratar es casi obligatoria.</li>
-	<li>Después, dos manos finas son mejores que una gruesa, que escurre y deja marcas.</li>
-</ul>
-<h2>Herramientas para un buen acabado</h2>
-<p>Un rodillo de espuma o microfibra de pelo corto y una brocha de calidad para los cantos dan el mejor resultado. Evita rodillos de pelo largo, que dejan textura de «piel de naranja» en superficies lisas.</p>
-<h2>Cuánto esmalte comprar para una vivienda</h2>
-<p>Una puerta interior necesita unos 0,75 L de esmalte a dos manos (por las dos caras, con marco y cantos). Para varias puertas, multiplica y suma un margen; en un piso con ocho puertas, unos 5–6 L suelen ser suficientes, con un 10 % de margen.</p>
-<p>Para tu caso exacto, abre la <a href="/">calculadora de pintura</a>: añade cada pared, descuenta puertas y ventanas con «+ Puerta» y «+ Ventana» y te da los litros y los botes.</p>
+<h2>Esmalte sintético o al agua</h2>
+<p>En rendimiento están muy parejos, así que decide por el uso. El <strong>sintético</strong> da un acabado muy duro y brillante, pero huele, se limpia con disolvente, tarda de 18 a 24 horas en poder repintarse y los blancos amarillean. El <strong>esmalte al agua</strong> apenas huele, se repinta en el mismo día y mantiene el blanco, por lo que es la opción más cómoda en puertas y muebles de interior.</p>
+<h2>Cuánto esmalte para una vivienda</h2>
+<p>Una puerta interior necesita unos 0,75 L a dos manos contando las dos caras, el marco y los cantos. Para ocho puertas son unos 5,25 L, no 6, porque el redondeo se hace una sola vez. Tienes el detalle en <a href="/guias/cuanta-pintura-para-una-puerta/">cuánta pintura para una puerta</a>; si prefieres dejar la madera vista, mira <a href="/guias/cuanto-barniz-necesito/">cuánto barniz necesitas</a>.</p>
 </Guia>

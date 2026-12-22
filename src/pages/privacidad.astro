@@ -1,14 +1,15 @@
 ---
 import Base from "../layouts/Base.astro";
 import PieWeb from "../components/PieWeb.astro";
+import Cabecera from "../components/Cabecera.astro";
 ---
 <Base
 	anuncios={false}
 	title="Política de privacidad y cookies | CalculaTuPintura"
 	description="Qué datos trata CalculaTuPintura, cómo usa Google AdSense y las cookies, qué analítica emplea y cómo ejercer tus derechos de privacidad."
 >
+	<Cabecera />
 	<main class="wrap page">
-		<a class="back" href="/">← Volver a la calculadora</a>
 		<h1>Política de privacidad y cookies</h1>
 		<p class="upd">Última actualización: 20 de diciembre de 2026</p>
 
@@ -17,7 +18,7 @@ import PieWeb from "../components/PieWeb.astro";
 			El titular de este sitio web (calculatupintura.com) es Jose, una persona física que lo mantiene
 			a título particular. Puedes contactar con él en
 			<a href="mailto:calculatupintura@proton.me">calculatupintura@proton.me</a>. Más información en
-			<a href="/sobre">Sobre mí</a>.
+			<a href="/sobre/">Sobre mí</a>.
 		</p>
 
 		<h2>Datos que introduces en la calculadora</h2>
@@ -90,7 +91,7 @@ import PieWeb from "../components/PieWeb.astro";
 	</main>
 	<PieWeb />
 	<style>
-		.page { max-width: 40rem; padding-block: 3rem; }
+		.page { margin: 0 auto; padding-inline: 1.25rem; max-width: 40rem; padding-block: 3rem; }
 		.back { font-size: 0.85rem; color: var(--color-ink-soft); text-decoration: none; }
 		h1 { margin: 1.5rem 0 .6rem; font-size: 2rem; }
 		h2 { margin: 2rem 0 .6rem; font-size: 1.25rem; }

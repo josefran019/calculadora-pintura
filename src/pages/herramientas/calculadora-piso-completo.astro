@@ -1,10 +1,11 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PieWeb from "../../components/PieWeb.astro";
+import Cabecera from "../../components/Cabecera.astro";
 
 const MARGEN = 1.1;
 const M2_PUERTA = 1.6;
-const M2_VENTANA = 1.2;
+const M2_VENTANA = 1.44;
 const litros = (m2: number, rend: number, capas: number) => Math.ceil((m2 / rend) * capas * MARGEN * 2) / 2;
 const fmt = (n: number) => String(Math.round(n * 10) / 10).replace(".", ",");
 
@@ -28,12 +29,7 @@ const litrosT = litros(totT, 10, 2);
 	title="Calculadora de pintura para un piso completo"
 	description="Añade cada habitación con sus medidas y calcula los litros de pintura de todo el piso: paredes y techos por separado, con puertas, ventanas y margen."
 >
-	<header class="ct-top">
-		<div class="ct-in">
-			<a class="ct-brand" href="/">CalculaTuPintura</a>
-			<nav><a href="/">Calculadora</a><a href="/guias/">Guías</a></nav>
-		</div>
-	</header>
+	<Cabecera />
 	<main class="ct-main">
 		<nav class="ct-crumbs" aria-label="Migas de pan"><a href="/">Inicio</a> › <span>Calculadora de piso completo</span></nav>
 		<h1>Calculadora de pintura para un piso completo</h1>
@@ -99,7 +95,7 @@ const litrosT = litros(totT, 10, 2);
 	<PieWeb />
 	<script is:inline>
 		(function () {
-			var M2_PUERTA = 1.6, M2_VENTANA = 1.2, MARGEN = 1.1;
+			var M2_PUERTA = 1.6, M2_VENTANA = 1.44, MARGEN = 1.1;
 			var filas = document.getElementById("filas");
 			function fmt(n) { return String(Math.round(n * 10) / 10).replace(".", ","); }
 			function litros(m2, rend, capas) { return Math.ceil((m2 / rend) * capas * MARGEN * 2) / 2; }
@@ -108,11 +104,11 @@ const litrosT = litros(totT, 10, 2);
 				var tr = document.createElement("tr");
 				tr.innerHTML =
 					'<td><input class="n" type="text" maxlength="30" aria-label="Nombre de la habitación"></td>' +
-					'<td><input class="l" type="number" inputmode="decimal" min="0" step="0.1" aria-label="Largo en metros"></td>' +
-					'<td><input class="a" type="number" inputmode="decimal" min="0" step="0.1" aria-label="Ancho en metros"></td>' +
-					'<td><input class="h" type="number" inputmode="decimal" min="0" step="0.1" aria-label="Alto en metros"></td>' +
-					'<td><input class="p" type="number" inputmode="numeric" min="0" max="10" step="1" aria-label="Número de puertas"></td>' +
-					'<td><input class="v" type="number" inputmode="numeric" min="0" max="10" step="1" aria-label="Número de ventanas"></td>' +
+					'<td data-t="Largo (m)"><input class="l" type="number" inputmode="decimal" min="0" step="0.1" aria-label="Largo en metros"></td>' +
+					'<td data-t="Ancho (m)"><input class="a" type="number" inputmode="decimal" min="0" step="0.1" aria-label="Ancho en metros"></td>' +
+					'<td data-t="Alto (m)"><input class="h" type="number" inputmode="decimal" min="0" step="0.1" aria-label="Alto en metros"></td>' +
+					'<td data-t="Puertas"><input class="p" type="number" inputmode="numeric" min="0" max="10" step="1" aria-label="Número de puertas"></td>' +
+					'<td data-t="Ventanas"><input class="v" type="number" inputmode="numeric" min="0" max="10" step="1" aria-label="Número de ventanas"></td>' +
 					'<td><button type="button" class="ct-x" aria-label="Quitar habitación">✕</button></td>';
 				tr.querySelector(".n").value = n; tr.querySelector(".l").value = l; tr.querySelector(".a").value = a;
 				tr.querySelector(".h").value = h; tr.querySelector(".p").value = p; tr.querySelector(".v").value = v;
@@ -168,13 +164,8 @@ const litrosT = litros(totT, 10, 2);
 			calcular();
 		})();
 	</script>
-	<style>
-		.ct-top { background: var(--color-petrol-ink); }
-		.ct-in { max-width: 46rem; margin: 0 auto; padding: .8rem 1.25rem; display: flex; justify-content: space-between; align-items: center; }
-		.ct-brand { color: #fff; text-decoration: none; font-family: var(--font-display); }
-		.ct-in nav { display: flex; gap: 1.1rem; }
-		.ct-in nav a { color: #cfe3e0; text-decoration: none; font-size: .9rem; }
-		.ct-main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
+	<style is:global>
+		.ct-main { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
 		.ct-crumbs { font-size: .85rem; color: var(--color-ink-soft); }
 		.ct-main h1 { margin: 1rem 0 .8rem; font-size: clamp(1.7rem, 4.2vw, 2.4rem); }
 		.ct-main h2 { margin: 2.2rem 0 .8rem; font-size: 1.35rem; }
@@ -189,8 +180,19 @@ const litrosT = litros(totT, 10, 2);
 		.ct-hab { width: 100%; border-collapse: collapse; font-size: .9rem; }
 		.ct-hab th { text-align: left; padding: .3rem .3rem; font-size: .8rem; }
 		.ct-hab td { padding: .25rem .3rem; border: 0; }
-		.ct-hab input { width: 100%; min-width: 3.6rem; }
-		.ct-hab input.n { min-width: 6.5rem; }
+		.ct-hab input { width: 100%; min-width: 3.4rem; font-family: var(--font-mono); font-size: 1rem; }
+		.ct-res table { margin-bottom: .8rem; }
+		.ct-hab input.n { min-width: 7rem; font-family: inherit; }
+		@media (max-width: 640px) {
+			.ct-hab, .ct-hab tbody { display: block; }
+			.ct-hab thead { display: none; }
+			.ct-hab tr { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; padding: .8rem 0; border-top: 1px solid var(--color-line); }
+			.ct-hab td { grid-column: span 2; padding: 0 !important; }
+			.ct-hab td:nth-child(1) { grid-column: span 5; }
+			.ct-hab td:nth-child(7) { grid-column: 6; grid-row: 1; text-align: right !important; }
+			.ct-hab td:nth-child(5), .ct-hab td:nth-child(6) { grid-column: span 3; }
+			.ct-hab td[data-t]::before { content: attr(data-t); display: block; font-size: .75rem; color: var(--color-ink-soft); }
+		}
 		.ct-btn { font: inherit; font-weight: 700; padding: .5rem .9rem; border-radius: 8px; border: 1px solid var(--color-line); background: #fff; cursor: pointer; }
 		.ct-x { border: 0; background: transparent; cursor: pointer; font-size: 1rem; color: var(--color-ink-soft); }
 		.ct-res { margin-top: 1rem; border-top: 1px solid var(--color-line); padding-top: .8rem; }

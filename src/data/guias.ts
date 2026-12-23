@@ -1,5 +1,6 @@
 export type Guia = { slug: string; titulo: string; corto: string; tipo: "Cálculo" | "Por estancia" | "Consejos"; grupo?: string; pub?: string; mod?: string };
 export const guias: Guia[] = [
+	{ slug: "cuanto-rinde-una-cubeta-de-pintura-de-19-litros", titulo: "¿Cuánto rinde una cubeta de pintura de 19 litros?", corto: "Cubeta de 19 litros (México)", tipo: "Cálculo", grupo: "Cálculo y rendimiento", pub: "2026-12-23", mod: "2026-12-23" },
 	{ slug: "cuanto-barniz-necesito", titulo: "¿Cuánto barniz necesito para una puerta o mueble?", corto: "Cuánto barniz", tipo: "Cálculo", grupo: "Madera, puertas y fachada", pub: "2026-12-22", mod: "2026-12-22" },
 	{ slug: "cuantos-litros-de-pintura-por-m2", titulo: "¿Cuántos litros de pintura por m²?", corto: "Litros por m²", tipo: "Cálculo" , grupo: "Cálculo y rendimiento" },
 	{ slug: "pintura-mate-satinada-o-brillante", titulo: "Pintura mate, satinada o brillante: ¿cuál elegir?", corto: "Mate, satinada o brillante", tipo: "Consejos", grupo: "Elegir pintura", pub: "2026-12-15", mod: "2026-12-15" },

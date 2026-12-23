@@ -1,0 +1,63 @@
+---
+import Guia from "../../layouts/Guia.astro";
+import { litros, botes, fmt } from "../../lib/pintura";
+const mx = (l: number) => botes(l, "mx").texto.replace(/(\d+) de 19 L/, (_m, n) => `${n} cubeta${n === "1" ? "" : "s"}`).replace(/(\d+) de 4 L/, (_m, n) => `${n} ${n === "1" ? "galón" : "galones"}`);
+const metros = [20, 30, 40, 60, 80, 100, 150, 200];
+const cuartos = [
+	{ n: "Baño de 2 × 1.5 m", l: 2, a: 1.5, p: 1, v: 1 },
+	{ n: "Recámara de 3 × 3 m", l: 3, a: 3, p: 1, v: 1 },
+	{ n: "Recámara de 4 × 3.5 m", l: 4, a: 3.5, p: 1, v: 1 },
+	{ n: "Sala comedor de 6 × 3.5 m", l: 6, a: 3.5, p: 2, v: 1 },
+].map((c) => { const m2 = 2 * (c.l + c.a) * 2.4 - c.p * 1.6 - c.v * 1.44; return { ...c, m2, li: litros(m2, 8, 2) }; });
+---
+
+<Guia
+	title="Cuánto rinde una cubeta de pintura de 19 litros (m²)"
+	description="Una cubeta de 19 litros rinde de 55 a 90 m² a dos manos según la pintura. Calculadora, tabla de cubetas y galones por m² y datos de Comex y otras marcas."
+	h1="¿Cuánto rinde una cubeta de pintura de 19 litros?"
+>
+<p>Una <strong>cubeta de 19 litros rinde entre 55 y 90 m² a dos manos</strong>: de 55 a 60 m² con una pintura económica y de 85 a 90 m² con una buena, sobre muro liso y sellado. A una sola mano es el doble. Un galón de 4 litros rinde de 12 a 19 m² a dos manos.</p>
+<h2>Cuánto rinde la cubeta según la pintura</h2>
+<p>Las fichas técnicas dan los m² por litro en condiciones de laboratorio. Esta tabla lo pasa a cubeta y galón, a dos manos y descontando un 10 % de merma:</p>
+<table>
+	<thead><tr><th>Rendimiento en la ficha</th><th>Galón (4 L)</th><th>Cubeta (19 L)</th></tr></thead>
+	<tbody>
+		{[5, 6, 7, 8, 10, 12, 14].map((r) => <tr><td>{r} m²/L</td><td>{Math.floor((4 * r) / 2 / 1.1)} m²</td><td>{Math.floor((19 * r) / 2 / 1.1)} m²</td></tr>)}
+	</tbody>
+</table>
+<p>¿Es realista ese 10 %? Un fabricante mexicano publica las dos cifras y permite comprobarlo. <a href="https://pinturasdelviento.com/guias/cuanta-pintura-necesito" rel="nofollow noopener">Pinturas Delviento</a> da para su línea Brisa 8 m²/L teóricos, que serían 76 m² por cubeta a dos manos, y declara de 65 a 70 m² prácticos. En sus cuatro líneas vinílicas la merma va, más o menos, del 5 al 17 %.</p>
+<h2>Cuidado al comparar marcas: «por mano» o «a dos manos»</h2>
+<p>Aquí es donde más gente se equivoca. No todas las marcas dan el dato igual, y leerlo mal te hace comprar la mitad o el doble:</p>
+<ul>
+	<li><strong>Comex Vinimex Clásica:</strong> su <a href="https://max.ppg.com/adaptivemedia/rendition?id=a3227d5b1af6bdd06cd53f59fb324fca25b3e40e" rel="nofollow noopener">carta técnica</a> dice 10 a 12 m²/L de rendimiento teórico y recomienda dos manos. Un rendimiento teórico se entiende por mano, así que la cubeta da de 86 a 103 m² a dos manos en muro liso y sellado.</li>
+	<li><strong>Berel Berelinte:</strong> algunas tiendas, como <a href="https://www.surtidor.com/pintura-berelinte-berel-0823-6-19-litros-blanco-11007012015.html" rel="nofollow noopener">Surtidor</a>, anotan «8-10 m²/L a dos manos». <a href="https://www.homedepot.com.mx/p/berelinte-pintura-vinil-acrilica-berel-base-pastel-blanco-19-l-berelinte-7-103911" rel="nofollow noopener">Home Depot</a> pone 8 a 10 m²/L sin aclararlo. Leído de una forma son unos 76 m² por cubeta; de la otra, más de 150. Para comprar, usa la lectura prudente o pregunta en la tienda.</li>
+	<li><strong>Colorland:</strong> da directamente los metros <a href="https://colorland.mx/guias/cuanta-pintura-necesito/" rel="nofollow noopener">por cubeta a dos manos</a>: unos 80 m² la Súper y 70 m² la Clásica.</li>
+</ul>
+<h2>Cuántas cubetas necesito según los metros</h2>
+<p>Metros de muro, sin puertas ni ventanas, a dos manos y con el 10 % incluido. Si no conoces tu pintura, usa la columna de 8 m²/L.</p>
+<table>
+	<thead><tr><th>Muro</th><th>Con 8 m²/L</th><th>Con 10 m²/L</th></tr></thead>
+	<tbody>
+		{metros.map((m) => <tr><td>{m} m²</td><td>{mx(litros(m, 8, 2))}</td><td>{mx(litros(m, 10, 2))}</td></tr>)}
+	</tbody>
+</table>
+<h2>Cuánta pintura lleva una recámara, un baño o una sala</h2>
+<p>Solo muros, con 2.4 m de alto, a dos manos y 8 m²/L:</p>
+<table>
+	<thead><tr><th>Cuarto</th><th>Muros</th><th>Litros</th><th>Compra</th></tr></thead>
+	<tbody>
+		{cuartos.map((c) => <tr><td>{c.n}</td><td>{fmt(c.m2, 0)} m²</td><td>{fmt(c.li)} L</td><td>{mx(c.li)}</td></tr>)}
+	</tbody>
+</table>
+<p>Para tus medidas, abre la <a href="/">calculadora</a> y elige «México» en los envases: te dice cuántas cubetas y galones comprar.</p>
+<h2>¿Una cubeta o varios galones?</h2>
+<p>Una cubeta tiene 19 litros, lo mismo que 4.75 galones de 4 litros. Para saber qué conviene, divide el precio entre los litros. Como regla, a partir de cuatro galones del mismo color revisa el precio de la cubeta, porque suele salir más barato el litro y además todo el color viene del mismo lote.</p>
+<h2>Por qué te puede rendir menos</h2>
+<ul>
+	<li><strong>Muro sin sellar.</strong> El block, el yeso y los aplanados nuevos absorben mucho. El sellador cuesta menos que la pintura que ahorra: calcula cuánto en <a href="/guias/cuanta-imprimacion-necesito/">cuánta imprimación o sellador necesito</a>.</li>
+	<li><strong>Tirol o textura.</strong> La carta de Vinimex avisa de que en superficies porosas, rústicas o de tirol el rendimiento puede bajar un 50 % o más. En ese caso, una cubeta de 90 m² se queda en 45 m² o menos.</li>
+	<li><strong>Colores intensos.</strong> Rojos y amarillos suelen pedir una tercera mano, igual que pasar de oscuro a claro.</li>
+	<li><strong>Diluir de más.</strong> En Vinimex Clásica el máximo es un 10 % de agua con rodillo y un 15 % con brocha. Pasarse no hace rendir la cubeta: cubre menos y obliga a otra mano.</li>
+</ul>
+<p>Si vas a pintar puertas o herrería, el esmalte se calcula aparte: mira el <a href="/guias/rendimiento-del-esmalte-por-litro/">rendimiento del esmalte</a>. Y si tu envase viene en galones de Estados Unidos, usa la <a href="/guias/cuantos-litros-trae-un-galon-de-pintura/">tabla de galones a litros</a>.</p>
+</Guia>

@@ -80,6 +80,7 @@ cuerpo = cuerpo.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, t) => {
 });
 // Calculadora corta: solo en guías donde el lector viene a por una cifra.
 const MINIS: Record<string, any> = {
+	"cuanto-rinde-una-cubeta-de-pintura-de-19-litros": { titulo: "Calcula cuántas cubetas necesitas", etiqueta: "Metros de muro (m²)", valor: 80, rend: 8, envase: "mx" },
 	"rendimiento-del-esmalte-por-litro": { titulo: "Calcula cuánto esmalte necesitas", valor: 10, rend: 12, paso: 0.25 },
 	"cuanta-pintura-para-una-puerta": { titulo: "Calcula la pintura para tus puertas", etiqueta: "Número de puertas", factor: 3.5, valor: 1, rend: 12, paso: 0.25, nota: "Cada puerta cuenta 3,5 m²: dos caras, marco y cantos. Incluye un 10 % de margen." },
 	"cuanto-barniz-necesito": { titulo: "Calcula cuánto barniz necesitas", valor: 3.5, rend: 12, capas: 3, paso: 0.25, nota: "3,5 m² es una puerta completa por las dos caras. Incluye un 10 % de margen." },
@@ -173,14 +174,14 @@ const ld = {
 	</main>
 	<PieWeb />
 	<script>
-		import { litros, fmt } from "../lib/pintura";
+		import { litros, fmt, botes } from "../lib/pintura";
 		document.querySelectorAll<HTMLFormElement>("[data-mini]").forEach((f) => {
 			const v = (n: string) => parseFloat((f.elements.namedItem(n) as HTMLInputElement).value) || 0;
 			const calc = () => {
 				const ok = v("v") > 0 && v("r") > 0 && v("c") > 0;
 				const l = ok ? litros(v("v") * parseFloat(f.dataset.factor!), v("r"), v("c"), parseFloat(f.dataset.paso!)) : 0;
 				f.querySelector("[data-l]")!.textContent = ok ? `${fmt(l)} ${l === 1 ? "litro" : "litros"}` : "—";
-				f.querySelector("[data-g]")!.textContent = ok ? `(${fmt(l / 3.785, 1)} galones)` : "";
+				f.querySelector("[data-g]")!.textContent = !ok ? "" : f.dataset.envase ? `Compra ${botes(l, f.dataset.envase).texto}` : `(${fmt(l / 3.785, 1)} galones)`;
 			};
 			f.addEventListener("input", calc);
 			calc();

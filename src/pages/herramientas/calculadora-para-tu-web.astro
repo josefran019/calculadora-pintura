@@ -1,0 +1,70 @@
+---
+import Base from "../../layouts/Base.astro";
+import Cabecera from "../../components/Cabecera.astro";
+import PieWeb from "../../components/PieWeb.astro";
+import { ENVASES } from "../../lib/pintura";
+---
+<Base
+	title="Calculadora de pintura gratis para tu web o tienda"
+	description="Pon una calculadora de pintura en la web de tu tienda o de tu empresa de pintores: copia el código y pégalo. Gratis, sin registro, sin anuncios ni cookies."
+>
+	<Cabecera />
+	<main class="ht">
+		<nav class="ht-migas" aria-label="Migas de pan"><a href="/">Inicio</a> › <span>Calculadora para tu web</span></nav>
+		<h1>Pon la calculadora de pintura en tu web</h1>
+		<p class="ht-lead">Para tiendas de pintura, ferreterías, pintores y blogs de reformas. Tus clientes ponen las medidas y ven <strong>cuántos litros y qué botes comprar</strong> sin salir de tu página. Es gratis, también para uso comercial.</p>
+
+		<form id="cfg" class="ht-form" onsubmit="return false">
+			<label>Envases que vendes<select id="pais">{Object.entries(ENVASES).map(([k, e]) => <option value={k}>{e.nombre}</option>)}</select></label>
+			<label>Color de tu marca<input id="color" type="color" value="#163a3a" /></label>
+		</form>
+
+		<div class="wg">
+			<iframe id="prev" src="/widget/?pais=es&color=163a3a" title="Calculadora de pintura" width="100%" height="540" loading="lazy"></iframe>
+			<div>
+				<h2>Copia este código</h2>
+				<p>Pégalo donde quieras que aparezca. En WordPress, dentro de un bloque «HTML personalizado».</p>
+				<textarea id="cod" rows="8" readonly aria-label="Código para insertar la calculadora"></textarea>
+				<p><button type="button" id="copiar" class="wg-b">Copiar código</button> <span id="ok" role="status"></span></p>
+			</div>
+		</div>
+
+		<h2>Qué incluye</h2>
+		<ul>
+			<li><strong>Nada de anuncios ni cookies.</strong> La calculadora no guarda ni envía las medidas: todo se calcula en el navegador de tu cliente.</li>
+			<li><strong>Se adapta al móvil</strong> y ocupa el ancho del hueco donde la pongas.</li>
+			<li><strong>Sin mantenimiento.</strong> Si corrijo o mejoro algo, se actualiza sola en tu web.</li>
+			<li><strong>Lleva una mención pequeña</strong> a CalculaTuPintura al pie, dentro de la calculadora. No tienes que añadir ningún enlace en tu página.</li>
+		</ul>
+		<h2>Cómo calcula</h2>
+		<p>Suma las paredes, descuenta puertas (1,6 m²) y ventanas (1,44 m²), divide entre el rendimiento y añade un 10 % de margen. Los rendimientos son 12, 10 y 7 m² por litro según la pared, y 12 para el techo. Es la misma cuenta que hace la <a href="/">calculadora principal</a>.</p>
+		<p>¿Necesitas otros tamaños de bote o el rendimiento de una pintura concreta que vendes? <a href="/contacto/">Escríbeme</a> y lo miramos.</p>
+	</main>
+	<PieWeb />
+	<script>
+		const g = (id: string) => document.getElementById(id) as HTMLInputElement;
+		const pintar = () => {
+			const ruta = `/widget/?pais=${g("pais").value}&color=${g("color").value.slice(1)}`;
+			const f = document.getElementById("prev") as HTMLIFrameElement;
+			if (!f.src.endsWith(ruta)) f.src = ruta;
+			g("cod").value = `<iframe src="https://calculatupintura.com${ruta.replace("&", "&amp;")}" title="Calculadora de pintura" width="100%" height="540" style="border:0;max-width:480px" loading="lazy"></iframe>`;
+			g("ok").textContent = "";
+		};
+		g("pais").addEventListener("change", pintar);
+		g("color").addEventListener("change", pintar);
+		g("copiar").addEventListener("click", async () => {
+			try { await navigator.clipboard.writeText(g("cod").value); g("ok").textContent = "Copiado"; }
+			catch { g("cod").select(); g("ok").textContent = "Pulsa Ctrl+C para copiar"; }
+		});
+		pintar();
+	</script>
+	<style>
+		.wg { display: grid; gap: 1.5rem; align-items: start; }
+		@media (min-width: 760px) { .wg { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+		.wg iframe { border: 0; display: block; }
+		.wg h2 { margin-top: 0; }
+		textarea { width: 100%; font-family: var(--font-mono); font-size: .82rem; padding: .8rem; border: 1.5px solid var(--color-line); border-radius: 10px; background: var(--color-bg-panel); color: var(--color-ink); resize: vertical; }
+		.wg-b { background: var(--color-ochre); color: var(--color-ink); border: 0; border-radius: 8px; padding: .7rem 1.2rem; font-weight: 700; cursor: pointer; }
+		input[type="color"] { height: 2.9rem; padding: .3rem; cursor: pointer; }
+	</style>
+</Base>

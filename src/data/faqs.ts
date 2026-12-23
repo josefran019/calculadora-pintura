@@ -1,5 +1,11 @@
 export type Faq = { q: string; a: string };
 export const faqs: Record<string, Faq[]> = {
+	"cuanto-rinde-una-cubeta-de-pintura-de-19-litros": [
+		{ q: "¿Cuántos metros cuadrados rinde una cubeta de 19 litros?", a: "De 55 a 90 m² a dos manos, según la calidad de la pintura, sobre muro liso y sellado. A una mano rinde el doble." },
+		{ q: "¿Cuántas cubetas necesito para 100 m²?", a: "Con una pintura de 8 m² por litro necesitas 27,5 litros a dos manos: una cubeta de 19 litros, dos galones de 4 litros y un litro suelto. Con una de 10 m² por litro bastan 22 litros: una cubeta y tres litros, o una cubeta y un galón." },
+		{ q: "¿Cuánto rinde un galón de pintura de 4 litros?", a: "De 12 a 19 m² a dos manos en muro liso y sellado. Para una recámara de 3 × 3 m hacen falta dos galones." },
+		{ q: "¿Cuántos galones tiene una cubeta de 19 litros?", a: "4,75 galones mexicanos de 4 litros, o 5 galones estadounidenses de 3,785 litros." },
+	],
 	"cuanto-barniz-necesito": [
 		{ q: "¿Cuánto barniz lleva una puerta?", a: "Una puerta interior por las dos caras, con marco y cantos, necesita 0,75 L a dos manos y 1 L a tres manos, con un barniz que rinda 12 m² por litro." },
 		{ q: "¿Cuántos metros cuadrados cubre un litro de barniz?", a: "Entre 10 y 14 m² por mano en la mayoría de los barnices. En madera nueva y porosa rinde menos, sobre todo en la primera mano." },

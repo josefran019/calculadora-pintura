@@ -10,6 +10,8 @@ export const fichas: Ficha[] = [
 	{ tipo: "pared", marca: "Comex", producto: "Vinimex 3 en 1 (impermeabiliza)", pais: "México", min: 5, max: 6, url: "https://www.comex.com.mx/vinilicas/vinimex-3-en-1-19-litros" },
 	{ tipo: "pared", marca: "Comex", producto: "Vinimex Clásica", pais: "México", min: 10, max: 12, url: "https://www.comex.com.mx/vinilicas/vinimex-clasica-19-litros" },
 	{ tipo: "pared", marca: "Comex", producto: "Vinimex Total Ultralavable", pais: "México", min: 12, max: 14, url: "https://www.comex.com.mx/vinilicas/vinimex-total-ultralavable-4-litros" },
+	{ tipo: "pared", marca: "Delviento", producto: "Comercial", pais: "México", min: 7, max: 7, url: "https://pinturasdelviento.com/guias/cuanta-pintura-necesito" },
+	{ tipo: "pared", marca: "Delviento", producto: "Huracán", pais: "México", min: 10.4, max: 10.4, url: "https://pinturasdelviento.com/guias/cuanta-pintura-necesito" },
 	{ tipo: "pared", marca: "Sherwin-Williams", producto: "Látex Obra exterior-interior mate", pais: "Argentina", min: 10, max: 12, url: "https://sherwin.com.ar/wp-content/uploads/2021/11/NCN-EIM.pdf" },
 	{ tipo: "pared", marca: "Sherwin-Williams", producto: "Z10 Látex interior mate", pais: "Argentina", min: 12, max: 14, url: "https://sherwin.com.ar/wp-content/uploads/2021/11/Z10-IMB.pdf" },
 	{ tipo: "esmalte", marca: "Comex", producto: "100 (sintético, brillante)", pais: "México", min: 8, max: 9, url: "https://comexmonterrey.com.mx/wp-content/uploads/2018/09/COMEX-100.pdf" },

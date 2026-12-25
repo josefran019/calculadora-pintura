@@ -1,55 +1,45 @@
 ---
 import Guia from "../../layouts/Guia.astro";
+import TablaProductos from "../../components/TablaProductos.astro";
+import { litros, fmt } from "../../lib/pintura";
+const m = [20, 40, 60, 80, 100, 150];
 ---
 
 <Guia
-	title="Cuánta imprimación necesito: litros por m² y cuándo usarla"
-	description="La imprimación rinde entre 8 y 12 m² por litro y se da en una sola capa: unos 4,5 L para 40 m² de pared. Tabla por m², cuándo hace falta y cómo aplicarla."
+	title="Cuánta imprimación necesito: litros por m²"
+	description="Para 40 m² de pared hacen falta unos 4,5 L de imprimación en una mano. Tabla por m², rendimiento de cinco productos según su ficha y cuándo usarla."
 	h1="¿Cuánta imprimación necesito para pintar?"
 >
-<p>La imprimación se da en <strong>una sola capa</strong> y suele rendir entre 8 y 12 m² por litro: para <strong>40 m² de pared</strong> necesitas unos <strong>4,5 L</strong> si rinde 10 m²/L, ya incluido el 10 % de margen. El dato exacto está en el envase, porque cambia mucho entre fijadores, selladores y imprimaciones cubrientes.</p>
-<h2>Fórmula para calcular la imprimación</h2>
-<p class="formula">litros = superficie ÷ rendimiento × 1,10</p>
-<p>Es la misma fórmula que para la pintura, pero con <strong>una sola capa</strong> y con el rendimiento de la imprimación. Se redondea hacia arriba al medio litro. Si todavía no tienes los m² de tus paredes, mira cómo medirlos en <a href="/guias/cuantos-litros-de-pintura-necesito/">cuántos litros de pintura necesito</a>.</p>
-<h2>Tabla de litros de imprimación por superficie</h2>
+<p>Para <strong>40 m² de pared</strong> necesitas unos <strong>{fmt(litros(40, 10, 1))} litros de imprimación</strong>, en una sola mano y con un producto que rinda 10 m² por litro. Mira el dato en el bote: según el tipo, va de 4 a 15 m²/L.</p>
+<h2>Litros según los metros</h2>
 <table>
-	<thead><tr><th>Superficie</th><th>12 m²/L (superficie lisa)</th><th>10 m²/L (normal)</th><th>8 m²/L (absorbente)</th></tr></thead>
+	<thead><tr><th>Superficie</th><th>6 m²/L</th><th>8 m²/L</th><th>10 m²/L</th><th>12 m²/L</th></tr></thead>
+	<tbody>{m.map((x) => <tr><td>{x} m²</td>{[6, 8, 10, 12].map((r) => <td>{fmt(litros(x, r, 1))} L</td>)}</tr>)}</tbody>
+</table>
+<p>Una mano, con un 10 % de margen y redondeo a medio litro.</p>
+<h2>Por qué el rendimiento varía tanto</h2>
+<TablaProductos uso={["fondo"]} />
+<p>No son versiones mejores o peores de lo mismo: hacen trabajos distintos.</p>
+<ul>
+	<li><strong>Fijador</strong> (como el Isacrílico): es casi transparente, entra en el poro y sujeta el polvo. Se diluye mucho en agua y por eso cunde. El mismo producto declara de 15 a 40 m²/L sobre una pared ya pintada.</li>
+	<li><strong>Imprimación selladora:</strong> blanca, iguala la absorción y da agarre. Es la habitual en yeso nuevo.</li>
+	<li><strong>Selladora de relleno</strong> (como la de Cofan): deja capa gruesa para lijar y dejar fino. Gasta el doble.</li>
+</ul>
+<h2>Qué imprimación pide cada pared</h2>
+<table>
+	<thead><tr><th>Pared</th><th>Producto</th><th>Por qué</th></tr></thead>
 	<tbody>
-		<tr><td>20 m²</td><td>2 L</td><td>2,5 L</td><td>3 L</td></tr>
-		<tr><td>40 m²</td><td>4 L</td><td>4,5 L</td><td>5,5 L</td></tr>
-		<tr><td>60 m²</td><td>5,5 L</td><td>7 L</td><td>8,5 L</td></tr>
-		<tr><td>80 m²</td><td>7,5 L</td><td>9 L</td><td>11 L</td></tr>
-		<tr><td>100 m²</td><td>9,5 L</td><td>11 L</td><td>14 L</td></tr>
-		<tr><td>150 m²</td><td>14 L</td><td>16,5 L</td><td>21 L</td></tr>
+		<tr><td>Yeso, escayola o pladur sin pintar</td><td>Imprimación selladora o fijador</td><td>Absorbe a manchas y deja brillos distintos en la pintura</td></tr>
+		<tr><td>Suelta polvo al frotar, temple o cal</td><td>Fijador</td><td>Sin fijar, la pintura se despega con el polvo pegado</td></tr>
+		<tr><td>Manchas secas de agua, humo o grasa</td><td>Imprimación antimanchas</td><td>La pintura al agua disuelve la mancha y la saca a la superficie</td></tr>
+		<tr><td>Color oscuro que va a ser claro</td><td>Imprimación blanca cubriente</td><td>Sustituye a la tercera mano; <a href="/guias/cuantas-manos-de-pintura-dar/">aquí comparo las dos opciones</a></td></tr>
+		<tr><td>Azulejo, esmalte o superficie brillante</td><td>Imprimación multiadherente</td><td>Una pintura plástica sola no agarra en algo tan liso</td></tr>
 	</tbody>
 </table>
-<p>Son cifras orientativas, una capa y 10 % de margen. Una superficie muy absorbente, como yeso nuevo o un enlucido sin sellar, gasta más imprimación porque se la «bebe».</p>
-<h2>Ejemplo: salón con 40 m² de paredes</h2>
-<p>Un salón de 5 × 4 m con 2,5 m de altura y sus puertas y ventanas descontadas queda en unos 40 m² de paredes. Con una imprimación que rinde 10 m²/L: 40 ÷ 10 × 1,10 = 4,4 L, que se redondea a <strong>4,5 L</strong>. La pintura de acabado de esas mismas paredes, a dos capas, son unos 9 L (lo detallamos en <a href="/guias/litros-de-pintura-para-un-salon/">cuánta pintura para un salón</a>). Es decir, la imprimación añade aproximadamente la mitad de lo que gasta una capa de acabado doble.</p>
-<h2>Cuándo hace falta imprimación</h2>
-<ul>
-	<li><strong>Yeso, escayola o enlucido nuevo:</strong> absorben mucho y desigualmente. Sin imprimar, la pintura se bebe y queda con manchas y brillos distintos. El soporte debe estar completamente seco antes de imprimar.</li>
-	<li><strong>Pared pintada con pintura brillante o muy lisa:</strong> una imprimación de agarre ayuda a que la nueva pintura se adhiera.</li>
-	<li><strong>Manchas de humedad, nicotina o grasa:</strong> hace falta una imprimación bloqueadora de manchas; si no, vuelven a aparecer. Si el origen es humedad, primero hay que arreglar la causa: <a href="/guias/pintura-para-techo-con-manchas-de-humedad/">pintar un techo con manchas de humedad</a>.</li>
-	<li><strong>Cambio de oscuro a claro:</strong> una imprimación cubriente reduce el número de manos de acabado. Lo explicamos en <a href="/guias/pintar-sobre-pared-oscura/">pintar sobre una pared oscura</a>.</li>
-	<li><strong>Paredes con polvo, tiza o pintura que se desprende:</strong> un fijador consolida el soporte antes de pintar.</li>
-</ul>
-<h2>Cuándo no hace falta</h2>
-<p>Si repintas una pared en buen estado, limpia y mate, con un color parecido y una pintura de calidad, normalmente basta con limpiar, tapar agujeros y dar la pintura directamente. Imprimar «por si acaso» solo suma coste y un día de espera.</p>
-<h2>Cómo aplicarla</h2>
-<ol>
-	<li>Limpia el polvo y la grasa, y repara grietas y agujeros con masilla.</li>
-	<li>Lija las zonas reparadas y retira el polvo.</li>
-	<li>Aplica la imprimación con rodillo, en una sola capa uniforme, sin acumular en esquinas.</li>
-	<li>Respeta el tiempo de secado del envase antes de dar la pintura; no lo acortes aunque la pared parezca seca al tacto.</li>
-	<li>Da después las manos de acabado que necesites (<a href="/guias/cuantas-manos-de-pintura-dar/">cuántas manos dar</a>).</li>
-</ol>
-<p>Una alternativa económica en yeso nuevo es diluir la primera mano de pintura con algo de agua según indique el fabricante. Aun así, un sellador específico da un resultado más uniforme.</p>
-<h2>Errores frecuentes</h2>
-<ul>
-	<li><strong>Calcular la imprimación a dos capas.</strong> Se da una; contar dos duplica la compra.</li>
-	<li><strong>Usar el rendimiento de la pintura.</strong> El de la imprimación es otro y viene en su propio envase.</li>
-	<li><strong>Imprimar sobre yeso húmedo.</strong> Atrapa humedad y provoca ampollas.</li>
-	<li><strong>Elegir un bote enorme para una pared pequeña.</strong> Para repartir litros usa la herramienta de <a href="/herramientas/combinar-botes/">combinar botes</a>.</li>
-</ul>
+<h2>Cuándo te la puedes ahorrar</h2>
+<p>Si la pared está pintada, firme, limpia y vas a un color parecido, no hace falta. Y en yeso nuevo hay un atajo que aceptan algunos fabricantes: usar la propia pintura diluida como primera mano. Titan lo indica con un 10–15 % de agua para su <a href="https://sgfm.elcorteingles.es/SGFM/dctm/MEDIA03/201911/08/00147401101077____4_.pdf" rel="nofollow noopener">Una Capa</a>, y Bruguer da la misma proporción para su pintura de techos. Si el yeso está muy poroso, las dos marcas mandan fijar antes.</p>
+<h2>Cuánto esperar para pintar encima</h2>
+<p>De 2 a 24 horas según el producto. La Tollens de la tabla pide 6 horas para una pintura al agua, pero 24 si encima va un esmalte sintético. Consulta la <a href="/guias/cuanto-tarda-en-secar-la-pintura/">tabla de tiempos de secado</a>.</p>
+<h2>El error más caro</h2>
+<p>Imprimar sobre yeso húmedo. Lo sellas con el agua dentro y acaba saliendo en forma de ampollas. Comprueba antes que esté seco: tienes tres pruebas en <a href="/guias/cuanto-tarda-en-secar-el-yeso-antes-de-pintar/">cuánto tarda en secar el yeso</a>.</p>
 </Guia>

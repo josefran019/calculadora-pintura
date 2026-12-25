@@ -26,36 +26,42 @@ import EsquemaPared from "../../components/EsquemaPared.astro";
 		<tr id="m2-120"><td><strong>120 m²</strong></td><td>13,5 L</td><td>26,5 L</td><td>38 L</td></tr>
 	</tbody>
 </table>
-<p>El rendimiento (m²/L) es orientativo: el dato exacto está en el envase o en la ficha técnica de tu pintura. Si no sabes cuál usar, 10 m²/L es una referencia prudente; las pinturas de calidad suelen rendir más, y las muy económicas, menos.</p>
+<p>¿Compras en galones? Divide los litros entre 3,785 o mira la <a href="/guias/cuantos-litros-trae-un-galon-de-pintura/">tabla de galones</a>.</p>
 <h2>Cómo medir los m² que vas a pintar</h2>
-<p>El error número uno al calcular pintura es medir mal la superficie. La cuenta es simple: <strong>perímetro de la habitación × altura − huecos</strong>. El perímetro es la suma de los cuatro lados; la altura, de suelo a techo. A eso le restas puertas y ventanas, porque no se pintan (una puerta estándar son unos 1,7 m² y una ventana mediana, 1,4 m²).</p>
+<p>El error número uno al calcular pintura es medir mal la superficie. La cuenta es simple: <strong>perímetro de la habitación × altura − huecos</strong>. El perímetro es la suma de los cuatro lados; la altura, de suelo a techo. A eso le restas puertas y ventanas, porque no se pintan (una puerta son 1,6 m² y una ventana de 1,2 × 1,2 m, 1,44 m²).</p>
 <EsquemaPared ancho={4} alto={2.5} puerta={true} ventana={true} titulo="Ejemplo con una pared de 4 m" />
-<p>En el ejemplo, la pared tiene 10 m² brutos y, tras descontar la puerta y la ventana, quedan unos 6,9 m². Haz lo mismo con cada pared y suma: ese total es el número que buscas en la tabla. Si prefieres no hacer cuentas, la <a href="/">calculadora</a> descuenta los huecos por ti.</p>
-<h2>Cuánta pintura según el tamaño</h2>
-<h3>20 m²: 4,5 L a dos capas</h3>
-<p>Con pintura de 10 m²/L son <strong>4,5 L</strong> a dos capas y 2,5 L a una capa. Si las paredes son de gotelé (7 m²/L) sube a 6,5 L a dos capas. Es lo que gastarías, más o menos, en un baño grande o una habitación pequeña, una vez descontadas puerta y ventana.</p>
-<h3>40 m²: 9 L a dos capas</h3>
-<p>Con pintura de 10 m²/L son <strong>9 L</strong> a dos capas y 4,5 L a una capa. Si las paredes son de gotelé (7 m²/L) sube a 13 L a dos capas. Es lo que gastarías, más o menos, en un salón pequeño o un dormitorio amplio.</p>
-<h3>60 m²: 13,5 L a dos capas</h3>
-<p>Con pintura de 10 m²/L son <strong>13,5 L</strong> a dos capas y 7 L a una capa. Si las paredes son de gotelé (7 m²/L) sube a 19 L a dos capas. Es lo que gastarías, más o menos, en las paredes de un dormitorio, un baño y un pasillo juntos.</p>
-<h3>80 m²: 18 L a dos capas</h3>
-<p>Con pintura de 10 m²/L son <strong>18 L</strong> a dos capas y 9 L a una capa. Si las paredes son de gotelé (7 m²/L) sube a 25,5 L a dos capas. Es lo que gastarías, más o menos, en las paredes de un piso pequeño de unos 33 m² útiles.</p>
-<h3>100 m²: 22 L a dos capas</h3>
-<p>Con pintura de 10 m²/L son <strong>22 L</strong> a dos capas y 11 L a una capa. Si las paredes son de gotelé (7 m²/L) sube a 31,5 L a dos capas. Es lo que gastarías, más o menos, en las paredes de un piso de unos 40 m² útiles.</p>
-<h3>120 m²: 26,5 L a dos capas</h3>
-<p>Con pintura de 10 m²/L son <strong>26,5 L</strong> a dos capas y 13,5 L a una capa. Si las paredes son de gotelé (7 m²/L) sube a 38 L a dos capas. Es lo que gastarías, más o menos, en las paredes de un piso de unos 50 m² útiles.</p>
+<p>En el ejemplo, la pared tiene 10 m² brutos y, tras descontar la puerta y la ventana, quedan 7 m². Haz lo mismo con cada pared y suma: ese total es el número que buscas en la tabla. Si prefieres no hacer cuentas, la <a href="/">calculadora</a> descuenta los huecos por ti.</p>
+<h2>¿Y por cada metro cuadrado?</h2>
+<p>Un metro de pared normal gasta <strong>0,22 litros a dos manos</strong>, con el margen incluido. En pared lisa ya pintada son 0,18 y en gotelé 0,31. Multiplica tus metros por ese número y tienes los litros.</p>
+<table>
+	<thead><tr><th>Pared</th><th>Rendimiento</th><th>Litros por m², 1 mano</th><th>Litros por m², 2 manos</th></tr></thead>
+	<tbody>
+		<tr><td>Lisa, ya pintada</td><td>12 m²/L</td><td>0,09</td><td>0,18</td></tr>
+		<tr><td>Normal</td><td>10 m²/L</td><td>0,11</td><td>0,22</td></tr>
+		<tr><td>Gotelé o porosa</td><td>7 m²/L</td><td>0,16</td><td>0,31</td></tr>
+	</tbody>
+</table>
+<p>No todo el mundo usa 10 m²/L. <a href="https://www.leroymerlin.es/ideas-y-consejos/consejos/todo-que-necesitas-para-pintar-tu-casa.html" rel="nofollow noopener">Leroy Merlin</a> propone 7 para cualquier pared, una cifra más prudente que te hará comprar de más si la tuya es lisa. Las fichas que he reunido en el <a href="/herramientas/comparador-rendimiento/">comparador</a> van de 5 a 14. Por eso el dato bueno es siempre el de tu bote.</p>
+<h2>A qué equivalen esos metros</h2>
+<ul>
+	<li><strong>20–25 m² de pared:</strong> un dormitorio pequeño o un baño sin azulejos.</li>
+	<li><strong>30–40 m²:</strong> un dormitorio doble o un salón de 5 × 4 m.</li>
+	<li><strong>120 m²:</strong> las paredes de un piso de 50 m² útiles.</li>
+	<li><strong>245 m²:</strong> las de un piso de 100 m² útiles.</li>
+</ul>
+<p>Las cuentas de cada caso están en <a href="/guias/cuanta-pintura-para-una-habitacion/">cuánta pintura para una habitación</a>.</p>
 <h2>Qué botes comprar</h2>
 <p>Si ya tienes los litros y no sabes cómo repartirlos en botes, la herramienta de <a href="/herramientas/combinar-botes/">combinar botes</a> te dice qué comprar para que sobre lo mínimo o para llevarte menos envases.</p>
-<p>La pintura plástica de interior se vende habitualmente en botes de 4, 5, 10, 15 y 20 litros. Dos ideas para no gastar de más: primero, <strong>un bote grande suele salir más barato por litro</strong> que dos pequeños; segundo, conviene que todo el trabajo salga del mismo lote para que el tono no varíe de una pared a otra. Si te sobra poco, guarda el bote bien cerrado: te servirá para retoques.</p>
+<p>La pintura plástica de interior se vende sobre todo en botes de 0,75, 4 y 15 litros, y algunas marcas añaden 2,5, 10 o 12. Dos ideas para no gastar de más: primero, <strong>un bote grande suele salir más barato por litro</strong> que dos pequeños; segundo, conviene que todo el trabajo salga del mismo lote para que el tono no varíe de una pared a otra. Si te sobra poco, guarda el bote bien cerrado: te servirá para retoques.</p>
 <h2>Errores que hacen comprar de menos (o de más)</h2>
 <ul>
 	<li><strong>Olvidar las capas.</strong> El rendimiento del envase es por capa. Si das dos, el gasto se duplica.</li>
-	<li><strong>No descontar huecos.</strong> En una habitación con una puerta y dos ventanas puedes estar contando 4–5 m² que no vas a pintar.</li>
+	<li><strong>No descontar huecos.</strong> Una puerta y dos ventanas son 4,5 m², un litro de pintura a dos manos.</li>
 	<li><strong>Ignorar el estado de la pared.</strong> Una pared sin pintar o con gotelé absorbe mucho más: usa los valores de gotelé o porosa.</li>
 	<li><strong>Cambios de color fuertes.</strong> Pasar de oscuro a claro suele pedir una capa extra o una imprimación.</li>
 	<li><strong>Calcular el techo con las paredes.</strong> El techo es otra superficie, con su propio cálculo: mira <a href="/guias/cuanta-pintura-para-un-techo/">cuánta pintura para el techo</a>.</li>
 </ul>
 <h2>Y si quiero pintar todo el piso</h2>
-<p>Para una vivienda completa, calcular pared por pared es lo más exacto, pero hay una estimación rápida por metros útiles. Está en la guía de <a href="/guias/cuanta-pintura-para-pintar-un-piso/">cuánta pintura para pintar un piso</a>, con tablas para pisos de 50 a 100 m². Para conocer el rendimiento de cada tipo de pintura, mira <a href="/guias/rendimiento-de-la-pintura-plastica-por-litro/">el rendimiento de la pintura plástica por litro</a> y <a href="/guias/cuantos-litros-de-pintura-por-m2/">cuántos litros por m²</a>.</p>
+<p>Para una vivienda completa, calcular pared por pared es lo más exacto, pero hay una estimación rápida por metros útiles. Está en la guía de <a href="/guias/cuanta-pintura-para-pintar-un-piso/">cuánta pintura para pintar un piso</a>, con tablas para pisos de 50 a 100 m². Para conocer el rendimiento de cada tipo de pintura, mira <a href="/guias/rendimiento-de-la-pintura-plastica-por-litro/">el rendimiento de la pintura plástica por litro</a>.</p>
 <p>Para varias habitaciones a la vez, prueba la <a href="/herramientas/calculadora-piso-completo/">calculadora de piso completo</a>.</p>
 </Guia>

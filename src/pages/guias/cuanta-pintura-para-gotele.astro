@@ -1,41 +1,35 @@
 ---
 import Guia from "../../layouts/Guia.astro";
+import { litros, fmt } from "../../lib/pintura";
+const m = [10, 20, 30, 40, 50, 80, 100];
+const ext = (x: number) => litros(x, 7, 2) - litros(x, 10, 2);
 ---
 
 <Guia
-	title="Cuánta pintura para gotelé: litros y rendimiento"
-	description="El gotelé rinde entre 5 y 7 m² por litro, casi la mitad que una pared lisa. Tabla de litros por m² y capas, con ejemplo y botes."
+	title="Cuánta pintura para gotelé: litros por m²"
+	description="Para 30 m² de gotelé hacen falta 9,5 L a dos manos, 2,5 L más que en pared normal. Tabla de litros, rodillo adecuado y si compensa quitarlo antes."
 	h1="¿Cuánta pintura necesito para pintar gotelé?"
 >
-<p>El gotelé es una superficie rugosa y porosa, así que gasta bastante más pintura que una pared lisa. Como referencia, rinde entre <strong>5 y 7 m² por litro</strong>, casi la mitad que una pared lisa ya pintada.</p>
-<h2>Fórmula</h2>
-<p class="formula">litros = (superficie ÷ rendimiento) × capas × 1,10</p>
-<h2>Ejemplo: 30 m² de gotelé</h2>
-<p>Con un rendimiento de 6 m²/L y dos capas: 30 ÷ 6 = 5 L por capa; × 2 = 10 L; × 1,10 = <strong>11 L</strong>. Es decir, tres botes de 4 L (12 L) o dos de 5 L más uno de 1 L.</p>
+<p>Para <strong>30 m² de gotelé necesitas {fmt(litros(30, 7, 2))} litros a dos manos</strong>, frente a los {fmt(litros(30, 10, 2))} de una pared normal. El relieve añade superficie que el metro no ve, y el rodillo se vacía antes.</p>
+<h2>Litros según los metros y el tipo de gota</h2>
 <table>
-	<thead><tr><th>Superficie</th><th>Rendimiento usado</th><th>Litros (2 capas, +10 %)</th></tr></thead>
-	<tbody>
-		<tr><td>30 m² de pared lisa</td><td>12 m²/L</td><td>5,5 L</td></tr>
-		<tr><td>30 m² de gotelé</td><td>6 m²/L</td><td>11 L</td></tr>
-	</tbody>
+	<thead><tr><th>Pared</th><th>Gota fina ya pintada (7 m²/L)</th><th>Gota gruesa (5 m²/L)</th><th>Extra frente a pared normal</th></tr></thead>
+	<tbody>{m.map((x) => <tr><td>{x} m²</td><td>{fmt(litros(x, 7, 2))} L</td><td>{fmt(litros(x, 5, 2))} L</td><td>+{fmt(ext(x))} L</td></tr>)}</tbody>
 </table>
-<h2>Consejos para pintar gotelé</h2>
+<p>A dos manos y con un 10 % de margen. La última columna compara la gota fina con 10 m²/L.</p>
+<h2>De dónde sale ese 5 y ese 7</h2>
+<p>Las fichas miden el rendimiento sobre superficie lisa. Para paredes con relieve hay una referencia publicada: la <a href="https://max.ppg.com/adaptivemedia/rendition?id=a3227d5b1af6bdd06cd53f59fb324fca25b3e40e" rel="nofollow noopener">carta técnica de Comex Vinimex</a> avisa de que en superficies porosas o rústicas el rendimiento puede caer un 50 % o más. Una pintura de 10 m²/L se quedaría en 5: es el valor de la gota gruesa.</p>
+<p>Para la gota fina de los pisos uso 7 m²/L, el mismo que la <a href="/">calculadora</a>. Es también la cifra que da <a href="https://www.leroymerlin.es/ideas-y-consejos/consejos/todo-que-necesitas-para-pintar-tu-casa.html" rel="nofollow noopener">Leroy Merlin</a> como regla prudente para cualquier pared. ¿No sabes cuál es la tuya? Pinta un metro cuadrado, pesa el bote antes y después, y haz la cuenta: un litro de pintura plástica pesa alrededor de 1,5 kg.</p>
+<h2>El rodillo importa más que la marca</h2>
+<p>La OCU recomienda para gotelé <a href="https://www.ocu.org/vivienda-y-energia/equipamiento-hogar/informe/pintar-la-casa" rel="nofollow noopener">lana natural o fibra tipo lana de hasta 26 mm</a>, frente a los 10 mm de una pared lisa. Con un rodillo corto solo pintas las crestas: los puntos sin cubrir se ven en cuanto da la luz de lado.</p>
 <ul>
-	<li>Usa un rodillo de pelo largo para que la pintura llegue a los huecos.</li>
-	<li>Si está pintado con una pintura vieja y suelta, ráspalo antes de pintar.</li>
-	<li>Una buena imprimación ahorra pintura en la primera capa.</li>
-	<li>Revisa el rendimiento del envase: varía mucho entre fabricantes.</li>
+	<li>Quita el polvo del relieve con un cepillo suave o el aspirador.</li>
+	<li>Moja bien el rodillo y descarga en cruz: primero en vertical, luego en horizontal.</li>
+	<li>No aprietes para estirar la pintura. Deja el fondo de la gota sin cubrir.</li>
 </ul>
-<p>Si quieres calcular tu caso, abre la calculadora y elige «gotelé o superficie porosa». Para más contexto, mira <a href="/guias/cuantos-litros-de-pintura-por-m2/">los rendimientos por tipo de superficie</a>.</p>
-<h2>Por qué el gotelé gasta tanto</h2>
-<p>El gotelé es una superficie con relieve, por lo que tiene más superficie real que la que marca el metro, y además es porosa y absorbente. El resultado es que el rodillo se vacía enseguida y hace falta bastante más pintura que sobre una pared lisa. Con un rendimiento de 5 a 7 m²/L, una habitación que en pared lisa gastaría 7 L puede llegar a 10 L o más.</p>
-<h2>Cómo pintar gotelé</h2>
-<ul>
-	<li>Utiliza un <strong>rodillo de pelo largo</strong>: llega al fondo del relieve y evita dejar puntos sin cubrir.</li>
-	<li>Aplica antes una <strong>imprimación fijadora</strong> si la pared suelta polvo o está muy absorbente; reducirá el gasto de la pintura de acabado.</li>
-	<li>Quita el polvo y las partículas sueltas pasando un cepillo o una aspiradora con boquilla suave.</li>
-	<li>Trabaja con luz y movimientos cruzados para que la pintura penetre.</li>
-</ul>
-<h2>Pintar o eliminarlo</h2>
-<p>Muchas personas se plantean quitar el gotelé antes de pintar. Pintarlo es mucho más rápido y barato, pero cuesta más de repintar y de limpiar; quitarlo supone rascar, alisar con pasta y lijar, un trabajo largo y que genera mucho polvo. Si la pared tiene pintura plástica, existen productos para reblandecerla y rascarla; si el gotelé es antiguo y contiene materiales que desconoces, consulta antes a un profesional.</p>
+<h2>Cuidado si es gotelé al temple</h2>
+<p>En pisos antiguos el gotelé puede ser de temple, que se deshace con el agua. Moja un dedo y frótalo: si se queda del color de la pared, es temple. Encima no se puede dar pintura plástica directamente. Hay que fijarlo antes con un fijador o quitarlo, que en este caso es fácil porque se ablanda mojándolo.</p>
+<h2>¿Pintarlo o quitarlo?</h2>
+<p>En dinero, pintarlo gana de largo. <a href="https://www.habitissimo.es/presupuestos/pintar-piso" rel="nofollow noopener">Habitissimo</a> cifra quitar el gotelé entre 5 y 10 € por m², unos 1.000 € en un piso de 70 m², y la pintura va aparte. El gotelé, en cambio, te cuesta unos litros de más: {fmt(ext(100))} por cada 100 m² de pared.</p>
+<p>Quitarlo tiene sentido si quieres un acabado satinado o una pared lisa, o si ya vas a hacer obra. Solo por ahorrar pintura no se amortiza.</p>
 </Guia>

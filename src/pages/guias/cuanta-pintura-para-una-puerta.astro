@@ -1,5 +1,8 @@
 ---
 import Guia from "../../layouts/Guia.astro";
+import { fichas } from "../../data/fichas";
+import { litros, fmt } from "../../lib/pintura";
+const esm = fichas.filter((f) => f.tipo === "esmalte" && f.min !== f.max);
 ---
 
 <Guia
@@ -25,13 +28,20 @@ import Guia from "../../layouts/Guia.astro";
 	</tbody>
 </table>
 <p>Incluyen un 10 % de margen y están redondeados a 0,25 L. Comprueba el rendimiento en el envase de tu esmalte.</p>
-<h2>Consejos</h2>
+<h2>Con el esmalte que tengas en casa</h2>
+<p>El rendimiento cambia entre marcas. Esto gastan 6 puertas a dos manos (21 m²) usando el valor bajo de cada ficha:</p>
+<table>
+	<thead><tr><th>Esmalte</th><th>Ficha</th><th>6 puertas</th></tr></thead>
+	<tbody>{esm.map((e) => <tr><td><a href={e.url} rel="nofollow noopener">{e.marca} {e.producto}</a></td><td>{e.min}–{e.max} m²/L</td><td>{fmt(litros(21, e.min, 2, 0.25))} L</td></tr>)}</tbody>
+</table>
+<p>Hay más en la guía del <a href="/guias/rendimiento-del-esmalte-por-litro/">rendimiento del esmalte</a>. ¿Prefieres dejar la madera a la vista? Una puerta a tres manos de barniz gasta 1 litro: lo tienes en <a href="/guias/cuanto-barniz-necesito/">cuánto barniz necesito</a>.</p>
+<h2>Si la puerta no es estándar</h2>
 <ul>
-	<li>Lija y limpia la puerta antes de pintar; si es madera nueva o cambias de color, da una imprimación.</li>
-	<li>Para unas pocas puertas, un bote pequeño de esmalte (0,75 L o 1 L) suele bastar; para toda la casa, uno de 2,5 L.</li>
+	<li><strong>Con cristales:</strong> réstalos por las dos caras. Un vidrio de 0,5 × 1,2 m quita 1,2 m².</li>
+	<li><strong>Con molduras o cuarterones:</strong> suma un poco más, porque los rebajes tienen cantos que el metro no cuenta. Yo añado un 15 % a ojo.</li>
+	<li><strong>De armario:</strong> si solo pintas la cara de fuera, son 1,6 m² por hoja.</li>
+	<li><strong>Metálica de entrada o garaje:</strong> mide ancho × alto por cada cara y añade una imprimación para metal.</li>
 </ul>
-<p>¿Prefieres dejar la madera a la vista? Una puerta a tres manos de barniz gasta 1 litro: lo tienes en <a href="/guias/cuanto-barniz-necesito/">cuánto barniz necesito</a>.</p>
-<p>Mira también <a href="/guias/rendimiento-del-esmalte-por-litro/">rendimiento del esmalte por litro</a> y <a href="/guias/cuanto-tarda-en-secar-la-pintura/">cuánto tarda en secar la pintura</a>.</p>
 <h2>Cómo lacar una puerta paso a paso</h2>
 <ol>
 	<li><strong>Desmonta los herrajes</strong> (manillas, bisagras si se puede) o protégelos con cinta de carrocero. Es más cómodo y el resultado queda más limpio.</li>
@@ -46,7 +56,7 @@ import Guia from "../../layouts/Guia.astro";
 <p>Un rodillo de espuma o microfibra de pelo corto para las superficies planas y una brocha de buena calidad para los cantos dan el mejor resultado. Una brocha barata suelta pelos que se quedan pegados en la pintura. Si vas a pintar varias puertas, deja una mano seca mientras haces la siguiente para no perder tiempo.</p>
 <h2>Errores frecuentes</h2>
 <ul>
-	<li>Pintar sin lijar: el esmalte no agarra y se pela a los pocos meses.</li>
+	<li>Pintar sin lijar: sobre el brillo antiguo el esmalte no agarra y salta con los golpes.</li>
 	<li>Cargar demasiado el rodillo: la pintura escurre y forma «lágrimas».</li>
 	<li>Cerrar la puerta antes de que esté seca: puede quedarse pegada al marco.</li>
 	<li>Comprar un bote enorme para una sola puerta: con 0,75 L basta, y el sobrante se endurece con el tiempo.</li>

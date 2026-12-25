@@ -9,15 +9,15 @@ interface Props {
 const { ancho, alto, puerta = false, ventana = false, titulo = "Esquema de una pared" } = Astro.props;
 const fmt = (n: number) => n.toFixed(1).replace(".", ",");
 const bruta = ancho * alto;
-const hp = puerta ? 0.82 * 2.03 : 0;
+const hp = puerta ? 0.8 * 2 : 0;
 const hv = ventana ? 1.2 * 1.2 : 0;
 const neta = bruta - hp - hv;
 const W = 320;
 const k = W / ancho;
 const H = alto * k;
 const pad = 28;
-const pw = 0.82 * k;
-const ph = 2.03 * k;
+const pw = 0.8 * k;
+const ph = 2 * k;
 const vw = 1.2 * k;
 const vh = 1.2 * k;
 const px = puerta ? 18 : 0;

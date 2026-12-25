@@ -47,10 +47,8 @@ const MAPA = {
 	"cuanta-pintura-para-pintar-un-piso": "habitacion",
 	"cuantos-metros-pinta-un-bote-de-pintura": "botes",
 	"cuantos-litros-trae-un-galon-de-pintura": "botes",
-	"cuantos-litros-de-pintura-por-m2": "botes",
 	"cuanta-imprimacion-necesito": "capas",
 	"cuantas-manos-de-pintura-dar": "capas",
-	"pintar-sobre-pared-oscura": "capas",
 };
 const ilus = MAPA[slug] ? ILUS[MAPA[slug]] : null;
 const ilusKey = MAPA[slug];
@@ -68,6 +66,7 @@ cuerpo = cuerpo.replace(/<table([^>]*)>([\s\S]*?)<\/table>/g, (_m, at, t) => {
 		const cab = [...t.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((c) => c[1].replace(/<[^>]+>/g, ""));
 		t = t.replace(/<tr[^>]*>([\s\S]*?)<\/tr>/g, (fila: string) => { let i = 0; return fila.replace(/<td/g, () => `<td data-t="${cab[i++] ?? ""}"`); });
 	}
+	if (!texto) t = t.replace(/(\d) (L|m²|m²\/L|€|h|min|cm|m)(?=[\s<)])/g, "$1\u00a0$2");
 	return `<div class="tabla"><table class="${fichas ? "t-num" : texto ? "t-texto" : "t-num"}">${t}</table></div>`;
 });
 // Índice de la guía
@@ -80,18 +79,17 @@ cuerpo = cuerpo.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, t) => {
 });
 // Calculadora corta: solo en guías donde el lector viene a por una cifra.
 const MINIS: Record<string, any> = {
+	"pintura-para-cocina-y-bano": { titulo: "Calcula tu cocina o baño", etiqueta: "Pared sin azulejos (m²)", valor: 20, rend: 10 },
 	"cuanto-rinde-una-cubeta-de-pintura-de-19-litros": { titulo: "Calcula cuántas cubetas necesitas", etiqueta: "Metros de muro (m²)", valor: 80, rend: 8, envase: "mx" },
 	"rendimiento-del-esmalte-por-litro": { titulo: "Calcula cuánto esmalte necesitas", valor: 10, rend: 12, paso: 0.25 },
 	"cuanta-pintura-para-una-puerta": { titulo: "Calcula la pintura para tus puertas", etiqueta: "Número de puertas", factor: 3.5, valor: 1, rend: 12, paso: 0.25, nota: "Cada puerta cuenta 3,5 m²: dos caras, marco y cantos. Incluye un 10 % de margen." },
 	"cuanto-barniz-necesito": { titulo: "Calcula cuánto barniz necesitas", valor: 3.5, rend: 12, capas: 3, paso: 0.25, nota: "3,5 m² es una puerta completa por las dos caras. Incluye un 10 % de margen." },
 	"rendimiento-de-la-pintura-plastica-por-litro": { valor: 40, rend: 10 },
 	"cuantos-litros-de-pintura-necesito": { valor: 50, rend: 10 },
-	"cuantos-litros-de-pintura-por-m2": { valor: 50, rend: 10 },
 	"cuantos-litros-trae-un-galon-de-pintura": { titulo: "Calcula tus litros y galones", valor: 50, rend: 10 },
 	"cuantos-metros-pinta-un-bote-de-pintura": { valor: 60, rend: 10 },
 	"cuanta-pintura-para-gotele": { titulo: "Calcula tu pared de gotelé", valor: 30, rend: 7 },
-	"cuanta-pintura-para-un-techo": { titulo: "Calcula la pintura de tu techo", etiqueta: "Metros del techo (m²)", valor: 20, rend: 12 },
-	"cuanta-pintura-para-una-pared": { titulo: "Calcula tu pared", valor: 10, rend: 10 },
+	"cuanta-pintura-para-un-techo": { titulo: "Calcula la pintura de tu techo", etiqueta: "Metros del techo (m²)", valor: 20, rend: 10 },
 	"cuanta-pintura-para-una-fachada": { titulo: "Calcula tu fachada", valor: 80, rend: 7 },
 	"cuanta-imprimacion-necesito": { titulo: "Calcula tu imprimación", valor: 40, rend: 10, capas: 1 },
 };
@@ -237,7 +235,9 @@ const ld = {
 			.guia .t-texto td { border: 0; padding: .2rem .9rem; background: none !important; }
 			.guia .t-texto td:first-child { font-size: 1.05rem; }
 			.guia .t-texto td:not(:first-child)::before { content: attr(data-t) ": "; font-weight: 600; }
-			.guia .t-num th, .guia .t-num td { padding: .55rem .6rem; }
+			.guia .t-num { font-size: .8rem; }
+			.guia .t-num th, .guia .t-num td { padding: .5rem .45rem; }
+			.guia .t-num td:not(:first-child) { white-space: normal; }
 			.guia .t-fichas-n td:not(:first-child) { white-space: normal; }
 		}
 		.tabla { overflow-x: auto; margin: 1.2rem 0 1.5rem; }

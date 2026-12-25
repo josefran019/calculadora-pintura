@@ -1,48 +1,38 @@
 ---
 import Guia from "../../layouts/Guia.astro";
+import TablaProductos from "../../components/TablaProductos.astro";
+import { productos } from "../../data/productos";
+const n = productos.filter((p) => p.repintado).length;
 ---
 
 <Guia
-	title="Cuánto tarda en secar la pintura de paredes (tiempos)"
-	description="La pintura plástica de interior se seca al tacto en una hora, admite otra mano a las 2–4 horas y tarda días en curar. Tiempos orientativos y qué influye."
+	title="Cuánto tarda en secar la pintura: tiempos por marca"
+	description="La pintura plástica seca al tacto en 20–60 minutos, pero la segunda mano pide de 3 a 12 horas según la marca. Tabla con los tiempos de cada ficha."
 	h1="¿Cuánto tarda en secar la pintura de las paredes?"
 >
-<p>Depende del producto, pero como referencia una pintura plástica de interior se seca al tacto en aproximadamente una hora, se puede dar la siguiente mano a las <strong>2–4 horas</strong> y tarda unas semanas en estar totalmente curada. Lo definitivo es lo que indique el envase de tu pintura.</p>
-<h2>Las tres fases del secado</h2>
+<p>Una pintura plástica está <strong>seca al tacto en menos de una hora o poco más</strong>, pero eso no significa que admita otra mano. Para la segunda hay que esperar <strong>de 3 a 12 horas según el producto</strong>, y cerca de un mes para poder fregarla.</p>
+<h2>Tiempos que declara cada fabricante</h2>
+<p>He reunido {n} fichas técnicas, ordenadas de la que antes se repinta a la que más tarda. Son tiempos a 20–23 °C y, cuando la ficha lo dice, con un 60 % de humedad.</p>
+<TablaProductos tiempos={true} />
+<p>Dos cosas que se ven al juntarlas:</p>
+<ul>
+	<li><strong>Secar rápido no es repintar rápido.</strong> Titan Una Capa está seca en 20–60 minutos y pide de 6 a 8 horas. Bruguer Techos seca en media hora y se repinta a las 3.</li>
+	<li><strong>El consejo de «espera dos horas» no vale para casi ninguna.</strong> De la lista, solo un fijador, que ni siquiera es pintura, baja de las 3 horas.</li>
+</ul>
+<h2>Los tres tiempos</h2>
 <table>
-	<thead><tr><th>Fase</th><th>Tiempo orientativo</th><th>Qué significa</th></tr></thead>
+	<thead><tr><th>Fase</th><th>Plazo</th><th>Qué puedes hacer</th></tr></thead>
 	<tbody>
-		<tr><td>Seco al tacto</td><td>≈ 1 hora</td><td>La superficie no pega, pero aún no aguanta golpes ni roces.</td></tr>
-		<tr><td>Listo para repintar</td><td>2–4 horas</td><td>Ya puedes dar la siguiente mano.</td></tr>
-		<tr><td>Curado completo</td><td>Unas semanas</td><td>Alcanza su dureza y resistencia al lavado definitivas.</td></tr>
+		<tr><td>Seco al tacto</td><td>20 min – 2 h</td><td>Pasar cerca sin mancharte. Todavía no aguanta el rodillo.</td></tr>
+		<tr><td>Repintable</td><td>3 – 12 h en plásticas</td><td>Dar la siguiente mano sin arrastrar la anterior.</td></tr>
+		<tr><td>Lavable</td><td>24 – 30 días</td><td>Limpiar con una esponja. Es el plazo que dan la Montó antimoho (25–30 días) y la de techos de Bricor (24).</td></tr>
 	</tbody>
 </table>
-<h2>Qué hace que tarde más</h2>
-<ul>
-	<li><strong>Humedad alta y poca ventilación:</strong> es el factor que más alarga el secado.</li>
-	<li><strong>Frío:</strong> por debajo de unos 10 °C muchas pinturas secan mal.</li>
-	<li><strong>Capas gruesas:</strong> secan más despacio y pueden descolgarse.</li>
-	<li><strong>Superficies muy absorbentes o recién enlucidas:</strong> pueden pedir más tiempo o una imprimación previa.</li>
-</ul>
-<h2>Cómo afecta a tu planificación</h2>
-<p>La calculadora estima solo el tiempo de aplicación, no el secado. Si quieres dar dos manos en un día, empieza pronto, ventila bien y deja pasar el tiempo del envase entre una y otra. Para una habitación de tamaño medio, lo normal es planificar un día completo si pintas paredes con dos manos.</p>
-<h2>Después de pintar</h2>
-<ul>
-	<li>Evita fregar o frotar las paredes durante las primeras semanas.</li>
-	<li>Retira la cinta de carrocero cuando la pintura esté seca al tacto para evitar que se despegue la capa.</li>
-</ul>
-<p>Para saber cuánta pintura necesitas, consulta <a href="/guias/cuanta-pintura-para-una-habitacion/">cuánta pintura para una habitación</a>.</p>
-<h2>Secado al tacto, repintado y curado: tres tiempos distintos</h2>
-<p>Cuando se habla de «secado» se mezclan tres cosas. El <strong>secado al tacto</strong> es cuando la superficie ya no mancha el dedo (aproximadamente una hora en interiores). El <strong>tiempo de repintado</strong> es cuando puedes dar la siguiente mano (unas horas). El <strong>curado</strong> es el proceso en el que la película alcanza su dureza y resistencia al lavado, y lleva varias semanas aunque la pared esté seca al tacto desde el primer día.</p>
-<h2>Qué alarga el secado</h2>
-<ul>
-	<li><strong>Humedad ambiental alta</strong>: en días lluviosos o en un baño sin ventilar, la pintura tarda mucho más.</li>
-	<li><strong>Temperatura baja</strong>: por debajo de unos 10 °C el secado se ralentiza y puede quedar mal formado el film.</li>
-	<li><strong>Capas gruesas</strong>: es mejor dos capas finas que una gruesa.</li>
-	<li><strong>Falta de ventilación</strong>: el aire en movimiento evapora el agua de la pintura más rápido.</li>
-</ul>
-<h2>Cuándo puedes volver a usar la habitación</h2>
-<p>Con la pared seca al tacto ya puedes moverte, pero espera al menos uno o dos días para colocar muebles pegados y evita fregar o frotar la pared durante las primeras semanas. Si has usado pintura con olor, ventila hasta que desaparezca por completo, sobre todo en dormitorios.</p>
-<h2>Errores frecuentes</h2>
-<p>Los más habituales son tapar muebles con plástico que atrapa la humedad, repintar demasiado pronto y cerrar la ventana nada más terminar. Todos se evitan con un poco de paciencia y buena ventilación.</p>
+<h2>Con frío o humedad, alarga los plazos</h2>
+<p>Los tiempos de la tabla son de laboratorio. Titan pide aplicar Una Capa entre 10 y 30 °C y con menos del 80 % de humedad. En un baño sin ventana o un día de lluvia estás fuera de esas condiciones: espera al día siguiente para la segunda mano. La <a href="https://www.ocu.org/vivienda-y-energia/equipamiento-hogar/informe/pintar-la-casa" rel="nofollow noopener">OCU</a> es más prudente todavía y aconseja dejar 24 horas entre capas.</p>
+<h2>Qué pasa si repintas antes de tiempo</h2>
+<p>El rodillo ablanda la capa de abajo y la levanta. Se nota como pequeños rollitos de pintura o zonas con distinto brillo. Si te pasa, para, deja secar un día entero, lija los bordes y sigue.</p>
+<h2>¿Se puede pintar una habitación en un día?</h2>
+<p>Depende del bote. Con una de 3 o 4 horas, sí: primera mano a las 9:00, segunda a las 13:00. Con una de 8 horas, la segunda se va a las 17:00 o al día siguiente. Mira ese número antes de elegir si tienes prisa.</p>
+<p>El yeso recién puesto juega en otra liga: hay que contar días o semanas. Lo tienes en <a href="/guias/cuanto-tarda-en-secar-el-yeso-antes-de-pintar/">cuánto tarda en secar el yeso</a>.</p>
 </Guia>

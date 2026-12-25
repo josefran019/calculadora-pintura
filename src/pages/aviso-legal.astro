@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import PieWeb from "../components/PieWeb.astro";
+import Cabecera from "../components/Cabecera.astro";
+---
+
+<Base anuncios={false} title="Aviso legal | CalculaTuPintura" description="Quién es el titular de CalculaTuPintura, cómo contactar, condiciones de uso de la calculadora y las guías, y límites de responsabilidad de los resultados.">
+	<Cabecera />
+	<main class="wrap page">
+		<h1>Aviso legal</h1>
+		<p>Última actualización: 25 de diciembre de 2026</p>
+		<h2>Titular de la web</h2>
+		<ul>
+			<li><strong>Sitio:</strong> calculatupintura.com (CalculaTuPintura)</li>
+			<li><strong>Titular:</strong> Jose, persona física residente en España</li>
+			<li><strong>Contacto:</strong> <a href="mailto:calculatupintura@proton.me">calculatupintura@proton.me</a></li>
+		</ul>
+		<p>Es un proyecto personal. No vende productos ni servicios, no tiene registro de usuarios y no pertenece a ningún fabricante ni tienda de pintura.</p>
+		<h2>Qué ofrece</h2>
+		<p>Calculadoras y guías gratuitas para estimar cuánta pintura hace falta. Puedes usarlas sin límite, también para tu trabajo.</p>
+		<h2>Hasta dónde llegan los resultados</h2>
+		<p>Los litros, botes y tiempos son estimaciones a partir de las medidas y el rendimiento que tú indicas. El consumo real depende del producto, de la pared y de cómo se aplique. Antes de comprar, comprueba el rendimiento en el envase. No respondo de compras hechas solo con estos cálculos.</p>
+		<p>Las guías son información general. No sustituyen la ficha técnica del fabricante ni a un profesional cuando hay humedades, daños en la estructura o trabajos en altura.</p>
+		<h2>Contenidos y marcas</h2>
+		<p>Los textos, las tablas y el diseño son de CalculaTuPintura. Puedes citar un fragmento o una tabla si enlazas la página de la que sale. Para poner la calculadora en tu web, usa la <a href="/herramientas/calculadora-para-tu-web/">versión para insertar</a>.</p>
+		<p>Los nombres de marcas y productos pertenecen a sus dueños. Aparecen para identificar de qué ficha técnica sale cada dato, sin relación comercial con ellos.</p>
+		<h2>Publicidad</h2>
+		<p>La web puede mostrar anuncios de Google AdSense, identificados como tales. No influyen en los cálculos ni en las guías. Cómo se usan las cookies está en la <a href="/privacidad/">política de privacidad y cookies</a>.</p>
+		<h2>Enlaces a otras webs</h2>
+		<p>Las guías enlazan a fichas de fabricantes y a otras fuentes. No controlo sus contenidos y pueden cambiar. Si un enlace falla o un dato ya no coincide, <a href="/contacto/">avísame</a> y lo corrijo.</p>
+		<h2>Ley aplicable</h2>
+		<p>Este aviso se rige por la ley española.</p>
+	</main>
+	<PieWeb />
+	<style>
+		.page { margin: 0 auto; padding-inline: 1.25rem; max-width: 40rem; padding-block: 3rem; }
+		.back { font-size: 0.85rem; color: var(--color-ink-soft); text-decoration: none; }
+		h1 { margin: 1.5rem 0 1.2rem; font-size: 2rem; }
+		p, li { color: var(--color-ink-soft); }
+		li { margin-bottom: 0.6rem; }
+		h2 { margin: 2rem 0 0.7rem; font-size: 1.25rem; }
+	</style>
+</Base>

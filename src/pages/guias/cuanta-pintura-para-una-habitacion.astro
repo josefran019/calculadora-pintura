@@ -1,50 +1,56 @@
 ---
 import Guia from "../../layouts/Guia.astro";
 import EsquemaPared from "../../components/EsquemaPared.astro";
+import { litros, fmt, M2_PUERTA, M2_VENTANA } from "../../lib/pintura";
+const est = [
+	{ n: "Dormitorio pequeño", l: 3, a: 2.5, p: 1, v: 1 },
+	{ n: "Dormitorio doble", l: 4, a: 3, p: 1, v: 1 },
+	{ n: "Salón", l: 5, a: 4, p: 1, v: 1 },
+	{ n: "Salón-comedor", l: 6, a: 4, p: 2, v: 2 },
+	{ n: "Pasillo con 3 puertas", l: 5, a: 1, p: 3, v: 0 },
+].map((e) => { const s = e.l * e.a, m = 2 * (e.l + e.a) * 2.5 - e.p * M2_PUERTA - e.v * M2_VENTANA; return { ...e, s, m, r: m / s }; });
+const med = (e: any) => `${fmt(e.l)} × ${fmt(e.a)} m`;
+const alt = [2.4, 2.5, 2.7, 3].map((h) => { const m = 14 * h - M2_PUERTA - M2_VENTANA; return { h, m, l: litros(m, 10, 2) }; });
+const doble = est[1], pas = est[4], sal = est[2];
 ---
 
 <Guia
-	title="Cuánta pintura para una habitación: ejemplo paso a paso"
-	description="Una habitación de 12 m² de suelo necesita unos 8 litros con paredes y techo a dos capas. Cálculo paso a paso para adaptarlo a tu caso."
-	h1="¿Cuánta pintura necesito para pintar una habitación?"
+	title="Cuánta pintura para una habitación, salón o pasillo"
+	description="Un dormitorio de 4 × 3 m gasta 7,5 L en paredes y 3 L en el techo a dos manos. Tabla para dormitorio, salón y pasillo, con pared lisa, normal y gotelé."
+	h1="¿Cuánta pintura necesito para una habitación?"
 >
-<p>Para una habitación de tamaño medio (unos 12 m² de suelo) suele bastar con <strong>unos 8 litros</strong> si ya están pintadas y das dos capas a paredes y techo. Si las paredes son de yeso normal, sin pintar, cuenta con unos 10 litros. Te explico cómo sacar el número para tu caso.</p>
-<h2>Paso 1: mide la habitación</h2>
-<p>Necesitas largo, ancho y altura. Para las paredes: perímetro × altura, es decir, 2 × (largo + ancho) × altura. El techo es largo × ancho.</p>
-<h2>Paso 2: descuenta puertas y ventanas</h2>
-<p>Resta los huecos que no vas a pintar (en la calculadora, usa «+ Añadir hueco» en cada pared). Una puerta estándar ronda 1,6 m² y una ventana mediana 1,5 m², aunque lo mejor es medir las tuyas.</p>
-<h2>Ejemplo: habitación de 4 × 3 m y 2,5 m de alto</h2>
+<p>Un <strong>dormitorio de 4 × 3 m</strong> con 2,5 m de alto necesita <strong>{fmt(litros(doble.m, 10, 2))} litros para las paredes y {fmt(litros(12, 10, 2))} litros para el techo</strong>, a dos manos y con una pintura que rinda 10 m² por litro. Un salón de 5 × 4 m pide {fmt(litros(sal.m, 10, 2))} y {fmt(litros(20, 10, 2))} litros.</p>
+<h2>Tabla por estancia</h2>
+<p>Litros para las paredes, a dos manos, con 2,5 m de altura y un 10 % de margen. Ya están descontadas las puertas ({fmt(M2_PUERTA)} m² cada una) y las ventanas ({fmt(M2_VENTANA)} m²).</p>
 <table>
-	<thead><tr><th>Concepto</th><th>Cálculo</th><th>Resultado</th></tr></thead>
-	<tbody>
-		<tr><td>Superficie de paredes</td><td>2 × (4 + 3) × 2,5</td><td>35 m²</td></tr>
-		<tr><td>Menos puerta y ventana</td><td>35 − 1,6 − 1,5</td><td>31,9 m²</td></tr>
-		<tr><td>Litros de paredes (12 m²/L, 2 capas, +10 %)</td><td>31,9 ÷ 12 × 2 × 1,10</td><td>5,8 L</td></tr>
-		<tr><td>Superficie del techo</td><td>4 × 3</td><td>12 m²</td></tr>
-		<tr><td>Litros de techo (12 m²/L, 2 capas, +10 %)</td><td>12 ÷ 12 × 2 × 1,10</td><td>2,2 L</td></tr>
-		<tr><td><strong>Total</strong></td><td></td><td><strong>8 L</strong></td></tr>
-	</tbody>
+	<thead><tr><th>Estancia</th><th>Pared</th><th>Lisa pintada</th><th>Normal</th><th>Gotelé</th></tr></thead>
+	<tbody>{est.map((e) => <tr><td>{e.n}<br /><small>{med(e)}</small></td><td>{fmt(e.m, 1)} m²</td><td>{fmt(litros(e.m, 12, 2))} L</td><td>{fmt(litros(e.m, 10, 2))} L</td><td>{fmt(litros(e.m, 7, 2))} L</td></tr>)}</tbody>
 </table>
-<p>En botes: dos de 4 L o uno de 5 L más otro de 4 L. Si usas el mismo color en paredes y techo, compra todo junto para que no varíe el tono.</p>
-<h2>Consejos para no quedarte corto</h2>
-<ul>
-	<li>Compra el bote de más de golpe: el mismo lote evita diferencias de tono.</li>
-	<li>Si la pared es nueva o está muy absorbente, cuenta con más pintura en la primera capa.</li>
-	<li>Guarda un poco para retoques futuros.</li>
-</ul>
-<p>Más datos en <a href="/guias/cuantos-litros-de-pintura-por-m2/">cuántos litros de pintura necesitas por m²</a>.</p>
-<h2>Esquema de una pared de la habitación</h2>
-<p>Para calcular la pintura de una habitación completa, mide cada pared y descuenta sus huecos. Así queda una pared tipo con una puerta y una ventana:</p>
-<EsquemaPared ancho={3.5} alto={2.5} puerta={true} ventana={true} titulo="Pared de 3,5 × 2,5 m" />
-<h2>Un método en cuatro pasos</h2>
+<p>He usado 12 m²/L para la pared lisa ya pintada, 10 para la normal y 7 para el gotelé. Si conoces los de tu bote, cámbialos en la <a href="/">calculadora</a>. Cocina y baño van aparte, porque hay azulejos que restar: están en <a href="/guias/pintura-para-cocina-y-bano/">pintura para cocina y baño</a>.</p>
+<h2>El pasillo engaña</h2>
+<p>Un pasillo de 5 × 1 m tiene solo 5 m² de suelo, pero {fmt(pas.m, 1)} m² de pared: {fmt(pas.r, 1)} m² de pared por cada metro de suelo. En un salón de 5 × 4 m son {fmt(sal.r, 1)}. Por eso calcular la pintura a partir de los metros de suelo falla tanto en los espacios estrechos, y ese pasillo gasta {fmt(litros(pas.m, 10, 2))} litros, más que el dormitorio pequeño de la tabla.</p>
+<h2>Cómo hacer la cuenta con tus medidas</h2>
 <ol>
-	<li><strong>Mide el perímetro</strong> con un metro o un medidor láser: suma el largo de las cuatro paredes.</li>
-	<li><strong>Multiplica por la altura</strong> de suelo a techo para obtener la pared bruta.</li>
-	<li><strong>Resta los huecos:</strong> puertas (unos 1,7 m² cada una) y ventanas (según su tamaño).</li>
-	<li><strong>Divide entre el rendimiento</strong> de la pintura y multiplica por las capas y por 1,10 de margen.</li>
+	<li><strong>Perímetro:</strong> suma el largo de las cuatro paredes. En 4 × 3 m son 14 m.</li>
+	<li><strong>Pared:</strong> perímetro × altura. 14 × 2,5 = 35 m².</li>
+	<li><strong>Huecos:</strong> resta una puerta y una ventana. 35 − {fmt(M2_PUERTA)} − {fmt(M2_VENTANA)} = {fmt(doble.m, 1)} m².</li>
+	<li><strong>Litros:</strong> {fmt(doble.m, 1)} ÷ 10 × 2 manos × 1,10 = {fmt(doble.m / 10 * 2.2, 1)}, que se redondea a {fmt(litros(doble.m, 10, 2))} L.</li>
 </ol>
-<h2>Decide antes si pintas el techo</h2>
-<p>El techo se calcula aparte y con su propia pintura, porque suele ser blanca y de un tipo específico. Si lo pintas, suma sus litros a los de las paredes; si no, bastan los de las paredes. Mira <a href="/guias/cuanta-pintura-para-un-techo/">cuánta pintura para el techo</a> para el detalle.</p>
-<h2>Comprar a ojo suele salir caro</h2>
-<p>Quedarse corto obliga a comprar un bote extra con un lote distinto, y el tono casi nunca coincide al cien por cien; pasarse supone gastar de más en pintura que luego se queda en el trastero. Calcular con unos minutos de medidas evita ambas cosas.</p>
+<EsquemaPared ancho={3.5} alto={2.5} puerta={true} ventana={true} titulo="Pared de 3,5 × 2,5 m con sus huecos" />
+<h2>Cuánto cambia con la altura del techo</h2>
+<p>El mismo dormitorio de 4 × 3 m, solo paredes y a 10 m²/L:</p>
+<table>
+	<thead><tr><th>Altura</th><th>Pared</th><th>Litros</th></tr></thead>
+	<tbody>{alt.map((x) => <tr><td>{fmt(x.h)} m</td><td>{fmt(x.m, 1)} m²</td><td>{fmt(x.l)} L</td></tr>)}</tbody>
+</table>
+<h2>Casos que no salen en la tabla</h2>
+<ul>
+	<li><strong>Una sola pared de otro color:</strong> 4 × 2,5 m son 10 m² y piden {fmt(litros(10, 10, 2))} L a dos manos. Un bote de 4 L sobra; si la marca vende 2,5 L, es el tamaño justo.</li>
+	<li><strong>Caja de escalera:</strong> la pared es un trapecio. Mide la altura en el primer y en el último escalón, haz la media y multiplícala por el largo en horizontal. Con 2,5 m abajo, 5 m arriba y 3 m de largo: 3,75 × 3 = 11,25 m² por lado.</li>
+	<li><strong>Garaje o trastero:</strong> el hormigón y el ladrillo sin pintar absorben mucho. Cuenta con 7 m²/L y da antes un <a href="/guias/cuanta-imprimacion-necesito/">fijador</a>.</li>
+	<li><strong>Armarios empotrados:</strong> réstalos enteros, de suelo a techo.</li>
+</ul>
+<h2>El techo, aparte</h2>
+<p>Mide lo mismo que el suelo. En la habitación de 4 × 3 m son 12 m² y {fmt(litros(12, 10, 2))} litros a dos manos. En la guía del <a href="/guias/cuanta-pintura-para-un-techo/">techo</a> tienes la tabla y cómo evitar las marcas.</p>
+<p>Si vas a pintar toda la casa, usa la <a href="/herramientas/calculadora-piso-completo/">calculadora de piso completo</a>.</p>
 </Guia>

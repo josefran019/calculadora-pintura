@@ -1,36 +1,42 @@
 ---
 import Guia from "../../layouts/Guia.astro";
+import { litros, fmt } from "../../lib/pintura";
+const L = (r: number, c: number) => fmt(litros(40, r, c));
 ---
 
 <Guia
-	title="Cuántas manos de pintura dar a una pared (y cuándo 3)"
-	description="Lo habitual son dos manos: una sola deja zonas sin cubrir y tres solo hacen falta en cambios de color marcados o paredes problemáticas."
-	h1="¿Cuántas manos de pintura hay que dar a una pared?"
+	title="Cuántas manos de pintura dar y cómo tapar un color oscuro"
+	description="Dos manos es lo normal. Cuándo basta una, cuándo hacen falta tres y si sale mejor dar imprimación para pasar una pared oscura a blanco, con litros."
+	h1="¿Cuántas manos de pintura hay que dar?"
 >
-<p>Lo habitual son <strong>dos manos</strong>. Una sola suele dejar zonas poco cubiertas o con distinto brillo, y tres solo hacen falta en cambios de color muy marcados o paredes problemáticas.</p>
-<h2>Cuándo basta con una mano</h2>
-<ul>
-	<li>Pared lisa en buen estado, ya pintada del mismo color o de uno muy parecido.</li>
-	<li>Retoques o pintura de calidad alta con mucho poder cubriente.</li>
-</ul>
-<h2>Cuándo dar dos manos</h2>
-<ul>
-	<li>Cambio de color, sobre todo de oscuro a claro.</li>
-	<li>Yeso nuevo o pared recién reparada.</li>
-	<li>Gotelé o superficies porosas.</li>
-</ul>
-<h2>Cuándo hacen falta tres</h2>
-<p>Cuando pasas de un color muy oscuro o saturado a uno claro sin imprimación, o si ves transparencias después de la segunda mano. En ese caso, una capa de imprimación o de sellador suele salir más rentable que una tercera mano de pintura.</p>
-<h2>Cómo afecta a los litros</h2>
-<p>Cada mano adicional multiplica el consumo. Con 40 m² de pared lisa a 12 m²/L y +10 % de margen: 1 mano = 3,7 L, 2 manos = 7,3 L y 3 manos = 11 L.</p>
-<p>Deja secar cada mano el tiempo que indique el fabricante (suele ser de 2 a 4 horas entre manos para pinturas plásticas) antes de dar la siguiente.</p>
-<p>Prueba cuántos litros necesitas en la <a href="/">calculadora de pintura</a> o revisa <a href="/guias/cuantos-litros-de-pintura-por-m2/">la fórmula y los rendimientos</a>.</p>
-<h2>Cuándo basta una mano</h2>
-<p>Una sola capa es suficiente cuando repintas con <strong>el mismo color o uno muy parecido</strong> sobre una pared en buen estado, con pintura de calidad y sin manchas. Aun así, conviene comprobar con luz rasante que no quedan zonas más claras o con distinto brillo; si las hay, mejor dar una segunda mano en toda la pared, no solo en esa zona.</p>
-<h2>Cuándo hacen falta tres</h2>
-<p>Tres capas se justifican en cambios de color extremos (de un rojo intenso a un blanco, por ejemplo), sobre superficies con manchas o con una pared que ha cambiado de brillo. A veces es más barato dar una capa de imprimación cubriente y dos de pintura que tres de pintura de acabado.</p>
-<h2>El tiempo entre manos</h2>
-<p>Respetar el tiempo de repintado del envase es tan importante como el número de capas: si repintas sobre una capa aún blanda, arrastras el material y aparecen marcas del rodillo. En interior suelen ser unas horas; consulta el dato exacto de tu pintura y las condiciones de humedad y temperatura de la estancia.</p>
-<h2>«Una mano y cubre»: qué hay de cierto</h2>
-<p>Algunas pinturas anuncian que cubren con una sola mano. Es cierto en las mejores condiciones: pared lisa, colores cercanos y aplicación cuidada. En una vivienda real, sin esas condiciones, es más seguro contar con dos manos y tratar la tercera como excepción.</p>
+<p>Cuenta con <strong>dos manos</strong>. Una basta si repites el mismo color sobre una pared sana, y hacen falta <strong>tres, o una de imprimación más dos</strong>, para pasar de un color oscuro a uno claro.</p>
+<h2>Qué cambia en litros</h2>
+<p>Para 40 m² de pared con una pintura de 10 m²/L y un 10 % de margen:</p>
+<table>
+	<thead><tr><th>Situación</th><th>Manos</th><th>Pintura</th><th>Imprimación</th></tr></thead>
+	<tbody>
+		<tr><td>Mismo color, pared sana</td><td>1</td><td>{L(10, 1)} L</td><td>—</td></tr>
+		<tr><td>Color distinto, tono parecido</td><td>2</td><td>{L(10, 2)} L</td><td>—</td></tr>
+		<tr><td>Yeso nuevo</td><td>2</td><td>{L(10, 2)} L</td><td>{L(10, 1)} L</td></tr>
+		<tr><td>Oscuro a claro, solo pintura</td><td>3</td><td>{L(10, 3)} L</td><td>—</td></tr>
+		<tr><td>Oscuro a claro, con fondo</td><td>1 + 2</td><td>{L(10, 2)} L</td><td>{L(10, 1)} L</td></tr>
+	</tbody>
+</table>
+<h2>¿Tres manos o imprimación?</h2>
+<p>Las dos últimas filas gastan casi los mismos litros, así que <strong>decide el precio por litro</strong>. Si la imprimación cuesta menos que tu pintura, conviene la imprimación. Si no, da la tercera mano y te ahorras comprar otro bote.</p>
+<p>La imprimación gana seguro en dos casos: cuando hay manchas que traspasan (nicotina, agua, rotulador) y cuando la pared está a medio reparar y absorbe de forma desigual.</p>
+<h2>«Cubre en una sola mano»: letra pequeña</h2>
+<p>Hasta la <a href="https://sgfm.elcorteingles.es/SGFM/dctm/MEDIA03/201911/08/00147401101077____4_.pdf" rel="nofollow noopener">ficha de Titan Una Capa</a> pide dos en superficies nuevas o sin preparar: una diluida con un 10–15 % de agua y otra sin diluir. La capa única es para paredes ya pintadas y en buen estado. <a href="https://www.leroymerlin.es/ideas-y-consejos/consejos/todo-que-necesitas-para-pintar-tu-casa.html" rel="nofollow noopener">Leroy Merlin</a> también aconseja dos manos con las monocapa, sobre todo al poner un color claro sobre uno oscuro.</p>
+<p>Hay una forma de saber cuánto cubre la tuya: la clase de poder cubriente de la etiqueta, del 1 al 4. Mira siempre a qué rendimiento está medida; lo explico en <a href="/guias/clases-de-pintura-une-en-13300/">cómo leer la etiqueta</a>.</p>
+<h2>Cómo pasar una pared oscura a blanco</h2>
+<ol>
+	<li><strong>Lava, repara y lija.</strong> Quita el polvo: es lo que más estropea el agarre.</li>
+	<li><strong>Da una mano de imprimación cubriente</strong> y respeta su tiempo. En las fichas que he revisado va de 2 a 24 horas (<a href="/guias/cuanto-tarda-en-secar-la-pintura/">tabla de secado</a>).</li>
+	<li><strong>Primera mano de color</strong>, sin estirar de más. Si alargas la pintura para gastar menos, cubre menos.</li>
+	<li><strong>Mira la pared al día siguiente</strong>, seca y con luz lateral. En húmedo siempre parece que no ha cubierto.</li>
+	<li><strong>Segunda mano</strong> en toda la pared, no solo en las zonas flojas.</li>
+</ol>
+<p>Si el color nuevo es intenso y no blanco, pide que te tinten la imprimación hacia ese tono: rojos y amarillos cubren peor sobre fondo blanco.</p>
+<h2>Prueba antes de comprar para toda la casa</h2>
+<p>Pinta un cuadro de 50 × 50 cm con dos manos en la zona más oscura. Si al día siguiente se transparenta, ya sabes que necesitas fondo o una tercera mano, y puedes poner ese dato en la <a href="/">calculadora</a>.</p>
 </Guia>

@@ -1,42 +1,42 @@
 ---
 import Guia from "../../layouts/Guia.astro";
+import TablaProductos from "../../components/TablaProductos.astro";
+import { litros, fmt } from "../../lib/pintura";
+const m = [30, 50, 80, 100, 150, 200];
 ---
 
 <Guia
 	title="Cuánta pintura para una fachada: litros por m²"
-	description="Una fachada consume unos 5–8 m² por litro, más que una pared interior. Cómo calcular los litros para exterior, con tabla y ejemplo."
+	description="Una fachada de 100 m² gasta 31,5 L a dos manos con 7 m²/L. Tabla de litros, rendimiento de cinco pinturas de exterior según su ficha y cómo medir."
 	h1="¿Cuánta pintura necesito para pintar una fachada?"
 >
-<p>Las fachadas suelen ser superficies rugosas (enfoscado, mortero, ladrillo) y absorbentes, así que consumen más pintura que una pared interior lisa. Como orientación, cuenta con unos <strong>5–8 m² por litro</strong>, y consulta siempre el dato del fabricante de pintura para exteriores.</p>
-<h2>Cómo medir</h2>
+<p>Para <strong>100 m² de fachada</strong> cuenta con <strong>{fmt(litros(100, 7, 2))} litros a dos manos</strong> si la pintura rinde 7 m² por litro. Las de exterior declaran entre 5 y 11 m²/L, así que mira el bote antes de comprar: la diferencia es de más del doble.</p>
+<h2>Litros según los metros y el rendimiento</h2>
+<table>
+	<thead><tr><th>Fachada</th><th>5 m²/L</th><th>7 m²/L</th><th>9 m²/L</th></tr></thead>
+	<tbody>{m.map((x) => <tr><td>{x} m²</td><td>{fmt(litros(x, 5, 2))} L</td><td>{fmt(litros(x, 7, 2))} L</td><td>{fmt(litros(x, 9, 2))} L</td></tr>)}</tbody>
+</table>
+<p>Dos manos y un 10 % de margen.</p>
+<h2>Qué rinde cada pintura de fachada</h2>
+<TablaProductos uso={["fachada"]} />
+<p>Atención a la de Hargum: su ficha dice <strong>4 m²/L</strong>, que parece malísimo, pero ese dato ya cuenta las dos manos. Por mano son 8. Antes de comparar dos botes, comprueba que hablan de lo mismo.</p>
+<p>Elige la columna según el muro. En enfoscado fino ya pintado puedes usar el valor bajo de tu ficha. En mortero rugoso, monocapa raspado o ladrillo sin pintar, baja a 5 m²/L: hay más superficie real que la que marca el metro.</p>
+<h2>Cómo medirla</h2>
+<ol>
+	<li>Mide el ancho de cada paño y multiplícalo por la altura. Una planta de vivienda ronda los 3 m de suelo a suelo.</li>
+	<li>Resta ventanas y puertas midiendo las tuyas: en fachada son grandes y se nota.</li>
+	<li>Suma los petos de balcones y terrazas por las dos caras si los vas a pintar.</li>
+</ol>
+<p><strong>Ejemplo.</strong> Fachada de 8 × 6 m con 6 m² de huecos: 48 − 6 = 42 m². A 7 m²/L y dos manos, 42 ÷ 7 × 2 × 1,10 = 13,2, es decir, {fmt(litros(42, 7, 2))} L. Un cubo de 15 L llega.</p>
+<h2>Imprimación: cuándo sumarla</h2>
+<p>Bruguer pide para su revestimiento una mano de imprimación en paredes nuevas y luego dos de pintura. Su imprimación para fachadas rinde de 8 a 10 m²/L, así que 42 m² necesitan {fmt(litros(42, 8, 1))} L. También hace falta si al pasar la mano se queda polvo blanco: es señal de que la pintura vieja se deshace. Más casos en <a href="/guias/cuanta-imprimacion-necesito/">cuánta imprimación necesito</a>.</p>
+<h2>Qué día pintar</h2>
 <ul>
-	<li>Mide cada paño de fachada (ancho × alto) y suma.</li>
-	<li>Resta ventanas, puertas y balcones que no vayas a pintar.</li>
-	<li>Si hay molduras o relieves, añade un margen extra a la superficie.</li>
+	<li><strong>Temperatura:</strong> Titan pide entre 10 y 30 °C y menos del 80 % de humedad para su F5. Bruguer admite de 5 a 35 °C.</li>
+	<li><strong>Sol:</strong> no pintes un muro recalentado. Sigue la sombra: por la mañana la cara oeste, por la tarde la este.</li>
+	<li><strong>Lluvia:</strong> las dos marcas desaconsejan pintar si se prevé lluvia en las horas siguientes.</li>
+	<li><strong>Entre manos:</strong> de 3 a 24 horas según el producto. La Titan F5 necesita entre 12 y 24, o sea, un día por mano.</li>
 </ul>
-<h2>Fórmula</h2>
-<p class="formula">litros = (superficie ÷ rendimiento) × capas × 1,10</p>
-<h2>Ejemplo: fachada de 8 × 6 m</h2>
-<p>Superficie: 8 × 6 = 48 m²; menos 6 m² de ventanas y puerta = 42 m². Con 6 m²/L y dos capas: 42 ÷ 6 = 7 L por capa; × 2 = 14 L; × 1,10 = <strong>15,4 L</strong>. Es decir, un bote de 15 L y otro pequeño de repuesto.</p>
-<h2>Antes de pintar</h2>
-<ul>
-	<li>Limpia la fachada y elimina pintura suelta, moho y eflorescencias.</li>
-	<li>Repara grietas y aplica una imprimación fijadora si la superficie está muy absorbente.</li>
-	<li>Pinta con tiempo seco, sin sol directo y sin riesgo de lluvia en las horas siguientes.</li>
-	<li>Si trabajas en altura (andamio o plataforma), hazlo con las medidas de seguridad adecuadas o contrata a un profesional.</li>
-</ul>
-<p>Para comparar con otros tipos de superficie, mira <a href="/guias/cuantos-litros-de-pintura-por-m2/">los rendimientos orientativos</a>.</p>
-<h2>Qué cambia al pintar el exterior</h2>
-<p>Una fachada no solo es más grande que una pared interior: está expuesta a sol, lluvia, polvo y cambios de temperatura. Necesita una <strong>pintura específica para exteriores</strong>, con más resistencia a la intemperie, al moho y a la radiación ultravioleta. El rendimiento es menor porque el enfoscado, el mortero o el ladrillo absorben mucho.</p>
-<h2>Cómo calcular la superficie</h2>
-<p>Multiplica el ancho de cada paño por la altura y suma; descuenta ventanas, puertas y balcones de obra. Si el edificio tiene varias plantas, ten en cuenta que necesitarás andamio o plataforma elevadora, que pueden pesar más en el presupuesto que la propia pintura.</p>
-<h2>Preparación imprescindible</h2>
-<ul>
-	<li>Limpia la fachada con agua a presión y elimina el moho y las algas con un producto adecuado.</li>
-	<li>Repara grietas y desconchones y espera a que sequen.</li>
-	<li>Aplica una imprimación fijadora si la superficie está disgregada o muy absorbente.</li>
-	<li>Elige un día seco, sin lluvia prevista y con temperaturas suaves; el sol directo seca demasiado rápido la pintura.</li>
-</ul>
-<h2>Cuándo avisar a un profesional</h2>
-<p>En fachadas en altura, comunidades de vecinos o edificios con humedad estructural, lo adecuado es contratar a una empresa con medios auxiliares y seguro; trabajar en altura sin protección es peligroso.</p>
+<h2>Cuándo no hacerlo tú</h2>
+<p>A partir de una planta hace falta andamio o plataforma, y en un edificio la fachada es de la comunidad. En esos casos pide presupuesto a una empresa y usa los litros de esta página para comprobar la partida de pintura.</p>
 </Guia>

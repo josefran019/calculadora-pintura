@@ -1,0 +1,19 @@
+---
+import { productos } from "../data/productos";
+interface Props { uso?: string[]; tiempos?: boolean }
+const { uso, tiempos = false } = Astro.props;
+const USO: Record<string, string> = { pared: "Pared", techo: "Techo", humedad: "Cocina, baño y humedad", fachada: "Fachada", fondo: "Imprimación o fijador" };
+let filas = productos.filter((p) => (!uso || uso.includes(p.uso)) && (!tiempos || p.repintado));
+if (tiempos) filas = [...filas].sort((a, b) => a.horas! - b.horas!);
+---
+{tiempos ? (
+	<table class="t-fichas">
+		<thead><tr><th>Producto</th><th>Seca al tacto</th><th>Otra mano</th></tr></thead>
+		<tbody>{filas.map((p) => <tr><td><a href={p.url} rel="nofollow noopener" target="_blank">{p.nombre}</a><br /><small>{USO[p.uso]}</small></td><td>{p.tacto}</td><td>{p.repintado}</td></tr>)}</tbody>
+	</table>
+) : (
+	<table class="t-fichas">
+		<thead><tr><th>Producto</th><th>m²/L por mano</th></tr></thead>
+		<tbody>{filas.map((p) => <tr><td><a href={p.url} rel="nofollow noopener" target="_blank">{p.nombre}</a>{p.nota && <><br /><small>{p.nota}</small></>}</td><td>{p.rend}</td></tr>)}</tbody>
+	</table>
+)}

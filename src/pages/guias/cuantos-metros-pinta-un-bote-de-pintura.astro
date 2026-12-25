@@ -1,39 +1,44 @@
 ---
 import Guia from "../../layouts/Guia.astro";
+import { fmt } from "../../lib/pintura";
+const tam = [0.75, 2.5, 4, 10, 15, 20];
+const real = (b: number, r: number, c: number) => Math.floor((b * r) / c / 1.1);
 ---
 
 <Guia
-	title="Cuántos m² pinta un bote de pintura de 15 litros"
-	description="Un bote de 15 L con 12 m²/L cubre unos 180 m² a una capa o unos 90 m² a dos. Tabla por rendimiento y tipo de pared para calcular tu caso."
+	title="Cuántos m² pinta un bote de 4, 10 o 15 litros"
+	description="Un bote de 15 L pinta unos 68 m² a dos manos con 10 m²/L; uno de 4 L, 18 m². Tabla por tamaño y rendimiento, descontando ya la merma."
 	h1="¿Cuántos metros cuadrados pinta un bote de pintura?"
 >
-<p>Depende del rendimiento (m² por litro) y de las capas. Como referencia, con un rendimiento de 12 m²/L en una pared lisa, un bote de <strong>15 L cubre unos 180 m² con una capa, o unos 90 m² con dos</strong>.</p>
-<h2>Fórmula</h2>
-<p class="formula">m² por bote = litros del bote × rendimiento ÷ capas</p>
-<h2>Tabla de referencia (rendimiento 12 m²/L)</h2>
+<p>Con una pintura de 10 m² por litro y dos manos, <strong>un bote de 15 litros pinta unos {real(15, 10, 2)} m² de pared</strong> y uno de <strong>4 litros, {real(4, 10, 2)} m²</strong>. A una mano, el doble. Ya está descontado el 10 % que se queda en rodillo, bandeja y retoques.</p>
+<h2>Metros a dos manos según el bote y la pared</h2>
 <table>
-	<thead><tr><th>Bote</th><th>1 capa</th><th>2 capas</th></tr></thead>
+	<thead><tr><th>Bote</th><th>Gotelé (7 m²/L)</th><th>Normal (10 m²/L)</th><th>Lisa pintada (12 m²/L)</th></tr></thead>
+	<tbody>{tam.map((b) => <tr><td>{fmt(b)} L</td><td>{real(b, 7, 2)} m²</td><td>{real(b, 10, 2)} m²</td><td>{real(b, 12, 2)} m²</td></tr>)}</tbody>
+</table>
+<p class="formula">m² = litros del bote × rendimiento ÷ manos ÷ 1,10</p>
+<h2>Por qué no coincide con lo que pone el bote</h2>
+<p>Si en la etiqueta lees «hasta 150 m²» en un bote de 15 L, el fabricante cuenta <strong>una sola mano sobre pared lisa</strong>. A dos manos ya son 75, y con la merma, {real(15, 10, 2)}. No es mentira, es que está midiendo otra cosa. La <a href="https://www.ocu.org/vivienda-y-energia/equipamiento-hogar/test/pintura" rel="nofollow noopener">OCU</a> avisa de lo mismo en su guía de compra.</p>
+<h2>Con pinturas reales</h2>
+<p>El rendimiento cambia mucho entre productos. Lo que pinta un bote de 15 L a dos manos, usando el valor bajo que declara cada ficha:</p>
+<table>
+	<thead><tr><th>Pintura</th><th>Ficha</th><th>15 L a dos manos</th></tr></thead>
 	<tbody>
-		<tr><td>4 L</td><td>48 m²</td><td>24 m²</td></tr>
-		<tr><td>5 L</td><td>60 m²</td><td>30 m²</td></tr>
-		<tr><td>10 L</td><td>120 m²</td><td>60 m²</td></tr>
-		<tr><td>15 L</td><td>180 m²</td><td>90 m²</td></tr>
-		<tr><td>20 L</td><td>240 m²</td><td>120 m²</td></tr>
+		<tr><td>Titan Paredes y Techos</td><td>7–9 m²/L</td><td>{real(15, 7, 2)} m²</td></tr>
+		<tr><td>Valentine V30</td><td>8–10 m²/L</td><td>{real(15, 8, 2)} m²</td></tr>
+		<tr><td>Titan Una Capa</td><td>9–11 m²/L</td><td>{real(15, 9, 2)} m²</td></tr>
+		<tr><td>Valentine 4030</td><td>10–12 m²/L</td><td>{real(15, 10, 2)} m²</td></tr>
 	</tbody>
 </table>
-<h2>¿Cuántos m² se pintan con 4 litros?</h2>
-<p>Con un bote de 4 L y un rendimiento de 12 m²/L, unos <strong>48 m² con una capa</strong> o unos <strong>24 m² con dos capas</strong>. Es lo que da para una habitación pequeña.</p>
-<h2>¿Cuántos m² se pintan con 20 litros?</h2>
-<p>Con 20 L a 12 m²/L, unos <strong>240 m² con una capa</strong> o unos <strong>120 m² con dos capas</strong>.</p>
-<h2>Si la pared no es lisa</h2>
-<p>Con gotelé u otra superficie porosa (unos 6 m²/L), las cifras se reducen a la mitad: un bote de 15 L cubriría unos 90 m² con una capa y unos 45 m² con dos.</p>
-<p>No olvides el margen: la fórmula anterior es el máximo teórico. En la práctica, resta un 10 % para esquinas, retoques y pérdidas. Y confirma siempre el dato en la etiqueta de tu pintura, porque cambia entre fabricantes.</p>
-<p>Para saber qué bote comprar, usa la <a href="/">calculadora de pintura</a> o repasa <a href="/guias/cuantos-litros-de-pintura-por-m2/">los rendimientos por superficie</a>.</p>
-<h2>Cuántos metros pinta cada tamaño de bote</h2>
-<p>Los botes más habituales en España son de 4, 5, 10, 15 y 20 litros. Con una pintura de 10 m²/L y una sola capa, cubren aproximadamente <strong>40, 50, 100, 150 y 200 m²</strong>; a dos capas, la mitad. Con un rendimiento de 12 m²/L, los números suben un 20 %.</p>
-<h2>Cómo elegir el bote según tu proyecto</h2>
-<p>Para saber qué botes sumar según tus litros exactos, prueba la herramienta de <a href="/herramientas/combinar-botes/">combinar botes</a>.</p>
-<p>Si tu cálculo sale cerca del límite de un bote, sube al siguiente: es mejor que sobre un poco que comprar otro con lote distinto. Para una habitación pequeña basta un bote de 4 o 5 litros; para un piso entero, un bote grande de 15 o 20 litros sale más barato por litro y reduce las diferencias de tono.</p>
-<h2>Qué hacer con la pintura sobrante</h2>
-<p>Cierra bien el bote (golpea la tapa con un mazo de goma), guárdalo en un sitio sin heladas ni calor excesivo y apunta el tono y la fecha en la etiqueta. Así podrás reparar rozaduras en el futuro. Cuando ya no sirva, no la tires por el desagüe: llévala a un punto limpio.</p>
+<p>Entre la primera y la última hay {real(15, 10, 2) - real(15, 7, 2)} m² de diferencia con el mismo bote: las paredes de un baño. Los enlaces a cada ficha están en el <a href="/herramientas/comparador-rendimiento/">comparador de rendimiento</a>.</p>
+<h2>¿Para qué da cada tamaño?</h2>
+<ul>
+	<li><strong>0,75 L:</strong> retoques, o una puerta si es esmalte.</li>
+	<li><strong>4 L:</strong> el techo de un dormitorio o una pared grande de otro color.</li>
+	<li><strong>10 L:</strong> las paredes de un dormitorio doble o de un salón de 5 × 4 m, que piden 7,5 y 9,5 L.</li>
+	<li><strong>15 L:</strong> paredes y techo de un salón de 5 × 4 m (14 L).</li>
+</ul>
+<p>Los tamaños dependen de la marca. En las fichas que he revisado, el trío más repetido en España es 0,75, 4 y 15 L. Si ya sabes tus litros, la herramienta de <a href="/herramientas/combinar-botes/">combinar botes</a> te dice cuáles juntar.</p>
+<h2>Qué hacer con lo que sobra</h2>
+<p>Pasa el resto a un tarro de cristal pequeño y lleno: cuanto menos aire, más dura. Apunta marca, color y habitación. Guárdalo donde no hiele. Si ya no sirve, llévalo al punto limpio, nunca por el desagüe.</p>
 </Guia>

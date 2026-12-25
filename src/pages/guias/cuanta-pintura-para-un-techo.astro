@@ -1,46 +1,39 @@
 ---
 import Guia from "../../layouts/Guia.astro";
+import TablaProductos from "../../components/TablaProductos.astro";
+import { litros, fmt } from "../../lib/pintura";
+const t = [6, 10, 12, 15, 20, 25, 30, 40];
 ---
 
 <Guia
-	title="Cuánta pintura para el techo: cálculo y ejemplo"
-	description="El techo se calcula como largo × ancho entre el rendimiento y suele pedir dos capas para evitar marcas. Fórmula, tabla y ejemplo de litros."
-	h1="¿Cuánta pintura necesito para pintar el techo?"
+	title="Cuánta pintura para el techo y cómo no dejar marcas"
+	description="Un techo de 20 m² necesita 4,5 L a dos manos. Tabla de 6 a 40 m², lo que rinden las pinturas de techo según su ficha y los pasos para no dejar marcas."
+	h1="¿Cuánta pintura necesito para el techo?"
 >
-<p>El techo se calcula como cualquier otra superficie: <strong>largo × ancho</strong> para los m² y después se divide entre el rendimiento de la pintura. Como suele ser liso y de color claro, rinde bien, pero la pintura de techos suele pedir dos capas para que no queden marcas.</p>
-<h2>Fórmula</h2>
-<p class="formula">litros = (largo × ancho ÷ rendimiento) × capas × 1,10</p>
-<h2>Ejemplo: techo de 4 × 5 m</h2>
-<p>Superficie: 4 × 5 = 20 m². Con un rendimiento de 12 m²/L y dos capas: 20 ÷ 12 = 1,67 L por capa; × 2 = 3,33 L; × 1,10 = <strong>3,7 L</strong>. Con un bote de 4 L te llega.</p>
+<p>Un techo de <strong>20 m²</strong>, como el de un salón de 5 × 4 m, necesita <strong>{fmt(litros(20, 10, 2))} litros a dos manos</strong> con una pintura de 10 m² por litro. La superficie es la misma que la del suelo: largo por ancho.</p>
+<h2>Litros según los metros del techo</h2>
 <table>
-	<thead><tr><th>Techo</th><th>Litros (12 m²/L, 2 capas, +10 %)</th></tr></thead>
-	<tbody>
-		<tr><td>10 m²</td><td>1,8 L</td></tr>
-		<tr><td>15 m²</td><td>2,8 L</td></tr>
-		<tr><td>20 m²</td><td>3,7 L</td></tr>
-		<tr><td>30 m²</td><td>5,5 L</td></tr>
-	</tbody>
+	<thead><tr><th>Techo</th><th>1 mano</th><th>2 manos</th><th>2 manos, gotelé</th></tr></thead>
+	<tbody>{t.map((m) => <tr><td>{m} m²</td><td>{fmt(litros(m, 10, 1))} L</td><td>{fmt(litros(m, 10, 2))} L</td><td>{fmt(litros(m, 7, 2))} L</td></tr>)}</tbody>
 </table>
-<h2>Consejos</h2>
-<ul>
-	<li>Pinta el techo antes que las paredes: las salpicaduras se tapan después.</li>
-	<li>Trabaja en bandas paralelas a la ventana y repasa sin esperar, para evitar marcas de rodillo.</li>
-	<li>Si hay manchas de humedad o nicotina, sella antes con un aislante para que no traspasen.</li>
-</ul>
-<p>Si pintas también las paredes, mira <a href="/guias/cuanta-pintura-para-una-habitacion/">cuánta pintura necesitas para una habitación completa</a>.</p>
-<h2>Por qué el techo se calcula aparte</h2>
-<p>El techo tiene una forma sencilla —su superficie es igual a la del suelo— pero se pinta en condiciones distintas: se trabaja mirando hacia arriba, con la pintura a contraluz y con mayor riesgo de goteo y marcas de rodillo. Por eso suele usarse una pintura específica para techos, más densa y con menos salpicaduras.</p>
-<h2>Cuántas capas dar</h2>
-<p>Con un techo ya blanco y en buen estado, una capa puede bastar para refrescar; para un cambio de tono o un techo con manchas, lo normal son dos. La pintura de techos suele rendir algo menos de lo que parece, porque el techo absorbe y porque salpica al rodillo.</p>
-<h2>Consejos para evitar marcas</h2>
-<ul>
-	<li>Pinta con luz natural lateral para ver los fallos mientras trabajas.</li>
-	<li>Mantén un «borde húmedo»: no dejes que se seque una franja antes de enlazar con la siguiente.</li>
-	<li>Usa un rodillo con alargador para no moverte de sitio constantemente.</li>
-	<li>Mira más en <a href="/guias/como-pintar-un-techo-sin-marcas/">cómo pintar un techo sin marcas</a>.</li>
-</ul>
-<h2>Ejemplo resuelto con un techo de 15 m²</h2>
-<p>Un techo de 3 × 5 m tiene 15 m². Con una pintura de 10 m²/L y dos capas, el cálculo es 15 ÷ 10 × 2 × 1,10 = 3,3 L, que se redondean a 3,5 L. Con una sola capa, unos 1,65 L (2 L); con gotelé o techo muy absorbente (7 m²/L) sube a unos 5 L a dos capas. Si pintas también las paredes, suma ambos resultados antes de elegir el bote.</p>
-<h2>Qué bote comprar para el techo</h2>
-<p>Para techos de hasta 10 m² basta un bote de 4 o 5 L; para techos de 15–25 m², uno de 5 o 10 L. Si todo el piso tiene el mismo techo blanco, un bote de 15 o 20 L sale más rentable que varios pequeños.</p>
+<p>Con 10 m²/L, un 10 % de margen y redondeo a medio litro. El gotelé está calculado a 7 m²/L.</p>
+<h2>¿Merece la pena una pintura de techos?</h2>
+<p>En rendimiento, algo. Esto declaran dos de ellas:</p>
+<TablaProductos uso={["techo"]} />
+<p>Son cifras altas frente a los 7–9 m²/L de una plástica corriente como Titan Paredes y Techos. A cambio cubren menos: la Bruguer Techos es <strong>clase 3 de opacidad</strong> medida a 10 m²/L. Va bien para refrescar un techo ya blanco; si hay que tapar un color, una mano no bastará.</p>
+<h2>Cómo pintar un techo sin marcas</h2>
+<p>La marca aparece cuando pasas el rodillo sobre una franja que ya ha empezado a secar. Las pinturas de la tabla están secas al tacto entre 30 minutos y una hora, así que ese es el tiempo que tienes para enlazar.</p>
+<ol>
+	<li><strong>Techo antes que paredes.</strong> Las salpicaduras se tapan después.</li>
+	<li><strong>Cierra ventanas y baja la calefacción</strong> mientras pintas. El aire seca los bordes demasiado rápido. Ventila al acabar.</li>
+	<li><strong>Recorta los bordes con brocha por tramos</strong>, no todo el perímetro de golpe: el recorte debe seguir fresco cuando llegue el rodillo.</li>
+	<li><strong>Avanza en franjas de un metro</strong> desde la ventana hacia dentro, montando cada pasada sobre la anterior.</li>
+	<li><strong>No pares a mitad.</strong> En techos grandes, mejor dos personas: una recorta y otra rueda.</li>
+	<li><strong>Segunda mano cruzada</strong>, en perpendicular a la primera, cuando lo permita el envase: 3 horas en la Bruguer.</li>
+</ol>
+<p>Para un techo liso, la <a href="https://www.ocu.org/vivienda-y-energia/equipamiento-hogar/informe/pintar-la-casa" rel="nofollow noopener">OCU</a> aconseja un rodillo de poliamida de unos 10 mm de fibra. Con mango extensible evitas subir y bajar de la escalera, que es donde se pierde el borde fresco.</p>
+<h2>Si las marcas ya están</h2>
+<p>Deja secar, lija el relieve y da otra mano completa. Retocar solo la marca crea un parche con distinto brillo.</p>
+<h2>Manchas amarillas o de nicotina</h2>
+<p>La pintura de techos no las tapa: salen otra vez a través de la capa nueva. Bruguer pide en su ficha imprimarlas antes con un producto sellador. Si la mancha es de agua, primero hay que arreglar la fuga: está en <a href="/guias/pintar-una-pared-con-humedad-o-moho/">humedad y moho en paredes y techos</a>.</p>
 </Guia>

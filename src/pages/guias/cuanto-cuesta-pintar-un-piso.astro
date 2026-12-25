@@ -1,52 +1,58 @@
 ---
 import Guia from "../../layouts/Guia.astro";
+import { litros, fmt } from "../../lib/pintura";
+const lit = (m: number) => litros(m * 2.45, 10, 2) + litros(m, 10, 2);
+const P = [3, 5, 8];
 ---
 
 <Guia
 	title="Cuánto cuesta pintar un piso en 2026: precio por m²"
-	description="Pintar un piso cuesta entre 10 y 14 €/m² (mano de obra y material): unos 870–1.150 € para 90 m². Precios por tamaño y cómo calcular la pintura."
+	description="Pintar un piso en blanco cuesta de 10 a 12 €/m² con pintor: unos 950 € para 70 m². Precios por tamaño con su fuente y cuánto gastarías pintándolo tú."
 	h1="¿Cuánto cuesta pintar un piso?"
 >
-<p>Contratar a un pintor cuesta <strong>entre 10 y 14 € por m² pintado</strong>, mano de obra y material incluidos, según las estimaciones de Habitissimo y Cronoshare en 2026. Para un piso de 90 m² suele salir <strong>entre 870 y 1.150 €</strong> con pintura blanca. Son cifras orientativas: pide siempre varios presupuestos.</p>
-<h2>Precio orientativo según el tamaño del piso</h2>
+<p>Un pintor cobra <strong>entre 10 y 12 € por m² de vivienda</strong> por pintar en blanco, y hasta 15 € si hay color, según la guía de Habitissimo de septiembre de 2026. Un piso de 70 m² sale por <strong>unos 950 €</strong>. Pintándolo tú, pagas solo el material: unos {lit(70).toString().replace(".", ",")} litros de pintura y los útiles.</p>
+<h2>Precio con pintor según el tamaño</h2>
 <table>
-	<thead><tr><th>Piso</th><th>Con pintor (aprox.)</th></tr></thead>
+	<thead><tr><th>Piso</th><th>Precio orientativo</th></tr></thead>
 	<tbody>
-		<tr><td>60 m²</td><td>580 – 800 €</td></tr>
-		<tr><td>90 m²</td><td>870 – 1.150 €</td></tr>
-		<tr><td>120 m²</td><td>hasta unos 1.600 €</td></tr>
+		<tr><td>50 m²</td><td>550 €</td></tr>
+		<tr><td>60 m²</td><td>800 €</td></tr>
+		<tr><td>70 m²</td><td>950 €</td></tr>
+		<tr><td>80 m²</td><td>1.000 €</td></tr>
+		<tr><td>90 m²</td><td>900 – 1.150 €</td></tr>
+		<tr><td>100 m²</td><td>1.100 – 1.300 €</td></tr>
+		<tr><td>120 m²</td><td>1.600 €</td></tr>
 	</tbody>
 </table>
-<p>Rangos a partir de las guías de precios de <a href="https://www.habitissimo.es/presupuestos/pintar-piso" rel="nofollow noopener">Habitissimo</a> y <a href="https://www.cronoshare.com/cuanto-cuesta/pintar-piso" rel="nofollow noopener">Cronoshare</a>, publicadas en 2026. Cambian según la ciudad, el estado de las paredes, si hay que alisar o reparar y si cambias de color.</p>
-<h2>Si lo pintas tú: calcula solo el material</h2>
-<p>Aquí tu gasto es el de la pintura y los útiles. Para saber cuánta pintura necesitas:</p>
+<p>Fuente: <a href="https://www.habitissimo.es/presupuestos/pintar-piso" rel="nofollow noopener">Habitissimo</a>, actualizada el 16 de septiembre de 2026. Son estimaciones medias con pintura blanca, y la propia web da a veces dos cifras para el mismo piso: he puesto las dos. En tu ciudad puede ser otra cosa.</p>
+<h2>Lo que encarece el presupuesto</h2>
+<table>
+	<thead><tr><th>Trabajo extra</th><th>Coste según la misma guía</th></tr></thead>
+	<tbody>
+		<tr><td>Quitar gotelé</td><td>5 – 10 € por m², sin contar la pintura</td></tr>
+		<tr><td>Alisar paredes</td><td>800 – 2.000 € según metros y capas</td></tr>
+		<tr><td>Mover o proteger muebles</td><td>Hasta un 20 % más</td></tr>
+		<tr><td>Pintura antihumedad</td><td>Puede duplicar el precio</td></tr>
+	</tbody>
+</table>
+<p>El gotelé es la partida que más se mueve: en un piso de 80 m² quitarlo y pintar puede pasar de 2.000 €, el doble que solo pintar. Antes de decidirte, mira <a href="/guias/cuanta-pintura-para-gotele/">cuánta pintura gasta dejarlo</a>.</p>
+<h2>Si lo pintas tú</h2>
+<p>El gasto en pintura es litros × precio por litro. Con los litros de paredes y techos a dos manos, sale esto según lo que cueste tu bote:</p>
+<table>
+	<thead><tr><th>Piso</th><th>Litros</th>{P.map((p) => <th>A {p} €/L</th>)}</tr></thead>
+	<tbody>{[50, 70, 90, 100].map((m) => <tr><td>{m} m²</td><td>{fmt(lit(m))} L</td>{P.map((p) => <td>{Math.round(lit(m) * p)} €</td>)}</tr>)}</tbody>
+</table>
+<p>Los precios por litro son ejemplos para que hagas la cuenta, no tarifas: divide el precio del bote entre sus litros y elige la columna más parecida. Suma rodillos, brocha, cinta, plásticos y masilla. Los litros salen de la guía de <a href="/guias/cuanta-pintura-para-pintar-un-piso/">cuánta pintura para un piso</a>.</p>
+<p>La OCU recuerda que lo que hay que comparar es el <a href="https://www.ocu.org/vivienda-y-energia/equipamiento-hogar/informe/pintar-la-casa" rel="nofollow noopener">precio por m² pintado</a>: una pintura barata que pide tres manos acaba costando más que una buena que cubre en dos.</p>
+<h2>Qué pedir en el presupuesto</h2>
 <ul>
-	<li>Un piso de 60 m² necesita unos <strong>46 L</strong> entre paredes y techos. Mira <a href="/guias/cuanta-pintura-para-pintar-un-piso/#piso-60">el detalle</a>.</li>
-	<li>Un piso de 90 m² necesita unos <strong>68,5 L</strong>. Mira <a href="/guias/cuanta-pintura-para-pintar-un-piso/#piso-90">el detalle</a>.</li>
+	<li><strong>Marca y gama</strong> de la pintura, y su clase de frote y cubrición.</li>
+	<li><strong>Número de manos.</strong> Una y dos no valen lo mismo.</li>
+	<li><strong>Metros de pared</strong>, no solo los del piso. Así puedes compararlo con otro presupuesto.</li>
+	<li><strong>Qué reparaciones incluye:</strong> grietas, agujeros, manchas.</li>
+	<li><strong>Puertas y radiadores</strong>, que suelen ir aparte porque llevan esmalte.</li>
+	<li><strong>Protección, limpieza e IVA.</strong></li>
 </ul>
-<p class="formula">gasto en pintura = litros × precio por litro</p>
-<p>Mira el precio por litro del bote que quieras comprar y multiplícalo por los litros. Los botes grandes de 15 o 20 L suelen salir más baratos por litro que los pequeños.</p>
-<h2>Qué más suma al presupuesto</h2>
-<ul>
-	<li>Reparar grietas, quitar gotelé o alisar las paredes.</li>
-	<li>Imprimación o aislante si hay manchas o cambio de color fuerte.</li>
-	<li>Cinta de carrocero, plásticos, rodillos y brochas.</li>
-	<li>Protección y desplazamiento de muebles.</li>
-</ul>
-<h2>¿Pintar yo o contratar?</h2>
-<p>Si el piso está en buen estado y tienes tiempo, pintarlo tú ahorra la mano de obra, que es la mayor parte del precio. Si hay mucho que reparar o poco tiempo, un pintor da un acabado más rápido y uniforme.</p>
-<p>Calcula tus litros exactos en la <a href="/">calculadora de pintura</a>.</p>
-<h2>Qué influye en el precio</h2>
-<p>El precio de un pintor depende de más cosas que los metros cuadrados. Influyen el <strong>estado de las paredes</strong> (alisar, rascar gotelé o tapar grietas encarece), la <strong>altura de los techos</strong>, el <strong>número de habitaciones y huecos</strong> (cada puerta y ventana añade recortes), el <strong>tipo de pintura</strong> y si hay que mover o proteger muchos muebles. También varía según la ciudad y la época del año.</p>
-<h2>Pintar tú mismo: qué ahorras y qué arriesgas</h2>
-<p>Si pintas tú mismo, el gasto se reduce a la pintura y el material (rodillos, brochas, cinta, plásticos, imprimación). Con los litros que calcula la <a href="/">calculadora</a> puedes multiplicar por el precio del bote para estimarlo. A cambio, necesitas tiempo, algo de práctica y paciencia con los acabados; un resultado desigual o con marcas puede acabar costando más que contratar a un profesional.</p>
-<h2>Cómo pedir presupuestos</h2>
-<ul>
-	<li>Pide al menos tres presupuestos por escrito.</li>
-	<li>Comprueba que detallan si incluyen material, protección de muebles y limpieza final.</li>
-	<li>Pregunta cuántas manos incluye y qué marca y gama de pintura utilizarán.</li>
-	<li>Si tienes gotelé o humedades, que lo especifiquen: son las partidas que más cambian el precio.</li>
-</ul>
-<h2>Cómo ahorrar sin perder calidad</h2>
-<p>Vacía parcialmente las habitaciones, compra tú la pintura de calidad que quieras, haz la preparación sencilla (limpiar, tapar agujeros) y deja al profesional lo más técnico. También ayuda agrupar el trabajo de todo el piso en una sola visita.</p>
+<h2>Comprobar si los litros cuadran</h2>
+<p>Si el presupuesto detalla la pintura, compárala con la tabla de arriba. Para 70 m² a dos manos deberían aparecer alrededor de {fmt(lit(70))} litros. Si pone la mitad, o es una sola mano o la pintura es de las que cunden mucho; pregunta cuál de las dos.</p>
 </Guia>

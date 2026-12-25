@@ -1,42 +1,46 @@
 ---
 import Guia from "../../layouts/Guia.astro";
+import TablaProductos from "../../components/TablaProductos.astro";
+import { litros, fmt } from "../../lib/pintura";
+const casos = [
+	{ n: "Baño de 2,5 × 1,8 m, sin azulejos", m: 2 * 4.3 * 2.5 - 1.6 },
+	{ n: "El mismo, con azulejo hasta 2 m", m: 2 * 4.3 * 0.5 },
+	{ n: "Cocina de 3,5 × 3 m, sin azulejos", m: 2 * 6.5 * 2.5 - 1.6 - 1.44 },
+	{ n: "La misma, con 6 m² de azulejo y 9 m² tapados por muebles", m: 2 * 6.5 * 2.5 - 1.6 - 1.44 - 15 },
+];
 ---
 
 <Guia
-	title="Pintura para cocina y baño: cuál elegir y cuánta comprar"
-	description="Qué tipo de pintura usar en cocinas y baños (antihumedad, antimoho, lavable), cómo preparar la pared y cuánta pintura necesitas."
+	title="Pintura para cocina y baño: cuál elegir y cuántos litros"
+	description="Qué mirar en la etiqueta para una cocina o un baño, cuánto rinden cuatro pinturas según su ficha y cuántos litros gastas descontando los azulejos."
 	h1="Pintura para cocina y baño: cuál elegir y cuánta comprar"
 >
-<p>En cocinas y baños hay humedad, vapor y salpicaduras, así que no conviene usar una pintura de salón estándar. Busca una pintura <strong>lavable y con protección antimoho o antihumedad</strong>, y prepara bien la pared antes de pintar.</p>
-<h2>Qué buscar en la etiqueta</h2>
+<p>Elige una pintura <strong>con conservante antimoho y clase 1 o 2 de frote húmedo</strong>. En cantidad, un baño de 2,5 × 1,8 m gasta <strong>{fmt(litros(casos[0].m, 10, 2))} litros si no tiene azulejos y solo {fmt(litros(casos[1].m, 10, 2))} litro si los tiene hasta 2 m de altura</strong>.</p>
+<h2>«Antimoho» y «antihumedad» no son lo mismo</h2>
+<p>Los dos botes suelen estar juntos en la tienda y sirven para cosas distintas:</p>
 <ul>
-	<li><strong>Antimoho o fungicida:</strong> dificulta la aparición de hongos en zonas húmedas.</li>
-	<li><strong>Lavable:</strong> permite limpiar manchas y grasa sin dañar el acabado.</li>
-	<li><strong>Acabado satinado o mate profundo lavable:</strong> los más brillantes se limpian mejor, pero marcan más los defectos de la pared.</li>
-	<li><strong>Para cocinas:</strong> resistencia a la grasa y al vapor.</li>
+	<li><strong>Antimoho:</strong> es una pintura plástica con un conservante. Rinde como una normal y vale para pintar toda la estancia.</li>
+	<li><strong>Antihumedad:</strong> es un aislante para tapar manchas. Bruguer declara para la suya de 3 a 5 m² por litro, así que gasta dos o tres veces más. Se usa en la zona manchada, no en todo el baño.</li>
 </ul>
-<h2>Preparación de la pared</h2>
+<p>Esto es lo que declara cada ficha técnica:</p>
+<TablaProductos uso={["humedad"]} />
+<p>Fíjate en la clase de frote: es la que dice cuánto aguanta una bayeta. La Montó antimoho es clase 3 y la de Cofan, clase 1. Llevar conservante no hace que una pintura se limpie mejor. Tienes la escala explicada en <a href="/guias/clases-de-pintura-une-en-13300/">clases UNE-EN 13300</a>.</p>
+<h2>Cuántos litros: resta los azulejos</h2>
+<p>Dos manos, 10 m²/L, 2,5 m de altura y un 10 % de margen. Solo paredes:</p>
+<table>
+	<thead><tr><th>Caso</th><th>Pared a pintar</th><th>Litros</th></tr></thead>
+	<tbody>{casos.map((c) => <tr><td>{c.n}</td><td>{fmt(c.m, 1)} m²</td><td>{fmt(litros(c.m, 10, 2))} L</td></tr>)}</tbody>
+</table>
+<p>En la fila del baño alicatado se pinta solo la franja de medio metro que queda por encima. Para el techo, multiplica largo por ancho: 4,5 m² en ese baño, {fmt(litros(4.5, 10, 2))} L a dos manos.</p>
+<h2>Preparar la pared</h2>
 <ol>
-	<li>Limpia la superficie y elimina cualquier resto de moho con un producto antimoho específico.</li>
-	<li>Deja secar por completo; pintar sobre una pared húmeda atrapa la humedad.</li>
-	<li>Repara grietas y desconchones con masilla y lija.</li>
-	<li>Aplica una imprimación adecuada para zonas húmedas si el fabricante lo recomienda.</li>
+	<li><strong>Cocina:</strong> desengrasa, sobre todo alrededor de los fuegos y la campana. Sobre grasa la pintura no agarra.</li>
+	<li><strong>Baño:</strong> si hay moho, trátalo antes con un limpiador fungicida. Lo piden tanto la ficha de Montó como la de Bruguer.</li>
+	<li><strong>Repara</strong> con masilla, lija y quita el polvo.</li>
+	<li><strong>Pinta en seco.</strong> Montó no recomienda aplicar la suya por debajo de 5 °C.</li>
 </ol>
-<p>Si el moho vuelve una y otra vez, el problema suele ser de ventilación o de humedad en la pared, y la pintura sola no lo resuelve.</p>
-<h2>Cuánta pintura necesitas</h2>
-<p>Se calcula igual que en el resto de la casa. Como ejemplo, un baño de 2,5 × 2 m con 2,4 m de alto: paredes = 2 × (2,5 + 2) × 2,4 = 21,6 m². Si descuentas una puerta y una ventana pequeña (unos 3 m²) quedan 18,6 m². Con 12 m²/L, dos manos y +10 %: 18,6 ÷ 12 × 2 × 1,10 = <strong>3,4 L</strong>, es decir, un bote de 4 L.</p>
-<p>Si hay azulejos en parte de las paredes, resta esa superficie: solo pintas la zona sin alicatar.</p>
-<h2>Consejos</h2>
-<ul>
-	<li>Ventila el baño o la cocina durante y después de pintar.</li>
-	<li>Usa un rodillo de pelo corto para un acabado más liso.</li>
-	<li>No uses el baño ni la ducha hasta que la pintura esté seca según el envase.</li>
-</ul>
-<p>Calcula tus medidas exactas en la <a href="/">calculadora de pintura</a> o repasa <a href="/guias/cuantos-litros-de-pintura-por-m2/">los rendimientos por superficie</a>.</p>
-<h2>Preparación según el tipo de superficie</h2>
-<p>La clave de una buena pintura en cocinas y baños está antes de abrir el bote. Sobre azulejo no se pinta salvo con productos específicos; sobre yeso o enlucido, aplica imprimación antihumedad; si hay moho, tratamiento antimoho; si hay grasa, desengrasante. Una pared bien preparada dura el doble.</p>
-<h2>Acabado: mate, satinado o brillante</h2>
-<p>El satinado y el brillo se limpian mejor, pero marcan más las imperfecciones; el mate disimula pero se mancha antes. Un satinado suave es el término medio más habitual en cocinas y baños.</p>
-<h2>Ventilación, el mejor aliado</h2>
-<p>Ninguna pintura compensa la falta de ventilación. Un extractor que funcione o abrir la ventana tras ducharse o cocinar reduce la condensación en las paredes y alarga la vida de la pintura.</p>
+<h2>Cuándo se puede fregar</h2>
+<p>No la limpies la primera semana aunque esté seca. Montó da <strong>de 25 a 30 días</strong> antes de lavar su pintura antimoho. Hasta entonces, la película no ha endurecido.</p>
+<h2>Si el moho vuelve</h2>
+<p>Entonces el problema es la ventilación o una fuga. La propia ficha de la <a href="https://msp.images.akzonobel.com/prd/dh/eesbru/documents/6750_pintura_con_conservante_antimoho_es_2023_1.pdf" rel="nofollow noopener">antimoho de Bruguer</a> avisa de que no es adecuada para paredes con humedad permanente. Mira cómo distinguir cada caso en <a href="/guias/pintar-una-pared-con-humedad-o-moho/">pintar una pared con humedad o moho</a>.</p>
 </Guia>
